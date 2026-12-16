@@ -1,0 +1,129 @@
+{
+    "nav": {
+        "home": "Home",
+        "shop": "Shop",
+        "about": "About",
+        "contact": "Contact",
+        "login": "Login",
+        "register": "Register",
+        "dashboard": "Dashboard",
+        "orders": "My Orders",
+        "profile": "Profile",
+        "logout": "Logout",
+        "search": "Search",
+        "wishlist": "Wishlist",
+        "cart": "Cart",
+        "menu": "Menu",
+        "allProducts": "All products",
+        "browseCategories": "Browse categories"
+    },
+    "categories": {
+        "smartphones": "Smartphones",
+        "laptops": "Laptops",
+        "audio": "Headphones & Audio",
+        "smartwatches": "Smart Watches",
+        "cameras": "Cameras",
+        "gaming": "Gaming",
+        "tvs": "TVs & Displays",
+        "tablets": "Tablets",
+        "accessories": "Accessories",
+        "smart-home": "Smart Home"
+    },
+    "search": {
+        "placeholder": "Search phones, laptops, headphones...",
+        "suggestions": "Suggestions",
+        "noResults": "No products found for \"{{query}}\"",
+        "hint": "Press Enter to see all results",
+        "close": "Close"
+    },
+    "cart": {
+        "title": "Your cart",
+        "empty": "Your cart is empty",
+        "emptyText": "Looks like you haven't added anything yet.",
+        "continue": "Continue shopping",
+        "subtotal": "Subtotal",
+        "shippingNote": "Shipping and taxes are calculated at checkout.",
+        "checkout": "Checkout",
+        "remove": "Remove",
+        "added": "{{name}} added to cart"
+    },
+    "wishlist": {
+        "added": "{{name}} added to wishlist",
+        "removed": "{{name}} removed from wishlist"
+    },
+    "footer": {
+        "newsletterTitle": "Join the Shop-Mart club",
+        "newsletterText": "Get exclusive deals, new arrivals and tech news straight to your inbox.",
+        "emailPlaceholder": "Enter your email",
+        "subscribe": "Subscribe",
+        "subscribed": "Thanks for subscribing!",
+        "invalidEmail": "Please enter a valid email address",
+        "about": "Your one-stop store for the latest electronics: phones, laptops, audio, gaming and more, at prices you'll love.",
+        "shopTitle": "Shop",
+        "supportTitle": "Support",
+        "contactTitle": "Contact",
+        "myAccount": "My account",
+        "rights": "All rights reserved.",
+        "backToTop": "Back to top"
+    },
+    "home": {
+        "hero": {
+            "badge": "New 2026 collection is live",
+            "titleStart": "The future of",
+            "titleHighlight": "tech,",
+            "titleEnd": "in your hands.",
+            "subtitle": "Discover the latest smartphones, laptops, audio and gaming gear from top brands, with fast delivery and unbeatable prices.",
+            "ctaPrimary": "Shop now",
+            "ctaSecondary": "Explore categories",
+            "statProducts": "Products",
+            "statCustomers": "Happy customers",
+            "statBrands": "Top brands",
+            "chipCamera": "Camera",
+            "chipDisplay": "Display",
+            "chipNetwork": "Network",
+            "scroll": "Scroll",
+            "imageAlt": "Featured flagship smartphone"
+        },
+        "marquee": {
+            "drops": "New drops",
+            "shipping": "Free shipping",
+            "brands": "Top brands"
+        },
+        "categories": {
+            "title": "Shop by category",
+            "explore": "Explore",
+            "view": "View",
+            "count_one": "{{count}} product",
+            "count_other": "{{count}} products"
+        },
+        "featured": {
+            "eyebrow": "Handpicked for you",
+            "title": "Featured products",
+            "viewAll": "View all",
+            "all": "All",
+            "view": "View",
+            "wishlist": "Wishlist",
+            "addToCart": "Add to cart",
+            "badges": {
+                "sale": "Sale",
+                "new": "New",
+                "hot": "Hot"
+            },
+            "deal": {
+                "badge": "Deal of the day",
+                "endsIn": "Offer ends in",
+                "hours": "Hours",
+                "minutes": "Minutes",
+                "seconds": "Seconds",
+                "addToCart": "Add to cart",
+                "viewProduct": "View product",
+                "view": "View",
+                "left": "Only {{n}} left"
+            },
+            "brands": {
+  "eyebrow": "Trusted partners",
+  "title": "Top brands, all in one place"
+}
+        }
+    }
+}

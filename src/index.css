@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #171a26;
+  --color-surface: #20243a;
+  --color-surface-2: #2a2f4a;
+  --color-border: #363c5c;
+  --color-text: #eceef8;
+  --color-muted: #9aa1c0;
+  --color-primary: #8b5cf6;
+  --color-accent: #c8f542;
+  --color-glow: #22d3ee;
+
+  --font-heading: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+    --animate-gradient: gradient-shift 6s ease infinite;
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+}

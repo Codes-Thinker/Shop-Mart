@@ -1,0 +1,134 @@
+{
+    "nav": {
+        "home": "Accueil",
+        "shop": "Boutique",
+        "about": "À propos",
+        "contact": "Contact",
+        "login": "Connexion",
+        "register": "Inscription",
+        "dashboard": "Tableau de bord",
+        "orders": "Mes commandes",
+        "profile": "Profil",
+        "logout": "Déconnexion",
+        "search": "Rechercher",
+        "wishlist": "Favoris",
+        "cart": "Panier",
+        "menu": "Menu",
+        "allProducts": "Tous les produits",
+        "browseCategories": "Parcourir les catégories"
+    },
+    "categories": {
+        "smartphones": "Smartphones",
+        "laptops": "Ordinateurs portables",
+        "audio": "Casques et audio",
+        "smartwatches": "Montres connectées",
+        "cameras": "Appareils photo",
+        "gaming": "Gaming",
+        "tvs": "TV et écrans",
+        "tablets": "Tablettes",
+        "accessories": "Accessoires",
+        "smart-home": "Maison connectée"
+    },
+    "search": {
+        "placeholder": "Rechercher des téléphones, ordinateurs, casques...",
+        "suggestions": "Suggestions",
+        "noResults": "Aucun produit trouvé pour « {{query}} »",
+        "hint": "Appuyez sur Entrée pour voir tous les résultats",
+        "close": "Fermer"
+    },
+    "cart": {
+        "title": "Votre panier",
+        "empty": "Votre panier est vide",
+        "emptyText": "Vous n'avez encore rien ajouté.",
+        "continue": "Continuer vos achats",
+        "subtotal": "Sous-total",
+        "shippingNote": "Les frais de livraison et les taxes sont calculés lors du paiement.",
+        "checkout": "Passer la commande",
+        "remove": "Supprimer",
+        "added": "{{name}} ajouté au panier"
+    },
+    "wishlist": {
+        "added": "{{name}} ajouté aux favoris",
+        "removed": "{{name}} retiré des favoris"
+    },
+    "footer": {
+        "newsletterTitle": "Rejoignez le club Shop-Mart",
+        "newsletterText": "Recevez des offres exclusives, les nouveautés et l'actualité tech directement dans votre boîte mail.",
+        "emailPlaceholder": "Entrez votre e-mail",
+        "subscribe": "S'abonner",
+        "subscribed": "Merci pour votre inscription !",
+        "invalidEmail": "Veuillez saisir une adresse e-mail valide",
+        "about": "Votre boutique tout-en-un pour les dernières nouveautés high-tech : téléphones, ordinateurs, audio, gaming et plus encore, à des prix qui vous plairont.",
+        "shopTitle": "Boutique",
+        "supportTitle": "Assistance",
+        "contactTitle": "Contact",
+        "myAccount": "Mon compte",
+        "rights": "Tous droits réservés.",
+        "backToTop": "Retour en haut"
+    },
+    "home": {
+        "hero": {
+            "badge": "La collection 2026 est arrivée",
+            "titleStart": "Le futur de",
+            "titleHighlight": "la tech,",
+            "titleEnd": "entre vos mains.",
+            "subtitle": "Découvrez les derniers smartphones, ordinateurs, audio et gaming des grandes marques, livrés vite au meilleur prix.",
+            "ctaPrimary": "Acheter maintenant",
+            "ctaSecondary": "Explorer les catégories",
+            "statProducts": "Produits",
+            "statCustomers": "Clients satisfaits",
+            "statBrands": "Grandes marques",
+            "chipCamera": "Appareil photo",
+            "chipDisplay": "Écran",
+            "chipNetwork": "Réseau",
+            "scroll": "Défiler",
+            "imageAlt": "Smartphone haut de gamme à l'honneur",
+            "chipLighting": "Éclairage",
+            "chipResponse": "Réactivité",
+            "chipConnection": "Connexion",
+            "chipBattery": "Batterie",
+            "chipVideo": "Vidéo"
+        },
+        "marquee": {
+            "drops": "Nouveautés",
+            "shipping": "Livraison gratuite",
+            "brands": "Grandes marques"
+        },
+        "categories": {
+            "title": "Acheter par catégorie",
+            "explore": "Explorer",
+            "view": "Voir",
+            "count_one": "{{count}} produit",
+            "count_other": "{{count}} produits"
+        },
+        "featured": {
+            "eyebrow": "Sélectionnés pour vous",
+            "title": "Produits en vedette",
+            "viewAll": "Tout voir",
+            "all": "Tout",
+            "view": "Voir",
+            "wishlist": "Favoris",
+            "addToCart": "Ajouter au panier",
+            "badges": {
+                "sale": "Promo",
+                "new": "Nouveau",
+                "hot": "Populaire"
+            },
+            "deal": {
+                "badge": "Offre du jour",
+                "endsIn": "L'offre se termine dans",
+                "hours": "Heures",
+                "minutes": "Minutes",
+                "seconds": "Secondes",
+                "addToCart": "Ajouter au panier",
+                "viewProduct": "Voir le produit",
+                "view": "Voir",
+                "left": "Plus que {{n}}"
+            },
+            "brands": {
+                "eyebrow": "Partenaires de confiance",
+                "title": "Les grandes marques, au même endroit"
+            }
+        }
+    }
+}
