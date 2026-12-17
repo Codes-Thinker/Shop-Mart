@@ -1,3 +1,5 @@
+import { moreProducts } from "./moreproducts";
+
 const photo = (id) =>
   `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1000&auto=format&fit=crop`;
 
@@ -33,6 +35,7 @@ const p = (
   name,
   category,
   brand,
+  brandSlug: brand.toLowerCase().replace(/\s+/g, "-"),
   price,
   oldPrice,
   rating,
@@ -48,35 +51,40 @@ const p = (
 });
 
 export const products = [
-  p("nova-x1-pro", "Nova X1 Pro 5G", "smartphones", "Nova", 799, 899, 4.8, 1240, "Sale",
-    "6.7-inch AMOLED display, 200MP camera and all-day battery with 100W fast charging.",
+  p("nova-x1-pro", "Galaxy S24 Ultra", "smartphones", "Samsung", 799, 899, 4.8, 1240, "Sale",
+    "6.8-inch AMOLED display, 200MP camera and all-day battery with fast charging.",
     { featured: true }),
-  p("aero-book-15", "Aero Book 15", "laptops", "Aero", 1199, null, 4.7, 860, null,
-    "15-inch 2.8K display, 16GB RAM and 1TB SSD in a slim aluminium body.",
+  p("aero-book-15", "XPS 15 Laptop", "laptops", "Dell", 1199, null, 4.7, 860, null,
+    "15-inch OLED display, 16GB RAM and 1TB SSD in a slim aluminium body.",
     { featured: true }),
-  p("pulse-anc-headphones", "Pulse ANC Wireless Headphones", "audio", "Pulse", 249, 299, 4.9, 2310, "Sale",
-    "Active noise cancelling, 40-hour battery and studio-grade sound.",
+  p("pulse-anc-headphones", "WH-1000XM5 Wireless Headphones", "audio", "Sony", 249, 299, 4.9, 2310, "Sale",
+    "Industry-leading noise cancelling, 30-hour battery and studio-grade sound.",
     { featured: true }),
-  p("orbit-watch-s2", "Orbit Watch S2", "smartwatches", "Orbit", 199, null, 4.5, 720, "New",
+  p("orbit-watch-s2", "Watch Series 9", "smartwatches", "Apple", 199, null, 4.5, 720, "New",
     "Health tracking, GPS and a bright always-on display.",
     { isNew: true, featured: true }),
-  p("lumen-mirrorless-24", "Lumen Mirrorless Camera 24MP", "cameras", "Lumen", 1099, null, 4.8, 410, null,
-    "24MP sensor, 4K video and fast autofocus with a kit lens."),
-  p("vortex-console", "Vortex Gaming Console", "gaming", "Vortex", 499, null, 4.9, 3150, "Hot",
-    "4K gaming at 120fps with an ultra-fast SSD and wireless controller.",
+  p("lumen-mirrorless-24", "Z50 II Mirrorless Camera", "cameras", "Nikon", 1099, null, 4.8, 410, null,
+    "20MP sensor, 4K video and fast autofocus with a kit lens."),
+  p("vortex-console", "PlayStation 5 Console", "gaming", "PlayStation", 499, null, 4.9, 3150, "Hot",
+    "4K gaming up to 120fps with an ultra-fast SSD and the DualSense controller.",
     { featured: true }),
-  p("vision-oled-55", 'Vision 55" 4K OLED TV', "tvs", "Vision", 899, 1099, 4.7, 980, "Sale",
-    "Perfect blacks, 120Hz panel and built-in smart platform."),
-  p("slate-tab-11", "Slate Tab 11", "tablets", "Slate", 449, null, 4.6, 540, "New",
-    "11-inch 120Hz display, stylus support and 12-hour battery.",
+  p("vision-oled-55", '55" OLED C3 4K TV', "tvs", "LG", 899, 1099, 4.7, 980, "Sale",
+    "Perfect blacks, a 120Hz panel and a built-in smart platform."),
+  p("slate-tab-11", "iPad Air 11-inch", "tablets", "Apple", 449, null, 4.6, 540, "New",
+    "11-inch display, Apple Pencil support and all-day battery.",
     { isNew: true }),
-  p("zen-keyboard", "Zen Mechanical Keyboard", "accessories", "Zen", 109, null, 4.7, 1890, null,
-    "Hot-swappable switches, RGB lighting and a wireless mode."),
-  p("echo-hub", "Echo Hub Smart Speaker", "smart-home", "Echo", 89, null, 4.4, 670, "New",
-    "Voice assistant, premium sound and smart home control in one.",
+  p("zen-keyboard", "BlackWidow V4 Keyboard", "accessories", "Razer", 109, null, 4.7, 1890, null,
+    "Mechanical switches, RGB lighting and a wireless mode.",
+    { inStock: false }),
+  p("echo-hub", "Echo Dot Smart Speaker", "smart-home", "Amazon", 89, null, 4.4, 670, "New",
+    "Voice assistant, rich sound and smart home control in one.",
     { isNew: true }),
-  p("aero-book-air-13", "Aero Book Air 13", "laptops", "Aero", 999, 1099, 4.6, 520, "Sale",
-    "Ultra-light 13-inch laptop with 18-hour battery life."),
-  p("pulse-buds-mini", "Pulse Buds Mini", "audio", "Pulse", 79, 99, 4.5, 1470, "Sale",
-    "Compact true wireless earbuds with 28-hour total battery."),
+  p("aero-book-air-13", "MacBook Air 13-inch", "laptops", "Apple", 999, 1099, 4.6, 520, "Sale",
+    "Ultra-light 13-inch laptop with up to 18 hours of battery life."),
+  p("pulse-buds-mini", "Galaxy Buds2 Pro", "audio", "Samsung", 79, 99, 4.5, 1470, "Sale",
+    "Compact true wireless earbuds with active noise cancelling."),
 ];
+
+products.push(...moreProducts);
+
+export default products;

@@ -64,3 +64,12 @@ h4 {
   }
   
 }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text, #f1f5f9);
+  caret-color: var(--color-text, #f1f5f9);
+  transition: background-color 99999s ease-in-out 0s;
+}

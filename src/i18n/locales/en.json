@@ -47,6 +47,173 @@
         "remove": "Remove",
         "added": "{{name}} added to cart"
     },
+    "cartPage": {
+        "items_one": "{{count}} item",
+        "items_other": "{{count}} items",
+        "clear": "Clear cart",
+        "freeLeft": "Add {{amount}} more for free shipping",
+        "freeDone": "You've unlocked free shipping",
+        "couponPlaceholder": "Coupon code",
+        "apply": "Apply",
+        "invalidCoupon": "That code isn't valid",
+        "discount": "Discount",
+        "shipping": "Shipping",
+        "free": "Free",
+        "total": "Total",
+        "codes": "Try SAVE10 or WELCOME15"
+    },
+    "wishlistPage": {
+        "title": "Your wishlist",
+        "empty": "Your wishlist is empty",
+        "emptyText": "Tap the heart on any product to save it here for later.",
+        "saved": "Saved items",
+        "value": "Total value",
+        "onSale": "On sale",
+        "moveToCart": "Move to cart"
+    },
+    "checkout": {
+        "title": "Checkout",
+        "steps": {
+            "shipping": "Shipping",
+            "payment": "Payment",
+            "review": "Review"
+        },
+        "fullName": "Full name",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country",
+        "address": "Street address",
+        "city": "City",
+        "postal": "Postal code",
+        "delivery": "Delivery method",
+        "standard": "Standard delivery",
+        "standardNote": "3 to 5 business days",
+        "express": "Express delivery",
+        "expressNote": "1 to 2 business days",
+        "free": "Free",
+        "card": "Credit or debit card",
+        "cod": "Cash on delivery",
+        "codNote": "Pay when your order arrives",
+        "cardNumber": "Card number",
+        "cardName": "Name on card",
+        "expiry": "Expiry date",
+        "cvc": "CVC",
+        "demoNote": "Demo store: no real payment is taken.",
+        "continue": "Continue",
+        "back": "Back",
+        "placeOrder": "Place order",
+        "summary": "Order summary",
+        "total": "Total",
+        "edit": "Edit",
+        "shipTo": "Ship to",
+        "paymentLabel": "Payment and delivery",
+        "required": "This field is required",
+        "invalidEmail": "Enter a valid email address",
+        "invalidPhone": "Enter a valid phone number",
+        "invalidCard": "Enter a 16-digit card number",
+        "invalidExpiry": "Use the format MM/YY",
+        "invalidCvc": "Enter 3 or 4 digits",
+        "orderPlaced": "Order placed!",
+        "thanks": "Thank you. A confirmation will be sent to {{email}}.",
+        "orderNumber": "Order number",
+        "continueShopping": "Continue shopping"
+    },
+    "auth": {
+        "loginTitle": "Welcome back",
+        "loginSub": "Log in to track orders and keep your wishlist.",
+        "registerTitle": "Create your account",
+        "registerSub": "Join Shop-Mart in less than a minute.",
+        "name": "Full name",
+        "email": "Email",
+        "password": "Password",
+        "confirm": "Confirm password",
+        "showPw": "Show password",
+        "hidePw": "Hide password",
+        "loginBtn": "Log in",
+        "registerBtn": "Create account",
+        "noAccount": "New here?",
+        "haveAccount": "Already have an account?",
+        "back": "Back to home",
+        "required": "This field is required",
+        "invalidEmail": "Enter a valid email address",
+        "shortPassword": "Use at least 6 characters",
+        "mismatch": "Passwords don't match",
+        "welcome": "Welcome, {{name}}!",
+        "created": "Account created. Welcome, {{name}}!",
+        "demo": "Demo store: any password works. An email starting with admin gets the admin role.",
+        "checkoutNotice": "Please log in or create an account to continue to checkout.",
+        "panelTitle": "Shop smarter. Live better.",
+        "panelText": "Track orders, save favourites and check out faster.",
+        "perk1": "Order tracking",
+        "perk2": "Saved wishlist",
+        "perk3": "Fast checkout",
+        "strength1": "Weak",
+        "strength2": "Fair",
+        "strength3": "Good",
+        "strength4": "Strong",
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "slides": {
+            "sound": {
+                "title": "Sound that moves you",
+                "text": "Studio-grade headphones with noise cancelling, shipped to your door."
+            },
+            "phone": {
+                "title": "Power in your pocket",
+                "text": "The latest flagship phones with pro cameras and all-day battery."
+            },
+            "laptop": {
+                "title": "Work without limits",
+                "text": "Thin, fast laptops built for creators, gamers and teams."
+            },
+            "watch": {
+                "title": "Time on your wrist",
+                "text": "Smartwatches that track your health and keep you connected."
+            },
+            "gaming": {
+                "title": "Level up your play",
+                "text": "Consoles, controllers and gear for every kind of gamer."
+            }
+        }
+    },
+    "dash": {
+  "welcome": "Welcome back, {{name}}",
+  "subtitle": "Here's what's happening with your account.",
+  "statOrders": "Total orders",
+  "statTransit": "In transit",
+  "statSpent": "Total spent",
+  "recent": "Recent orders",
+  "viewAll": "View all",
+  "noOrders": "No orders yet.",
+  "addresses": "Addresses",
+  "wishlist": "Wishlist",
+  "all": "All",
+  "placed": "Placed on",
+  "total": "Total",
+  "demoOrders": "Demo store: these are sample orders.",
+  "status": {
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered"
+  },
+  "profileTitle": "Your profile",
+  "profileSub": "Update how your name appears in the store.",
+  "emailLocked": "Your email can't be changed.",
+  "accountType": "Account type",
+  "admin": "Admin",
+  "customer": "Customer",
+  "save": "Save changes",
+  "saved": "Profile updated",
+  "addTitle": "Add a new address",
+  "label": "Label (Home, Work…)",
+  "street": "Street address",
+  "city": "City",
+  "phone": "Phone",
+  "add": "Add address",
+  "addressAdded": "Address saved",
+  "noAddresses": "You haven't saved any addresses yet.",
+  "remove": "Remove address"
+},
     "wishlist": {
         "added": "{{name}} added to wishlist",
         "removed": "{{name}} removed from wishlist"
@@ -82,7 +249,12 @@
             "chipDisplay": "Display",
             "chipNetwork": "Network",
             "scroll": "Scroll",
-            "imageAlt": "Featured flagship smartphone"
+            "imageAlt": "Featured flagship smartphone",
+            "chipLighting": "Lighting",
+            "chipResponse": "Response",
+            "chipConnection": "Connection",
+            "chipBattery": "Battery",
+            "chipVideo": "Video"
         },
         "marquee": {
             "drops": "New drops",
@@ -121,9 +293,281 @@
                 "left": "Only {{n}} left"
             },
             "brands": {
-  "eyebrow": "Trusted partners",
-  "title": "Top brands, all in one place"
-}
+                "title": "Top brands, all in one place",
+                "shop": "Shop {{name}}",
+                "tags": {
+                    "apple": "Phones, laptops and wearables",
+                    "samsung": "Galaxy phones, TVs and displays",
+                    "sony": "Audio, cameras and TVs",
+                    "xiaomi": "Smartphones and smart home",
+                    "google": "Pixel phones and Nest devices",
+                    "lg": "OLED TVs and displays",
+                    "bose": "Premium headphones and speakers",
+                    "jbl": "Portable speakers and audio",
+                    "dell": "Laptops and monitors",
+                    "hp": "Laptops and printers",
+                    "lenovo": "ThinkPad and Legion laptops",
+                    "asus": "Laptops and gaming gear",
+                    "acer": "Laptops and monitors",
+                    "razer": "Gaming peripherals",
+                    "playstation": "Consoles and controllers",
+                    "nikon": "Cameras and lenses"
+                }
+            }
+        },
+        "reviews": {
+            "title": "Loved by customers",
+            "outOf": "out of 5",
+            "based": "From 20,000+ happy customers",
+            "verified": "Verified",
+            "prev": "Previous",
+            "next": "Next",
+            "description": "Real reviews from people who bought, used and kept coming back. See why they trust Shop-Mart for their tech.",
+            "shop": "Shop now",
+            "explore": "Browse categories",
+            "verifiedBuyer": "Verified buyer",
+            "bought": "Bought",
+            "items": {
+                "r1": "The camera is unreal and it arrived in two days. Setup took five minutes.",
+                "r2": "Fast, quiet, and the screen is gorgeous. Best laptop I've owned for work.",
+                "r3": "The noise cancelling is spot on. I wear them on the train every day.",
+                "r4": "Games load instantly and it runs cool. Delivery was a day late, but support sorted it fast.",
+                "r5": "Battery lasts days and the display is bright outdoors. Great value for the price.",
+                "r6": "Sharp photos right out of the box. The kit lens is better than I expected."
+            }
+        },
+        "why": {
+            "title": "Why shop with us",
+            "subtitle": "Everything you need to buy with confidence.",
+            "delivery": {
+                "title": "Free delivery",
+                "text": "Free on orders over $50, at your door in 2 days."
+            },
+            "support": {
+                "title": "24/7 support",
+                "text": "Real people ready to help, at any hour."
+            },
+            "payment": {
+                "title": "Secure payment",
+                "text": "Encrypted checkout with every major card."
+            },
+            "genuine": {
+                "title": "100% genuine",
+                "text": "Original products from the brands you trust, with warranty."
+            },
+            "returns": {
+                "title": "30-day returns",
+                "text": "Changed your mind? Send it back within 30 days, no questions asked."
+            },
+            "deliveryChip": "2 days",
+            "online": "Support online",
+            "chatQ": "Where's my order?",
+            "chatA": "Out for delivery, arrives today.",
+            "encrypted": "Encrypted",
+            "steps": {
+                "request": "Request return",
+                "pickup": "Free pickup",
+                "checked": "Item checked",
+                "refund": "Refund sent"
+            }
+        }
+    },
+    "shop": {
+        "all": "All products",
+        "hero": {
+            "allTop": "All",
+            "allBottom": "Products",
+            "shopTop": "Shop",
+            "spotlight": "Top pick",
+            "browse": "Browse all",
+            "deals": "Shop deals",
+            "statProducts": "Products",
+            "statBrands": "Brands",
+            "statDeals": "Deals"
+        },
+        "taglines": {
+            "all": "Everything electronic, in one place.",
+            "smartphones": "Flagship phones and everyday favorites.",
+            "laptops": "Power for work, school and play.",
+            "audio": "Headphones, earbuds and speakers.",
+            "smartwatches": "Track, connect and stay on time.",
+            "cameras": "Capture every moment in detail.",
+            "gaming": "Consoles and gear for serious play.",
+            "tvs": "Big screens, bigger picture.",
+            "tablets": "Light, fast and made to be carried.",
+            "accessories": "The small things that make a big difference.",
+            "smart-home": "Make your home a little smarter."
+        },
+        "productsLabel_one": "product",
+        "productsLabel_other": "products",
+        "showing_one": "Showing {{count}} product",
+        "showing_other": "Showing {{count}} products",
+        "searchPlaceholder": "Search products...",
+        "clearSearch": "Clear search",
+        "sort": {
+            "label": "Sort by",
+            "featured": "Featured",
+            "price-asc": "Price: low to high",
+            "price-desc": "Price: high to low",
+            "rating": "Top rated",
+            "newest": "Newest"
+        },
+        "view": {
+            "grid": "Grid view",
+            "list": "List view"
+        },
+        "filters": {
+            "title": "Filters",
+            "button": "Filters",
+            "reset": "Reset all",
+            "close": "Close",
+            "brand": "Brand",
+            "price": "Price",
+            "rating": "Minimum rating",
+            "any": "Any",
+            "availability": "Availability",
+            "stock": "In stock only",
+            "sale": "On sale",
+            "show_one": "Show {{count}} result",
+            "show_other": "Show {{count}} results"
+        },
+        "chips": {
+            "search": "Search: \"{{q}}\"",
+            "rating": "{{n}}+ stars",
+            "remove": "Remove filter"
+        },
+        "empty": {
+            "title": "Nothing matches your filters",
+            "text": "Try removing a filter or searching for something else.",
+            "brandText": "We don't carry {{brand}} yet. Try another brand.",
+            "reset": "Reset filters"
+        },
+        "card": {
+            "view": "View",
+            "new": "New",
+            "soldOut": "Sold out",
+            "add": "Add to cart",
+            "addAria": "Add {{name}} to cart"
+        }
+    },
+    "product": {
+        "inStock": "In stock",
+        "addToCart": "Add to cart",
+        "wishlist": "Wishlist",
+        "addCompare": "Add to compare",
+        "inCompare": "Added to compare",
+        "readReviews": "Read reviews ({{n}})",
+        "seeAlso": "See also",
+        "noSpecs": "Specs for this product are coming soon.",
+        "notFound": {
+            "title": "Product not found",
+            "text": "This product doesn't exist or is no longer available.",
+            "back": "Back to shop"
+        },
+        "compare": {
+            "title": "Compare",
+            "clear": "Clear",
+            "remove": "Remove",
+            "limit": "You can compare up to 3 products",
+            "added": "{{name}} added to compare",
+            "removed": "{{name}} removed from compare"
+        },
+        "tabs": {
+            "about": "About",
+            "specs": "Specs",
+            "reviews": "Reviews",
+            "guarantee": "Guarantee",
+            "delivery": "Delivery"
+        },
+        "about": {
+            "brand": "Brand",
+            "category": "Category",
+            "availability": "Availability"
+        },
+        "reviews": {
+            "based": "Based on {{n}} reviews",
+            "verified": "Verified buyer",
+            "items": {
+                "a": {
+                    "name": "Sarah M.",
+                    "text": "Exactly as described and it arrived in two days. Great value for the price."
+                },
+                "b": {
+                    "name": "Daniel K.",
+                    "text": "Build quality is excellent. I have used it every day since and love it."
+                },
+                "c": {
+                    "name": "Amira L.",
+                    "text": "Very good overall. Setup was easy and support answered fast."
+                }
+            }
+        },
+        "guarantee": {
+            "warranty": {
+                "title": "2-year warranty",
+                "text": "Every product is covered by a full 2-year manufacturer warranty."
+            },
+            "genuine": {
+                "title": "100% genuine",
+                "text": "Original products from authorized brands, with proof of purchase."
+            },
+            "returns": {
+                "title": "30-day returns",
+                "text": "Changed your mind? Send it back within 30 days, no questions asked."
+            }
+        },
+        "delivery": {
+            "free": {
+                "title": "Free delivery",
+                "text": "Free on orders over $50, straight to your door."
+            },
+            "fast": {
+                "title": "Arrives in 2 days",
+                "text": "Orders placed before 4 PM ship the same day."
+            },
+            "tracking": {
+                "title": "Live tracking",
+                "text": "Follow your package from our warehouse to your doorstep."
+            }
+        },
+        "spec": {
+            "display": "Display",
+            "chip": "Chip",
+            "processor": "Processor",
+            "memory": "Memory",
+            "storage": "Storage",
+            "graphics": "Graphics",
+            "camera": "Camera",
+            "video": "Video",
+            "sensor": "Sensor",
+            "lens": "Lens mount",
+            "autofocus": "Autofocus",
+            "stabilization": "Stabilization",
+            "burst": "Burst shooting",
+            "viewfinder": "Viewfinder",
+            "battery": "Battery",
+            "charging": "Charging",
+            "playtime": "Playtime",
+            "os": "System",
+            "connectivity": "Connectivity",
+            "ports": "Ports",
+            "weight": "Weight",
+            "water": "Water resistance",
+            "material": "Material",
+            "drivers": "Drivers",
+            "noise": "Noise cancelling",
+            "sound": "Sound",
+            "refresh": "Refresh rate",
+            "hdr": "HDR",
+            "smart": "Smart platform",
+            "switches": "Switches",
+            "lighting": "Lighting",
+            "compatibility": "Compatibility",
+            "sensors": "Health sensors",
+            "accessories": "Accessories",
+            "assistant": "Assistant",
+            "haptics": "Haptics",
+            "gaming": "Gaming"
         }
     }
 }

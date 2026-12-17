@@ -4,6 +4,8 @@ import Categories from "../pages/home/categories";
 import Featured from "../pages/home/featured";
 import Deal from "../pages/home/deal";
 import Brands from "../pages/home/brands";
+import Reviews from "../pages/home/reviews";
+import Why from "../pages/home/why";
 
 export default function Home() {
   return (
@@ -14,6 +16,8 @@ export default function Home() {
       <Featured />
       <Deal />
       <Brands />
+      <Reviews />
+      <Why />
     </>
   );
 }

@@ -28,11 +28,13 @@ export function AuthProvider({ children }) {
     setUser({ name, email, role: "user" });
   };
 
+  const updateProfile = (data) => setUser((u) => (u ? { ...u, ...data } : u));
+
   const logout = () => setUser(null);
 
   return (
     <AuthContext.Provider
-      value={{ user, isLoggedIn: !!user, login, register, logout }}
+      value={{ user, isLoggedIn: !!user, login, register, updateProfile, logout }}
     >
       {children}
     </AuthContext.Provider>

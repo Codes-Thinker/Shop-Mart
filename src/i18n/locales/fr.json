@@ -47,6 +47,173 @@
         "remove": "Supprimer",
         "added": "{{name}} ajouté au panier"
     },
+    "cartPage": {
+        "items_one": "{{count}} article",
+        "items_other": "{{count}} articles",
+        "clear": "Vider le panier",
+        "freeLeft": "Ajoutez encore {{amount}} pour la livraison gratuite",
+        "freeDone": "Livraison gratuite débloquée",
+        "couponPlaceholder": "Code promo",
+        "apply": "Appliquer",
+        "invalidCoupon": "Ce code n'est pas valide",
+        "discount": "Réduction",
+        "shipping": "Livraison",
+        "free": "Gratuite",
+        "total": "Total",
+        "codes": "Essayez SAVE10 ou WELCOME15"
+    },
+    "wishlistPage": {
+        "title": "Votre liste de souhaits",
+        "empty": "Votre liste de souhaits est vide",
+        "emptyText": "Appuyez sur le cœur d'un produit pour le garder ici.",
+        "saved": "Articles enregistrés",
+        "value": "Valeur totale",
+        "onSale": "En promotion",
+        "moveToCart": "Ajouter au panier"
+    },
+    "checkout": {
+        "title": "Paiement",
+        "steps": {
+            "shipping": "Livraison",
+            "payment": "Paiement",
+            "review": "Récapitulatif"
+        },
+        "fullName": "Nom complet",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "country": "Pays",
+        "address": "Adresse",
+        "city": "Ville",
+        "postal": "Code postal",
+        "delivery": "Mode de livraison",
+        "standard": "Livraison standard",
+        "standardNote": "3 à 5 jours ouvrés",
+        "express": "Livraison express",
+        "expressNote": "1 à 2 jours ouvrés",
+        "free": "Gratuite",
+        "card": "Carte bancaire",
+        "cod": "Paiement à la livraison",
+        "codNote": "Payez à la réception de votre commande",
+        "cardNumber": "Numéro de carte",
+        "cardName": "Nom sur la carte",
+        "expiry": "Date d'expiration",
+        "cvc": "CVC",
+        "demoNote": "Boutique de démonstration : aucun paiement réel.",
+        "continue": "Continuer",
+        "back": "Retour",
+        "placeOrder": "Passer la commande",
+        "summary": "Récapitulatif de la commande",
+        "total": "Total",
+        "edit": "Modifier",
+        "shipTo": "Livrer à",
+        "paymentLabel": "Paiement et livraison",
+        "required": "Ce champ est obligatoire",
+        "invalidEmail": "Saisissez une adresse e-mail valide",
+        "invalidPhone": "Saisissez un numéro valide",
+        "invalidCard": "Saisissez un numéro de carte à 16 chiffres",
+        "invalidExpiry": "Utilisez le format MM/AA",
+        "invalidCvc": "Saisissez 3 ou 4 chiffres",
+        "orderPlaced": "Commande passée !",
+        "thanks": "Merci. Une confirmation sera envoyée à {{email}}.",
+        "orderNumber": "Numéro de commande",
+        "continueShopping": "Continuer vos achats"
+    },
+    "auth": {
+        "loginTitle": "Bon retour",
+        "loginSub": "Connectez-vous pour suivre vos commandes et garder votre liste de souhaits.",
+        "registerTitle": "Créez votre compte",
+        "registerSub": "Rejoignez Shop-Mart en moins d'une minute.",
+        "name": "Nom complet",
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "confirm": "Confirmer le mot de passe",
+        "showPw": "Afficher le mot de passe",
+        "hidePw": "Masquer le mot de passe",
+        "loginBtn": "Se connecter",
+        "registerBtn": "Créer le compte",
+        "noAccount": "Nouveau ici ?",
+        "haveAccount": "Vous avez déjà un compte ?",
+        "back": "Retour à l'accueil",
+        "required": "Ce champ est obligatoire",
+        "invalidEmail": "Saisissez une adresse e-mail valide",
+        "shortPassword": "Utilisez au moins 6 caractères",
+        "mismatch": "Les mots de passe ne correspondent pas",
+        "welcome": "Bienvenue, {{name}} !",
+        "created": "Compte créé. Bienvenue, {{name}} !",
+        "demo": "Boutique de démonstration : tout mot de passe fonctionne. Un e-mail commençant par admin obtient le rôle admin.",
+        "checkoutNotice": "Connectez-vous ou créez un compte pour passer à la caisse.",
+        "panelTitle": "Achetez malin. Vivez mieux.",
+        "panelText": "Suivez vos commandes, gardez vos favoris et payez plus vite.",
+        "perk1": "Suivi des commandes",
+        "perk2": "Liste de souhaits",
+        "perk3": "Paiement rapide",
+        "strength1": "Faible",
+        "strength2": "Moyen",
+        "strength3": "Bon",
+        "strength4": "Fort",
+        "prev": "Diapositive précédente",
+        "next": "Diapositive suivante",
+        "slides": {
+            "sound": {
+                "title": "Un son qui vous transporte",
+                "text": "Des casques de qualité studio avec réduction de bruit, livrés chez vous."
+            },
+            "phone": {
+                "title": "La puissance dans la poche",
+                "text": "Les derniers smartphones haut de gamme, appareils photo pro et grande autonomie."
+            },
+            "laptop": {
+                "title": "Travaillez sans limites",
+                "text": "Des ordinateurs fins et rapides pour créateurs, joueurs et équipes."
+            },
+            "watch": {
+                "title": "Le temps à votre poignet",
+                "text": "Des montres connectées qui suivent votre santé et vous gardent relié."
+            },
+            "gaming": {
+                "title": "Passez au niveau supérieur",
+                "text": "Consoles, manettes et accessoires pour tous les types de joueurs."
+            }
+        }
+    },
+    "dash": {
+  "welcome": "Bon retour, {{name}}",
+  "subtitle": "Voici où en est votre compte.",
+  "statOrders": "Commandes",
+  "statTransit": "En transit",
+  "statSpent": "Total dépensé",
+  "recent": "Commandes récentes",
+  "viewAll": "Tout voir",
+  "noOrders": "Aucune commande pour le moment.",
+  "addresses": "Adresses",
+  "wishlist": "Liste de souhaits",
+  "all": "Toutes",
+  "placed": "Passée le",
+  "total": "Total",
+  "demoOrders": "Boutique de démonstration : ce sont des commandes d'exemple.",
+  "status": {
+    "processing": "En préparation",
+    "shipped": "Expédiée",
+    "delivered": "Livrée"
+  },
+  "profileTitle": "Votre profil",
+  "profileSub": "Modifiez le nom affiché dans la boutique.",
+  "emailLocked": "Votre e-mail ne peut pas être modifié.",
+  "accountType": "Type de compte",
+  "admin": "Administrateur",
+  "customer": "Client",
+  "save": "Enregistrer",
+  "saved": "Profil mis à jour",
+  "addTitle": "Ajouter une adresse",
+  "label": "Libellé (Maison, Travail…)",
+  "street": "Adresse",
+  "city": "Ville",
+  "phone": "Téléphone",
+  "add": "Ajouter l'adresse",
+  "addressAdded": "Adresse enregistrée",
+  "noAddresses": "Vous n'avez pas encore d'adresse enregistrée.",
+  "remove": "Supprimer l'adresse"
+},
     "wishlist": {
         "added": "{{name}} ajouté aux favoris",
         "removed": "{{name}} retiré des favoris"
@@ -126,9 +293,281 @@
                 "left": "Plus que {{n}}"
             },
             "brands": {
-                "eyebrow": "Partenaires de confiance",
-                "title": "Les grandes marques, au même endroit"
+                "title": "Les grandes marques, au même endroit",
+                "shop": "Voir {{name}}",
+                "tags": {
+                    "apple": "Téléphones, ordinateurs et objets connectés",
+                    "samsung": "Téléphones Galaxy, TV et écrans",
+                    "sony": "Audio, appareils photo et TV",
+                    "xiaomi": "Smartphones et maison connectée",
+                    "google": "Téléphones Pixel et appareils Nest",
+                    "lg": "TV OLED et écrans",
+                    "bose": "Casques et enceintes haut de gamme",
+                    "jbl": "Enceintes portables et audio",
+                    "dell": "Ordinateurs portables et moniteurs",
+                    "hp": "Ordinateurs portables et imprimantes",
+                    "lenovo": "Ordinateurs ThinkPad et Legion",
+                    "asus": "Ordinateurs portables et gaming",
+                    "acer": "Ordinateurs portables et moniteurs",
+                    "razer": "Accessoires gaming",
+                    "playstation": "Consoles et manettes",
+                    "nikon": "Appareils photo et objectifs"
+                }
             }
+        },
+        "reviews": {
+            "title": "Adoré par nos clients",
+            "outOf": "sur 5",
+            "based": "Plus de 20 000 clients satisfaits",
+            "verified": "Vérifié",
+            "prev": "Précédent",
+            "next": "Suivant",
+            "description": "De vrais avis de clients qui ont acheté, utilisé et sont revenus. Découvrez pourquoi ils font confiance à Shop-Mart pour leur tech.",
+            "shop": "Acheter maintenant",
+            "explore": "Parcourir les catégories",
+            "verifiedBuyer": "Acheteur vérifié",
+            "bought": "Acheté",
+            "items": {
+                "r1": "L'appareil photo est incroyable et la livraison a pris deux jours. Configuration en cinq minutes.",
+                "r2": "Rapide, silencieux et l'écran est magnifique. Le meilleur ordinateur que j'aie eu pour travailler.",
+                "r3": "La réduction de bruit est parfaite. Je les porte tous les jours dans le train.",
+                "r4": "Les jeux se lancent instantanément et la console reste fraîche. Livraison avec un jour de retard, mais le support a réglé ça vite.",
+                "r5": "La batterie tient plusieurs jours et l'écran est lumineux en extérieur. Excellent rapport qualité-prix.",
+                "r6": "Des photos nettes dès la sortie de la boîte. L'objectif fourni est meilleur que prévu."
+            }
+        },
+        "why": {
+            "title": "Pourquoi acheter chez nous",
+            "subtitle": "Tout pour acheter en toute confiance.",
+            "delivery": {
+                "title": "Livraison gratuite",
+                "text": "Gratuite dès 50 $ d'achat, chez vous en 2 jours."
+            },
+            "support": {
+                "title": "Assistance 24h/24",
+                "text": "De vraies personnes pour vous aider, à toute heure."
+            },
+            "payment": {
+                "title": "Paiement sécurisé",
+                "text": "Paiement chiffré avec toutes les grandes cartes."
+            },
+            "genuine": {
+                "title": "100 % authentique",
+                "text": "Des produits originaux des marques de confiance, avec garantie."
+            },
+            "returns": {
+                "title": "Retours sous 30 jours",
+                "text": "Vous avez changé d'avis ? Renvoyez-le sous 30 jours, sans question."
+            },
+            "deliveryChip": "2 jours",
+            "online": "Assistance en ligne",
+            "chatQ": "Où est ma commande ?",
+            "chatA": "En cours de livraison, elle arrive aujourd'hui.",
+            "encrypted": "Chiffré",
+            "steps": {
+                "request": "Demande de retour",
+                "pickup": "Collecte gratuite",
+                "checked": "Article vérifié",
+                "refund": "Remboursement envoyé"
+            }
+        }
+    },
+    "shop": {
+        "all": "Tous les produits",
+        "hero": {
+            "allTop": "Tous les",
+            "allBottom": "Produits",
+            "shopTop": "Boutique",
+            "spotlight": "Coup de cœur",
+            "browse": "Tout voir",
+            "deals": "Les promos",
+            "statProducts": "Produits",
+            "statBrands": "Marques",
+            "statDeals": "Promos"
+        },
+        "taglines": {
+            "all": "Tout l'électronique, au même endroit.",
+            "smartphones": "Les téléphones phares et les favoris du quotidien.",
+            "laptops": "La puissance pour travailler, étudier et jouer.",
+            "audio": "Casques, écouteurs et enceintes.",
+            "smartwatches": "Suivez, connectez-vous et restez à l'heure.",
+            "cameras": "Capturez chaque instant dans les moindres détails.",
+            "gaming": "Consoles et accessoires pour les vrais joueurs.",
+            "tvs": "De grands écrans pour une image encore plus grande.",
+            "tablets": "Légères, rapides et faites pour voyager.",
+            "accessories": "Les petits détails qui font toute la différence.",
+            "smart-home": "Rendez votre maison un peu plus intelligente."
+        },
+        "productsLabel_one": "produit",
+        "productsLabel_other": "produits",
+        "showing_one": "{{count}} produit affiché",
+        "showing_other": "{{count}} produits affichés",
+        "searchPlaceholder": "Rechercher des produits...",
+        "clearSearch": "Effacer la recherche",
+        "sort": {
+            "label": "Trier par",
+            "featured": "En vedette",
+            "price-asc": "Prix : croissant",
+            "price-desc": "Prix : décroissant",
+            "rating": "Mieux notés",
+            "newest": "Nouveautés"
+        },
+        "view": {
+            "grid": "Affichage en grille",
+            "list": "Affichage en liste"
+        },
+        "filters": {
+            "title": "Filtres",
+            "button": "Filtres",
+            "reset": "Tout effacer",
+            "close": "Fermer",
+            "brand": "Marque",
+            "price": "Prix",
+            "rating": "Note minimale",
+            "any": "Toutes",
+            "availability": "Disponibilité",
+            "stock": "En stock uniquement",
+            "sale": "En promotion",
+            "show_one": "Voir {{count}} résultat",
+            "show_other": "Voir {{count}} résultats"
+        },
+        "chips": {
+            "search": "Recherche : « {{q}} »",
+            "rating": "{{n}}+ étoiles",
+            "remove": "Retirer le filtre"
+        },
+        "empty": {
+            "title": "Aucun produit ne correspond à vos filtres",
+            "text": "Essayez de retirer un filtre ou de chercher autre chose.",
+            "brandText": "Nous ne proposons pas encore {{brand}}. Essayez une autre marque.",
+            "reset": "Réinitialiser les filtres"
+        },
+        "card": {
+            "view": "Voir",
+            "new": "Nouveau",
+            "soldOut": "Épuisé",
+            "add": "Ajouter au panier",
+            "addAria": "Ajouter {{name}} au panier"
+        }
+    },
+    "product": {
+        "inStock": "En stock",
+        "addToCart": "Ajouter au panier",
+        "wishlist": "Favoris",
+        "addCompare": "Ajouter à la comparaison",
+        "inCompare": "Ajouté à la comparaison",
+        "readReviews": "Lire les avis ({{n}})",
+        "seeAlso": "À voir aussi",
+        "noSpecs": "Les caractéristiques de ce produit arrivent bientôt.",
+        "notFound": {
+            "title": "Produit introuvable",
+            "text": "Ce produit n'existe pas ou n'est plus disponible.",
+            "back": "Retour à la boutique"
+        },
+        "compare": {
+            "title": "Comparer",
+            "clear": "Vider",
+            "remove": "Retirer",
+            "limit": "Vous pouvez comparer jusqu'à 3 produits",
+            "added": "{{name}} ajouté à la comparaison",
+            "removed": "{{name}} retiré de la comparaison"
+        },
+        "tabs": {
+            "about": "À propos",
+            "specs": "Caractéristiques",
+            "reviews": "Avis",
+            "guarantee": "Garantie",
+            "delivery": "Livraison"
+        },
+        "about": {
+            "brand": "Marque",
+            "category": "Catégorie",
+            "availability": "Disponibilité"
+        },
+        "reviews": {
+            "based": "Basé sur {{n}} avis",
+            "verified": "Acheteur vérifié",
+            "items": {
+                "a": {
+                    "name": "Sarah M.",
+                    "text": "Conforme à la description et livré en deux jours. Très bon rapport qualité-prix."
+                },
+                "b": {
+                    "name": "Daniel K.",
+                    "text": "La qualité de fabrication est excellente. Je l'utilise tous les jours et je l'adore."
+                },
+                "c": {
+                    "name": "Amira L.",
+                    "text": "Très bien dans l'ensemble. Installation facile et support réactif."
+                }
+            }
+        },
+        "guarantee": {
+            "warranty": {
+                "title": "Garantie de 2 ans",
+                "text": "Chaque produit est couvert par une garantie constructeur de 2 ans."
+            },
+            "genuine": {
+                "title": "100 % authentique",
+                "text": "Des produits originaux de marques agréées, avec preuve d'achat."
+            },
+            "returns": {
+                "title": "Retours sous 30 jours",
+                "text": "Vous avez changé d'avis ? Renvoyez-le sous 30 jours, sans question."
+            }
+        },
+        "delivery": {
+            "free": {
+                "title": "Livraison gratuite",
+                "text": "Gratuite dès 50 $ d'achat, directement chez vous."
+            },
+            "fast": {
+                "title": "Livré en 2 jours",
+                "text": "Les commandes passées avant 16 h partent le jour même."
+            },
+            "tracking": {
+                "title": "Suivi en direct",
+                "text": "Suivez votre colis de notre entrepôt jusqu'à votre porte."
+            }
+        },
+        "spec": {
+            "display": "Écran",
+            "chip": "Puce",
+            "processor": "Processeur",
+            "memory": "Mémoire",
+            "storage": "Stockage",
+            "graphics": "Graphiques",
+            "camera": "Appareil photo",
+            "video": "Vidéo",
+            "sensor": "Capteur",
+            "lens": "Monture",
+            "autofocus": "Autofocus",
+            "stabilization": "Stabilisation",
+            "burst": "Rafale",
+            "viewfinder": "Viseur",
+            "battery": "Batterie",
+            "charging": "Charge",
+            "playtime": "Autonomie",
+            "os": "Système",
+            "connectivity": "Connectivité",
+            "ports": "Ports",
+            "weight": "Poids",
+            "water": "Étanchéité",
+            "material": "Matériaux",
+            "drivers": "Transducteurs",
+            "noise": "Réduction de bruit",
+            "sound": "Son",
+            "refresh": "Fréquence",
+            "hdr": "HDR",
+            "smart": "Plateforme",
+            "switches": "Switchs",
+            "lighting": "Éclairage",
+            "compatibility": "Compatibilité",
+            "sensors": "Capteurs santé",
+            "accessories": "Accessoires",
+            "assistant": "Assistant",
+            "haptics": "Retour haptique",
+            "gaming": "Gaming"
         }
     }
 }
