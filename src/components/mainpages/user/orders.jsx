@@ -3,30 +3,40 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { orders, STATUSES, getLines, getTotal } from "../../../data/orders";
 import { formatPrice } from "../../../utils/helpers";
+import CountUp from "../../common/countup";
+import OrderTracker from "../../common/ordertracker";
 import StatusBadge from "../../common/statusbadge";
 
 export default function Orders() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState("all");
 
-  const shown = [...orders]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .filter((o) => filter === "all" || o.status === filter);
+  const sorted = [...orders].sort((a, b) => b.date.localeCompare(a.date));
+  const shown = sorted.filter((o) => filter === "all" || o.status === filter);
+  const countOf = (s) =>
+    s === "all" ? orders.length : orders.filter((o) => o.status === s).length;
+  const spent = orders.reduce((sum, o) => sum + getTotal(o), 0);
 
   const tab = (active) =>
-    `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-      active
-        ? "bg-accent text-bg"
-        : "border border-border text-muted hover:text-text"
+    `relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+      active ? "text-bg" : "border border-border text-muted hover:text-text"
     }`;
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-4xl font-extrabold tracking-tight">
-          {t("nav.orders")}
-        </h1>
-        <p className="mt-2 text-xs text-muted">{t("dash.demoOrders")}</p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight">
+            {t("nav.orders")}
+          </h1>
+          <p className="mt-2 text-xs text-muted">{t("dash.demoOrders")}</p>
+        </div>
+        <div className="rounded-2xl border border-border bg-surface px-5 py-3">
+          <p className="text-xs text-muted">{t("dash.statSpent")}</p>
+          <p className="font-heading text-2xl font-extrabold text-accent">
+            <CountUp value={spent} format={formatPrice} />
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -37,23 +47,33 @@ export default function Orders() {
             onClick={() => setFilter(s)}
             className={tab(filter === s)}
           >
-            {s === "all" ? t("dash.all") : t(`dash.status.${s}`)}
+            {filter === s && (
+              <motion.span
+                layoutId="order-filter"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-accent"
+              />
+            )}
+            <span className="relative">
+              {s === "all" ? t("dash.all") : t(`dash.status.${s}`)} ({countOf(s)})
+            </span>
           </button>
         ))}
       </div>
 
       <div className="space-y-4">
         <AnimatePresence mode="popLayout">
-          {shown.map((order) => (
+          {shown.map((order, i) => (
             <motion.article
               key={order.id}
               layout
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97 }}
-              className="rounded-3xl border border-border bg-surface p-6"
+              transition={{ delay: i * 0.05, duration: 0.45 }}
+              className="rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-accent/40"
             >
-              <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+              <header className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-heading text-lg font-bold">{order.id}</p>
                   <p className="text-sm text-muted">
@@ -63,7 +83,11 @@ export default function Orders() {
                 <StatusBadge status={order.status} />
               </header>
 
-              <ul className="divide-y divide-border">
+              <div className="my-6">
+                <OrderTracker status={order.status} />
+              </div>
+
+              <ul className="divide-y divide-border border-t border-border">
                 {getLines(order).map(({ product, qty }) => (
                   <li key={product.id} className="flex items-center gap-4 py-4">
                     <img
@@ -75,9 +99,7 @@ export default function Orders() {
                       <p className="truncate font-semibold">{product.name}</p>
                       <p className="text-sm text-muted">× {qty}</p>
                     </div>
-                    <p className="font-semibold">
-                      {formatPrice(product.price * qty)}
-                    </p>
+                    <p className="font-semibold">{formatPrice(product.price * qty)}</p>
                   </li>
                 ))}
               </ul>

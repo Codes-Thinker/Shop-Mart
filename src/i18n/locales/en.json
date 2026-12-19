@@ -177,43 +177,214 @@
         }
     },
     "dash": {
-  "welcome": "Welcome back, {{name}}",
-  "subtitle": "Here's what's happening with your account.",
-  "statOrders": "Total orders",
-  "statTransit": "In transit",
-  "statSpent": "Total spent",
-  "recent": "Recent orders",
-  "viewAll": "View all",
-  "noOrders": "No orders yet.",
-  "addresses": "Addresses",
-  "wishlist": "Wishlist",
-  "all": "All",
-  "placed": "Placed on",
-  "total": "Total",
-  "demoOrders": "Demo store: these are sample orders.",
-  "status": {
-    "processing": "Processing",
-    "shipped": "Shipped",
-    "delivered": "Delivered"
-  },
-  "profileTitle": "Your profile",
-  "profileSub": "Update how your name appears in the store.",
-  "emailLocked": "Your email can't be changed.",
-  "accountType": "Account type",
-  "admin": "Admin",
-  "customer": "Customer",
-  "save": "Save changes",
-  "saved": "Profile updated",
-  "addTitle": "Add a new address",
-  "label": "Label (Home, Work…)",
-  "street": "Street address",
-  "city": "City",
-  "phone": "Phone",
-  "add": "Add address",
-  "addressAdded": "Address saved",
-  "noAddresses": "You haven't saved any addresses yet.",
-  "remove": "Remove address"
-},
+        "welcome": "Welcome back, {{name}}",
+        "subtitle": "Here's what's happening with your account.",
+        "statOrders": "Total orders",
+        "statTransit": "In transit",
+        "statSpent": "Total spent",
+        "recent": "Recent orders",
+        "viewAll": "View all",
+        "noOrders": "No orders yet.",
+        "addresses": "Addresses",
+        "wishlist": "Wishlist",
+        "all": "All",
+        "placed": "Placed on",
+        "total": "Total",
+        "demoOrders": "Demo store: these are sample orders.",
+        "status": {
+            "processing": "Processing",
+            "shipped": "Shipped",
+            "delivered": "Delivered"
+        },
+        "profileTitle": "Your profile",
+        "profileSub": "Update how your name appears in the store.",
+        "emailLocked": "Your email can't be changed.",
+        "accountType": "Account type",
+        "admin": "Admin",
+        "customer": "Customer",
+        "save": "Save changes",
+        "saved": "Profile updated",
+        "addTitle": "Add a new address",
+        "label": "Label (Home, Work…)",
+        "street": "Street address",
+        "city": "City",
+        "phone": "Phone",
+        "add": "Add address",
+        "addressAdded": "Address saved",
+        "noAddresses": "You haven't saved any addresses yet.",
+        "remove": "Remove address",
+        "greetMorning": "Good morning",
+        "greetAfternoon": "Good afternoon",
+        "greetEvening": "Good evening",
+        "heroText": "Here's your store at a glance: orders, spending and what's on its way.",
+        "shopNow": "Continue shopping",
+        "statWishlist": "Saved items",
+        "spendTitle": "Spending",
+        "spendSub": "Your last 6 months",
+        "complete": "Profile completeness",
+        "chkName": "Account created",
+        "chkAddress": "Add a delivery address",
+        "chkWishlist": "Save a wishlist item",
+        "chkOrder": "Place an order",
+        "activeOrder": "Order on its way",
+        "noActive": "No orders on the way right now.",
+        "quick": "Quick actions",
+        "qShop": "Browse shop",
+        "qCart": "Open cart",
+        "qAddr": "Addresses",
+        "qProfile": "Edit profile",
+        "fromWishlist": "From your wishlist"
+    },
+    "aboutPage": {
+        "hero": {
+            "eyebrow": "About Shop-Mart",
+            "est": "Est. 2019",
+            "l1": "We make",
+            "l2": "great tech",
+            "l3": "easy to",
+            "l4": "love",
+            "text": "Shop-Mart brings genuine electronics, honest prices and real support together, so you can buy the gear you want with total confidence.",
+            "shop": "Start shopping",
+            "contact": "Contact us",
+            "badge": "Genuine • Fast • Secure • Genuine • Fast • Secure • ",
+            "ribbon": [
+                "100% genuine",
+                "Free delivery",
+                "24/7 support",
+                "Secure payment",
+                "30-day returns"
+            ],
+            "globeCountries": "24 countries",
+            "globeDelivery": "2-day delivery"
+        },
+        "stats": {
+            "customers": "Happy customers",
+            "products": "Products in stock",
+            "countries": "Countries delivered to",
+            "years": "Years in business"
+        },
+        "story": {
+            "eyebrow": "Our story",
+            "title": "From a small idea to a trusted store",
+            "text": "We started with one simple belief: buying electronics should be exciting, not stressful. Here is how we got here.",
+            "since": "Since 2019",
+            "sinceSub": "Built by people who love tech",
+            "m1": {
+                "title": "The first order",
+                "text": "Shop-Mart opens with a handful of headphones and a promise of honest advice."
+            },
+            "m2": {
+                "title": "10,000 customers",
+                "text": "Word of mouth grows the store, and we add phones, laptops and gaming gear."
+            },
+            "m3": {
+                "title": "Our own warehouse",
+                "text": "A bigger warehouse and new courier partners bring delivery down to two days."
+            },
+            "m4": {
+                "title": "Today",
+                "text": "Thousands of products, a global community and a support team that is always on."
+            }
+        },
+        "values": {
+            "eyebrow": "What we stand for",
+            "title": "Four promises we keep",
+            "text": "Every order we ship is built on these.",
+            "v1": {
+                "title": "100% genuine",
+                "text": "Original products from official brands, always with warranty."
+            },
+            "v2": {
+                "title": "Fast delivery",
+                "text": "Free shipping over $50 and most orders at your door in two days."
+            },
+            "v3": {
+                "title": "Secure payment",
+                "text": "Encrypted checkout that protects every purchase."
+            },
+            "v4": {
+                "title": "Real support",
+                "text": "Friendly people ready to help at any hour, any day."
+            }
+        },
+        "team": {
+            "eyebrow": "Our team",
+            "title": "Meet the people behind Shop-Mart",
+            "text": "A small crew of tech lovers who answer your messages, pack your orders and sweat the details.",
+            "yearsExp": "years exp",
+            "expertise": "Expertise",
+            "milestones": "Key milestones",
+            "orbitHint": "Click a portrait to meet them.",
+            "members": {
+                "emma": {
+                    "role": "CEO & Founder",
+                    "location": "United States",
+                    "bio": "Visionary leader who started Shop-Mart so buying tech would be simple, fast and honest. Sets the strategy and keeps every team pointed at the customer.",
+                    "m1": "Retail Innovator Award 2024",
+                    "m2": "Top 40 Under 40"
+                },
+                "liam": {
+                    "role": "Head of Operations",
+                    "location": "United Kingdom",
+                    "bio": "Keeps every order moving from warehouse shelf to front door. Built the logistics network behind our two-day delivery promise.",
+                    "m1": "Two-day delivery launched",
+                    "m2": "99.2% on-time shipping"
+                },
+                "sofia": {
+                    "role": "Creative Director",
+                    "location": "Italy",
+                    "bio": "Shapes how Shop-Mart looks and feels, from the first banner to the last checkout button, and sweats every pixel so you do not have to.",
+                    "m1": "Design Week Finalist 2025",
+                    "m2": "Brand refresh led"
+                },
+                "lucas": {
+                    "role": "Head of Engineering",
+                    "location": "Germany",
+                    "bio": "Leads the engineers who keep the store fast and reliable, even on the busiest sale days. Believes good software feels invisible.",
+                    "m1": "Zero-downtime launch",
+                    "m2": "Page speed cut by 60%"
+                },
+                "chloe": {
+                    "role": "Customer Support Lead",
+                    "location": "France",
+                    "bio": "Leads the team that answers at any hour, with real people and real fixes. Turns tricky problems into loyal customers.",
+                    "m1": "4.9 satisfaction score",
+                    "m2": "24/7 team built"
+                }
+            }
+        },
+        "faq": {
+            "eyebrow": "FAQ",
+            "title": "Questions we hear a lot",
+            "text": "Can't find your answer? Our team is one message away.",
+            "q1": {
+                "q": "Are your products genuine?",
+                "a": "Yes. We buy directly from brands and authorised distributors, and every product comes with its manufacturer warranty."
+            },
+            "q2": {
+                "q": "How long does delivery take?",
+                "a": "Most orders arrive in about two days. Delivery is free on orders over $50."
+            },
+            "q3": {
+                "q": "Can I return an item?",
+                "a": "You can return any item within 30 days. We arrange a free pickup and refund you once it is checked."
+            },
+            "q4": {
+                "q": "Which payment methods do you accept?",
+                "a": "All major credit and debit cards, processed through an encrypted checkout."
+            },
+            "q5": {
+                "q": "How do I contact support?",
+                "a": "Use the contact page and we will reply quickly. We are available every day of the week."
+            }
+        },
+        "cta": {
+            "title": "Ready to find your next favourite gadget?",
+            "text": "Browse the shop or get in touch. We're happy to help you choose.",
+            "shop": "Browse the shop",
+            "contact": "Talk to us"
+        }
+    },
     "wishlist": {
         "added": "{{name}} added to wishlist",
         "removed": "{{name}} removed from wishlist"
@@ -280,39 +451,39 @@
                 "sale": "Sale",
                 "new": "New",
                 "hot": "Hot"
-            },
-            "deal": {
-                "badge": "Deal of the day",
-                "endsIn": "Offer ends in",
-                "hours": "Hours",
-                "minutes": "Minutes",
-                "seconds": "Seconds",
-                "addToCart": "Add to cart",
-                "viewProduct": "View product",
-                "view": "View",
-                "left": "Only {{n}} left"
-            },
-            "brands": {
-                "title": "Top brands, all in one place",
-                "shop": "Shop {{name}}",
-                "tags": {
-                    "apple": "Phones, laptops and wearables",
-                    "samsung": "Galaxy phones, TVs and displays",
-                    "sony": "Audio, cameras and TVs",
-                    "xiaomi": "Smartphones and smart home",
-                    "google": "Pixel phones and Nest devices",
-                    "lg": "OLED TVs and displays",
-                    "bose": "Premium headphones and speakers",
-                    "jbl": "Portable speakers and audio",
-                    "dell": "Laptops and monitors",
-                    "hp": "Laptops and printers",
-                    "lenovo": "ThinkPad and Legion laptops",
-                    "asus": "Laptops and gaming gear",
-                    "acer": "Laptops and monitors",
-                    "razer": "Gaming peripherals",
-                    "playstation": "Consoles and controllers",
-                    "nikon": "Cameras and lenses"
-                }
+            }
+        },
+        "deal": {
+            "badge": "Deal of the day",
+            "endsIn": "Offer ends in",
+            "hours": "Hours",
+            "minutes": "Minutes",
+            "seconds": "Seconds",
+            "addToCart": "Add to cart",
+            "viewProduct": "View product",
+            "view": "View",
+            "left": "Only {{n}} left"
+        },
+        "brands": {
+            "title": "Top brands, all in one place",
+            "shop": "Shop {{name}}",
+            "tags": {
+                "apple": "Phones, laptops and wearables",
+                "samsung": "Galaxy phones, TVs and displays",
+                "sony": "Audio, cameras and TVs",
+                "xiaomi": "Smartphones and smart home",
+                "google": "Pixel phones and Nest devices",
+                "lg": "OLED TVs and displays",
+                "bose": "Premium headphones and speakers",
+                "jbl": "Portable speakers and audio",
+                "dell": "Laptops and monitors",
+                "hp": "Laptops and printers",
+                "lenovo": "ThinkPad and Legion laptops",
+                "asus": "Laptops and gaming gear",
+                "acer": "Laptops and monitors",
+                "razer": "Gaming peripherals",
+                "playstation": "Consoles and controllers",
+                "nikon": "Cameras and lenses"
             }
         },
         "reviews": {

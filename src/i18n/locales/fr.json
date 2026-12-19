@@ -177,43 +177,214 @@
         }
     },
     "dash": {
-  "welcome": "Bon retour, {{name}}",
-  "subtitle": "Voici où en est votre compte.",
-  "statOrders": "Commandes",
-  "statTransit": "En transit",
-  "statSpent": "Total dépensé",
-  "recent": "Commandes récentes",
-  "viewAll": "Tout voir",
-  "noOrders": "Aucune commande pour le moment.",
-  "addresses": "Adresses",
-  "wishlist": "Liste de souhaits",
-  "all": "Toutes",
-  "placed": "Passée le",
-  "total": "Total",
-  "demoOrders": "Boutique de démonstration : ce sont des commandes d'exemple.",
-  "status": {
-    "processing": "En préparation",
-    "shipped": "Expédiée",
-    "delivered": "Livrée"
-  },
-  "profileTitle": "Votre profil",
-  "profileSub": "Modifiez le nom affiché dans la boutique.",
-  "emailLocked": "Votre e-mail ne peut pas être modifié.",
-  "accountType": "Type de compte",
-  "admin": "Administrateur",
-  "customer": "Client",
-  "save": "Enregistrer",
-  "saved": "Profil mis à jour",
-  "addTitle": "Ajouter une adresse",
-  "label": "Libellé (Maison, Travail…)",
-  "street": "Adresse",
-  "city": "Ville",
-  "phone": "Téléphone",
-  "add": "Ajouter l'adresse",
-  "addressAdded": "Adresse enregistrée",
-  "noAddresses": "Vous n'avez pas encore d'adresse enregistrée.",
-  "remove": "Supprimer l'adresse"
-},
+        "welcome": "Bon retour, {{name}}",
+        "subtitle": "Voici où en est votre compte.",
+        "statOrders": "Commandes",
+        "statTransit": "En transit",
+        "statSpent": "Total dépensé",
+        "recent": "Commandes récentes",
+        "viewAll": "Tout voir",
+        "noOrders": "Aucune commande pour le moment.",
+        "addresses": "Adresses",
+        "wishlist": "Liste de souhaits",
+        "all": "Toutes",
+        "placed": "Passée le",
+        "total": "Total",
+        "demoOrders": "Boutique de démonstration : ce sont des commandes d'exemple.",
+        "status": {
+            "processing": "En préparation",
+            "shipped": "Expédiée",
+            "delivered": "Livrée"
+        },
+        "profileTitle": "Votre profil",
+        "profileSub": "Modifiez le nom affiché dans la boutique.",
+        "emailLocked": "Votre e-mail ne peut pas être modifié.",
+        "accountType": "Type de compte",
+        "admin": "Administrateur",
+        "customer": "Client",
+        "save": "Enregistrer",
+        "saved": "Profil mis à jour",
+        "addTitle": "Ajouter une adresse",
+        "label": "Libellé (Maison, Travail…)",
+        "street": "Adresse",
+        "city": "Ville",
+        "phone": "Téléphone",
+        "add": "Ajouter l'adresse",
+        "addressAdded": "Adresse enregistrée",
+        "noAddresses": "Vous n'avez pas encore d'adresse enregistrée.",
+        "remove": "Supprimer l'adresse",
+        "greetMorning": "Bonjour",
+        "greetAfternoon": "Bon après-midi",
+        "greetEvening": "Bonsoir",
+        "heroText": "Votre boutique en un coup d'œil : commandes, dépenses et colis en route.",
+        "shopNow": "Continuer mes achats",
+        "statWishlist": "Articles sauvegardés",
+        "spendTitle": "Dépenses",
+        "spendSub": "Vos 6 derniers mois",
+        "complete": "Profil complété",
+        "chkName": "Compte créé",
+        "chkAddress": "Ajouter une adresse de livraison",
+        "chkWishlist": "Sauvegarder un article",
+        "chkOrder": "Passer une commande",
+        "activeOrder": "Commande en route",
+        "noActive": "Aucune commande en route pour le moment.",
+        "quick": "Actions rapides",
+        "qShop": "Voir la boutique",
+        "qCart": "Ouvrir le panier",
+        "qAddr": "Adresses",
+        "qProfile": "Modifier le profil",
+        "fromWishlist": "Dans votre liste de souhaits"
+    },
+    "aboutPage": {
+        "hero": {
+            "eyebrow": "À propos de Shop-Mart",
+            "est": "Depuis 2019",
+            "l1": "Nous rendons",
+            "l2": "la tech",
+            "l3": "facile à",
+            "l4": "aimer",
+            "text": "Shop-Mart réunit produits électroniques authentiques, prix honnêtes et vrai support, pour que vous achetiez en toute confiance.",
+            "shop": "Commencer mes achats",
+            "contact": "Nous contacter",
+            "badge": "Authentique • Rapide • Sécurisé • Authentique • Rapide • Sécurisé • ",
+            "ribbon": [
+                "100 % authentique",
+                "Livraison offerte",
+                "Support 24/7",
+                "Paiement sécurisé",
+                "Retours sous 30 jours"
+            ],
+            "globeCountries": "24 pays",
+            "globeDelivery": "Livraison en 2 jours"
+        },
+        "stats": {
+            "customers": "Clients satisfaits",
+            "products": "Produits en stock",
+            "countries": "Pays livrés",
+            "years": "Années d'activité"
+        },
+        "story": {
+            "eyebrow": "Notre histoire",
+            "title": "D'une petite idée à une boutique de confiance",
+            "text": "Tout est parti d'une conviction simple : acheter de l'électronique doit être un plaisir, pas un stress. Voici notre parcours.",
+            "since": "Depuis 2019",
+            "sinceSub": "Créé par des passionnés de tech",
+            "m1": {
+                "title": "La première commande",
+                "text": "Shop-Mart ouvre avec quelques casques et la promesse de conseils honnêtes."
+            },
+            "m2": {
+                "title": "10 000 clients",
+                "text": "Le bouche-à-oreille fait grandir la boutique, et nous ajoutons téléphones, ordinateurs et accessoires gaming."
+            },
+            "m3": {
+                "title": "Notre propre entrepôt",
+                "text": "Un entrepôt plus grand et de nouveaux transporteurs ramènent la livraison à deux jours."
+            },
+            "m4": {
+                "title": "Aujourd'hui",
+                "text": "Des milliers de produits, une communauté mondiale et une équipe support toujours disponible."
+            }
+        },
+        "values": {
+            "eyebrow": "Nos engagements",
+            "title": "Quatre promesses tenues",
+            "text": "Chaque commande expédiée repose sur elles.",
+            "v1": {
+                "title": "100 % authentique",
+                "text": "Produits originaux de marques officielles, toujours garantis."
+            },
+            "v2": {
+                "title": "Livraison rapide",
+                "text": "Livraison offerte dès 50 $ et la plupart des commandes chez vous en deux jours."
+            },
+            "v3": {
+                "title": "Paiement sécurisé",
+                "text": "Un paiement chiffré qui protège chaque achat."
+            },
+            "v4": {
+                "title": "Un vrai support",
+                "text": "Des personnes aimables, prêtes à aider à toute heure, tous les jours."
+            }
+        },
+        "team": {
+            "eyebrow": "Notre équipe",
+            "title": "Rencontrez les personnes derrière Shop-Mart",
+            "text": "Une petite équipe de passionnés de tech qui répond à vos messages, prépare vos commandes et soigne chaque détail.",
+            "yearsExp": "ans d'expérience",
+            "expertise": "Expertise",
+            "milestones": "Étapes clés",
+            "orbitHint": "Cliquez sur un portrait pour faire connaissance.",
+            "members": {
+                "emma": {
+                    "role": "PDG et fondatrice",
+                    "location": "États-Unis",
+                    "bio": "Dirigeante visionnaire qui a créé Shop-Mart pour que l'achat de technologie soit simple, rapide et honnête. Définit la stratégie et garde chaque équipe tournée vers le client.",
+                    "m1": "Prix de l'innovation retail 2024",
+                    "m2": "Top 40 des moins de 40 ans"
+                },
+                "liam": {
+                    "role": "Directeur des opérations",
+                    "location": "Royaume-Uni",
+                    "bio": "Fait avancer chaque commande, de l'étagère de l'entrepôt jusqu'à votre porte. A construit le réseau logistique derrière notre promesse de livraison en deux jours.",
+                    "m1": "Livraison en deux jours lancée",
+                    "m2": "99,2 % d'expéditions à l'heure"
+                },
+                "sofia": {
+                    "role": "Directrice créative",
+                    "location": "Italie",
+                    "bio": "Façonne l'apparence et l'esprit de Shop-Mart, de la première bannière au dernier bouton de paiement, et soigne chaque pixel pour vous.",
+                    "m1": "Finaliste Design Week 2025",
+                    "m2": "Refonte de la marque pilotée"
+                },
+                "lucas": {
+                    "role": "Directeur de l'ingénierie",
+                    "location": "Allemagne",
+                    "bio": "Dirige les ingénieurs qui gardent la boutique rapide et fiable, même les jours de soldes les plus chargés. Pense qu'un bon logiciel se fait oublier.",
+                    "m1": "Lancement sans interruption",
+                    "m2": "Vitesse des pages améliorée de 60 %"
+                },
+                "chloe": {
+                    "role": "Responsable du support client",
+                    "location": "France",
+                    "bio": "Dirige l'équipe qui répond à toute heure, avec de vraies personnes et de vraies solutions. Transforme les problèmes difficiles en clients fidèles.",
+                    "m1": "Score de satisfaction de 4,9",
+                    "m2": "Équipe disponible 24h/24 et 7j/7"
+                }
+            }
+        },
+        "faq": {
+            "eyebrow": "FAQ",
+            "title": "Les questions fréquentes",
+            "text": "Vous ne trouvez pas votre réponse ? Notre équipe est à un message de vous.",
+            "q1": {
+                "q": "Vos produits sont-ils authentiques ?",
+                "a": "Oui. Nous achetons directement auprès des marques et de distributeurs agréés, et chaque produit est livré avec sa garantie constructeur."
+            },
+            "q2": {
+                "q": "Quel est le délai de livraison ?",
+                "a": "La plupart des commandes arrivent en deux jours environ. La livraison est offerte dès 50 $."
+            },
+            "q3": {
+                "q": "Puis-je retourner un article ?",
+                "a": "Vous pouvez retourner tout article sous 30 jours. Nous organisons un enlèvement gratuit et vous remboursons après vérification."
+            },
+            "q4": {
+                "q": "Quels moyens de paiement acceptez-vous ?",
+                "a": "Toutes les principales cartes bancaires, via un paiement chiffré."
+            },
+            "q5": {
+                "q": "Comment contacter le support ?",
+                "a": "Utilisez la page contact et nous répondrons rapidement. Nous sommes disponibles tous les jours."
+            }
+        },
+        "cta": {
+            "title": "Prêt à trouver votre prochain gadget préféré ?",
+            "text": "Parcourez la boutique ou écrivez-nous. Nous serons ravis de vous aider à choisir.",
+            "shop": "Voir la boutique",
+            "contact": "Parler à l'équipe"
+        }
+    },
     "wishlist": {
         "added": "{{name}} ajouté aux favoris",
         "removed": "{{name}} retiré des favoris"
@@ -280,39 +451,39 @@
                 "sale": "Promo",
                 "new": "Nouveau",
                 "hot": "Populaire"
-            },
-            "deal": {
-                "badge": "Offre du jour",
-                "endsIn": "L'offre se termine dans",
-                "hours": "Heures",
-                "minutes": "Minutes",
-                "seconds": "Secondes",
-                "addToCart": "Ajouter au panier",
-                "viewProduct": "Voir le produit",
-                "view": "Voir",
-                "left": "Plus que {{n}}"
-            },
-            "brands": {
-                "title": "Les grandes marques, au même endroit",
-                "shop": "Voir {{name}}",
-                "tags": {
-                    "apple": "Téléphones, ordinateurs et objets connectés",
-                    "samsung": "Téléphones Galaxy, TV et écrans",
-                    "sony": "Audio, appareils photo et TV",
-                    "xiaomi": "Smartphones et maison connectée",
-                    "google": "Téléphones Pixel et appareils Nest",
-                    "lg": "TV OLED et écrans",
-                    "bose": "Casques et enceintes haut de gamme",
-                    "jbl": "Enceintes portables et audio",
-                    "dell": "Ordinateurs portables et moniteurs",
-                    "hp": "Ordinateurs portables et imprimantes",
-                    "lenovo": "Ordinateurs ThinkPad et Legion",
-                    "asus": "Ordinateurs portables et gaming",
-                    "acer": "Ordinateurs portables et moniteurs",
-                    "razer": "Accessoires gaming",
-                    "playstation": "Consoles et manettes",
-                    "nikon": "Appareils photo et objectifs"
-                }
+            }
+        },
+        "deal": {
+            "badge": "Offre du jour",
+            "endsIn": "L'offre se termine dans",
+            "hours": "Heures",
+            "minutes": "Minutes",
+            "seconds": "Secondes",
+            "addToCart": "Ajouter au panier",
+            "viewProduct": "Voir le produit",
+            "view": "Voir",
+            "left": "Plus que {{n}}"
+        },
+        "brands": {
+            "title": "Les grandes marques, au même endroit",
+            "shop": "Voir {{name}}",
+            "tags": {
+                "apple": "Téléphones, ordinateurs et objets connectés",
+                "samsung": "Téléphones Galaxy, TV et écrans",
+                "sony": "Audio, appareils photo et TV",
+                "xiaomi": "Smartphones et maison connectée",
+                "google": "Téléphones Pixel et appareils Nest",
+                "lg": "TV OLED et écrans",
+                "bose": "Casques et enceintes haut de gamme",
+                "jbl": "Enceintes portables et audio",
+                "dell": "Ordinateurs portables et moniteurs",
+                "hp": "Ordinateurs portables et imprimantes",
+                "lenovo": "Ordinateurs ThinkPad et Legion",
+                "asus": "Ordinateurs portables et gaming",
+                "acer": "Ordinateurs portables et moniteurs",
+                "razer": "Accessoires gaming",
+                "playstation": "Consoles et manettes",
+                "nikon": "Appareils photo et objectifs"
             }
         },
         "reviews": {

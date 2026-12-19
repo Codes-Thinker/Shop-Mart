@@ -137,7 +137,7 @@ function Card({ product, index, onRemove, onAdd }) {
   );
 }
 
-export default function Wishlist() {
+export default function Wishlist({ embedded = false }) {
   const { t } = useTranslation();
   const { ids, toggleWishlist } = useWishlist();
   const { addToCart } = useCart();
@@ -168,26 +168,34 @@ export default function Wishlist() {
     "rounded-2xl border border-border bg-surface/60 px-5 py-4 transition-colors hover:border-accent/50";
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
-      <motion.nav
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease }}
-        aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-sm text-muted"
-      >
-        <Link to="/" className="transition-colors hover:text-text">
-          {t("nav.home")}
-        </Link>
-        <FiChevronRight className="text-xs" />
-        <span className="text-text">{t("wishlistPage.title")}</span>
-      </motion.nav>
+    <main
+      className={
+        embedded ? "" : "mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8"
+      }
+    >
+      {!embedded && (
+        <motion.nav
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease }}
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-sm text-muted"
+        >
+          <Link to="/" className="transition-colors hover:text-text">
+            {t("nav.home")}
+          </Link>
+          <FiChevronRight className="text-xs" />
+          <span className="text-text">{t("wishlistPage.title")}</span>
+        </motion.nav>
+      )}
 
       <motion.h1
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1, duration: 0.6, ease }}
-        className="mt-6 font-heading text-4xl font-extrabold tracking-tight sm:text-5xl"
+        className={`font-heading text-4xl font-extrabold tracking-tight ${
+          embedded ? "" : "mt-6 sm:text-5xl"
+        }`}
       >
         {t("wishlistPage.title")}
       </motion.h1>
@@ -197,7 +205,9 @@ export default function Wishlist() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6, ease }}
-          className="mt-12 flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface/40 px-6 py-20 text-center"
+          className={`flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface/40 px-6 py-20 text-center ${
+            embedded ? "mt-8" : "mt-12"
+          }`}
         >
           <motion.div
             animate={{ scale: [1, 1.12, 1] }}
@@ -248,7 +258,13 @@ export default function Wishlist() {
             </div>
           </motion.div>
 
-          <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul
+            className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${
+              embedded
+                ? "mt-8 xl:grid-cols-3"
+                : "mt-10 lg:grid-cols-3 xl:grid-cols-4"
+            }`}
+          >
             <AnimatePresence mode="popLayout">
               {saved.map((product, i) => (
                 <Card

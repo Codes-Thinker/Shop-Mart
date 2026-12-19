@@ -10,35 +10,45 @@ import {
   FiUser,
 } from "react-icons/fi";
 import { useAuth } from "../../context/authcontext";
-
-const links = [
-  { to: "/dashboard", end: true, icon: FiGrid, key: "nav.dashboard" },
-  { to: "/dashboard/orders", icon: FiPackage, key: "nav.orders" },
-  { to: "/dashboard/addresses", icon: FiMapPin, key: "dash.addresses" },
-  { to: "/dashboard/profile", icon: FiUser, key: "nav.profile" },
-  { to: "/wishlist", icon: FiHeart, key: "dash.wishlist" },
-];
+import { useWishlist } from "../../context/wishlistcontext";
+import { orders } from "../../data/orders";
+import AvatarRing from "../common/avatarring";
 
 export default function UserDashboardLayout() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
+  const { count } = useWishlist();
   const { pathname } = useLocation();
 
-  const link = ({ isActive }) =>
-    `flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-      isActive
-        ? "bg-accent text-bg"
-        : "text-muted hover:bg-surface-2 hover:text-text"
-    }`;
+  const links = [
+    { to: "/dashboard", end: true, icon: FiGrid, key: "nav.dashboard" },
+    {
+      to: "/dashboard/orders",
+      icon: FiPackage,
+      key: "nav.orders",
+      badge: orders.length,
+    },
+    { to: "/dashboard/addresses", icon: FiMapPin, key: "dash.addresses" },
+    {
+      to: "/dashboard/wishlist",
+      icon: FiHeart,
+      key: "dash.wishlist",
+      badge: count,
+    },
+    { to: "/dashboard/profile", icon: FiUser, key: "nav.profile" },
+  ];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-8 lg:grid lg:grid-cols-[16rem_1fr] lg:gap-10">
+    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-8 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10">
       <aside className="mb-8 lg:mb-0">
-        <div className="rounded-3xl border border-border bg-surface p-4 lg:sticky lg:top-28">
-          <div className="mb-4 flex items-center gap-3 border-b border-border pb-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-primary to-glow font-heading font-bold uppercase text-white">
-              {user.name.charAt(0)}
-            </span>
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-4 lg:sticky lg:top-28">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-primary/30 blur-3xl"
+          />
+
+          <div className="relative mb-4 flex items-center gap-3 border-b border-border pb-4">
+            <AvatarRing name={user.name} size={52} />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold capitalize">
                 {user.name}
@@ -47,17 +57,46 @@ export default function UserDashboardLayout() {
             </div>
           </div>
 
-          <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
-            {links.map(({ to, end, icon: Icon, key }) => (
-              <NavLink key={to} to={to} end={end} className={link}>
-                <Icon size={16} />
-                {t(key)}
+          <nav className="relative flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+            {links.map(({ to, end, icon: Icon, key, badge }) => (
+              <NavLink key={to} to={to} end={end} className="shrink-0">
+                {({ isActive }) => (
+                  <span
+                    className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                      isActive ? "text-bg" : "text-muted hover:text-text"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="dash-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-xl bg-accent"
+                      />
+                    )}
+                    <Icon size={16} className="relative" />
+                    <span className="relative">{t(key)}</span>
+                    {badge > 0 && (
+                      <span
+                        className={`relative ms-auto rounded-full px-2 py-0.5 text-xs font-bold ${
+                          isActive ? "bg-bg/20 text-bg" : "bg-surface-2 text-muted"
+                        }`}
+                      >
+                        {badge}
+                      </span>
+                    )}
+                  </span>
+                )}
               </NavLink>
             ))}
+
             <button
               type="button"
               onClick={logout}
-              className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-accent lg:mt-2 lg:border-t lg:border-border lg:pt-4"
+              className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-muted transition-colors hover:text-accent lg:mt-2 lg:border-t lg:border-border lg:pt-4"
             >
               <FiLogOut size={16} />
               {t("nav.logout")}
