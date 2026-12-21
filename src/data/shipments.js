@@ -1,0 +1,60 @@
+const C = {
+  Karachi: [24.86, 67.0],
+  Dubai: [25.2, 55.3],
+  London: [51.5, -0.1],
+  "New York": [40.7, -74],
+  Singapore: [1.35, 103.8],
+  Tokyo: [35.7, 139.7],
+  Sydney: [-33.9, 151.2],
+  "Sao Paulo": [-23.5, -46.6],
+  Lagos: [6.5, 3.4],
+  Istanbul: [41, 28.9],
+  "Los Angeles": [34, -118.2],
+  "Cape Town": [-33.9, 18.4],
+  Moscow: [55.8, 37.6],
+  Seoul: [37.6, 127],
+  Nairobi: [-1.3, 36.8],
+  Toronto: [43.7, -79.4],
+};
+
+const PAIRS = [
+  ["Karachi", "Dubai"],
+  ["Karachi", "London"],
+  ["Karachi", "Singapore"],
+  ["Karachi", "Lagos"],
+  ["Karachi", "Istanbul"],
+  ["Karachi", "Tokyo"],
+  ["Karachi", "Moscow"],
+  ["Dubai", "London"],
+  ["Dubai", "Cape Town"],
+  ["Dubai", "Sydney"],
+  ["London", "New York"],
+  ["London", "Lagos"],
+  ["New York", "Los Angeles"],
+  ["New York", "Sao Paulo"],
+  ["New York", "Toronto"],
+  ["Singapore", "Tokyo"],
+  ["Singapore", "Sydney"],
+  ["Singapore", "Seoul"],
+  ["Tokyo", "Los Angeles"],
+  ["Nairobi", "Cape Town"],
+];
+
+export const SHIPMENTS = PAIRS.map(([from, to], i) => ({
+  from,
+  to,
+  fromPos: C[from],
+  toPos: C[to],
+  order: `SM-${10400 + i * 17}`,
+}));
+
+export const SPIKES = [
+  "Karachi",
+  "Dubai",
+  "London",
+  "New York",
+  "Singapore",
+  "Tokyo",
+  "Sao Paulo",
+  "Lagos",
+].map((name) => ({ name, pos: C[name] }));

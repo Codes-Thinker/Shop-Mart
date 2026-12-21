@@ -45,7 +45,7 @@ function TimeBox({ value, label, delay }) {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.5, ease }}
-      className="flex w-20 flex-col items-center rounded-2xl border border-border bg-bg/60 px-3 py-3 backdrop-blur-md sm:w-24"
+      className="flex w-20 flex-col items-center rounded-2xl border border-border bg-bg/60 px-3 py-3 sm:w-24"
     >
       <div className="h-9 overflow-hidden font-heading text-3xl font-extrabold leading-none text-accent sm:h-10 sm:text-4xl">
         <motion.span
@@ -116,7 +116,7 @@ export default function Deal() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease }}
-        className="relative overflow-hidden rounded-3xl border border-border bg-surface/60 backdrop-blur-md"
+        className="relative overflow-hidden rounded-3xl border border-border bg-surface/90"
       >
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-primary/30 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-glow/20 blur-[120px]" />
@@ -187,7 +187,7 @@ export default function Deal() {
               <MagneticButton>
                 <Link
                   to={to}
-                  className="inline-flex min-w-44 items-center justify-center whitespace-nowrap rounded-full border border-border bg-surface/50 px-7 py-4 font-semibold backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex min-w-44 items-center justify-center whitespace-nowrap rounded-full border border-border bg-surface/90 px-7 py-4 font-semibold transition-colors hover:border-accent hover:text-accent"
                 >
                   {t("home.deal.viewProduct", {
                     defaultValue: "View product",
@@ -221,7 +221,7 @@ export default function Deal() {
                 data-cursor-text={t("home.deal.view", { defaultValue: "View" })}
                 className="relative block h-full w-full overflow-hidden rounded-full border-2 border-glow/40 bg-surface"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={deal.image}
                   alt={deal.name}
                   onError={(e) => (e.target.style.display = "none")}
@@ -240,7 +240,7 @@ export default function Deal() {
                 scale: { delay: 0.6, duration: 0.5 },
                 y: { delay: 0.6, duration: 4, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="absolute left-0 top-[12%] z-20 flex items-center gap-2 rounded-2xl border border-border bg-surface/70 px-4 py-2.5 backdrop-blur-md"
+              className="absolute left-0 top-[12%] z-20 flex items-center gap-2 rounded-2xl border border-border bg-surface/90 px-4 py-2.5"
             >
               <FiStar className="fill-current text-accent" />
               <span className="font-heading font-bold text-accent">
@@ -260,7 +260,7 @@ export default function Deal() {
                 scale: { delay: 0.8, duration: 0.5 },
                 y: { delay: 0.8, duration: 4.5, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="absolute bottom-[10%] right-0 z-20 rounded-2xl border border-border bg-surface/70 px-4 py-2.5 backdrop-blur-md"
+              className="absolute bottom-[10%] right-0 z-20 rounded-2xl border border-border bg-surface/90 px-4 py-2.5"
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-accent">
                 {t("home.deal.left", {

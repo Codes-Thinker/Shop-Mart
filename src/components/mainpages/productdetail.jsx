@@ -67,7 +67,7 @@ function Detail({ product }) {
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-sm text-muted"
       >
-        <Link to="/" className="transition-colors hover:text-text">
+        <Link to="/" className="inline-block py-2 transition-colors hover:text-text">
           {t("nav.home")}
         </Link>
         <FiChevronRight className="text-xs" />

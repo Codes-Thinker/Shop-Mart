@@ -75,7 +75,7 @@ function Card({ product, index, onRemove, onAdd }) {
         to={`/product/${product.id}`}
         className="relative block aspect-square overflow-hidden bg-surface-2"
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={product.image}
           alt={product.name}
           onError={(e) => (e.target.style.display = "none")}
@@ -84,7 +84,7 @@ function Card({ product, index, onRemove, onAdd }) {
           }`}
         />
         {product.hoverImage && (
-          <img
+          <img loading="lazy" decoding="async"
             src={product.hoverImage}
             alt=""
             onError={(e) => (e.target.style.display = "none")}
@@ -181,7 +181,7 @@ export default function Wishlist({ embedded = false }) {
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-sm text-muted"
         >
-          <Link to="/" className="transition-colors hover:text-text">
+          <Link to="/" className="inline-block py-2 transition-colors hover:text-text">
             {t("nav.home")}
           </Link>
           <FiChevronRight className="text-xs" />

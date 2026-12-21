@@ -29,7 +29,7 @@ export default function Spotlight({ items }) {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative h-[120px] w-full max-w-[440px] overflow-hidden rounded-3xl border border-border bg-surface/60 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary"
+      className="relative h-[120px] w-full max-w-[440px] overflow-hidden rounded-3xl border border-border bg-surface/90 transition duration-300 hover:-translate-y-1 hover:border-primary"
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -45,7 +45,7 @@ export default function Spotlight({ items }) {
             className="group flex h-full items-center gap-4 p-3"
           >
             <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-surface-2">
-              <img
+              <img loading="lazy" decoding="async"
                 src={image}
                 alt=""
                 onError={(e) => (e.target.style.display = "none")}

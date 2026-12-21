@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
+import PageLoader from "../common/pageloader";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
@@ -112,7 +114,9 @@ export default function UserDashboardLayout() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="min-w-0"
       >
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </motion.div>
     </main>
   );

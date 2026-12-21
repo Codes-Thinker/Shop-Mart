@@ -126,7 +126,7 @@ function Slide({ review, direction }) {
               <span className="absolute inset-0 flex items-center justify-center font-heading text-lg font-bold text-white">
                 {review.name[0]}
               </span>
-              <img
+              <img loading="lazy" decoding="async"
                 src={review.avatar}
                 alt={review.name}
                 onError={(e) => (e.target.style.display = "none")}
@@ -158,7 +158,7 @@ function Slide({ review, direction }) {
             className="group mt-6 flex items-center gap-4 border-t border-border pt-5"
           >
             <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-2">
-              <img
+              <img loading="lazy" decoding="async"
                 src={product.image}
                 alt=""
                 onError={(e) => (e.target.style.display = "none")}

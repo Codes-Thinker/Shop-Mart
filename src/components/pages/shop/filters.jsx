@@ -254,7 +254,7 @@ export default function Filters({ shop, open, onClose }) {
   return (
     <>
       <aside className="hidden lg:block">
-        <div className="sticky top-40 max-h-[calc(100vh-11rem)] overflow-y-auto rounded-3xl border border-border bg-surface/50 px-6 pb-2 pt-6 backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="sticky top-40 max-h-[calc(100vh-11rem)] overflow-y-auto rounded-3xl border border-border bg-surface/90 px-6 pb-2 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-heading text-lg font-bold">
               {t("shop.filters.title", { defaultValue: "Filters" })}

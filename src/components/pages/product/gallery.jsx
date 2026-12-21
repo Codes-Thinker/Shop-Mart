@@ -70,7 +70,7 @@ export default function Gallery({ product }) {
                   : "border-transparent opacity-60 hover:opacity-100"
               }`}
             >
-              <img
+              <img decoding="async"
                 src={src}
                 alt=""
                 loading="lazy"

@@ -271,7 +271,7 @@ function Success({ order }) {
         <ul className="space-y-3 border-t border-border pt-4">
           {order.items.map((item) => (
             <li key={item.id} className="flex items-center gap-3 text-sm">
-              <img
+              <img loading="lazy" decoding="async"
                 src={item.image}
                 alt=""
                 onError={(e) => (e.target.style.display = "none")}
@@ -351,7 +351,6 @@ export default function Checkout() {
       items,
       subtotal,
       discount,
-      shipping: form.delivery === "express" ? EXPRESS_FEE : shipping,
       total,
       delivery: form.delivery,
       status: "processing",
@@ -360,7 +359,6 @@ export default function Checkout() {
         last4:
           form.method === "card" ? form.cardNumber.replace(/\D/g, "").slice(-4) : "",
       },
-      shipping: undefined,
     };
     const details = {
       fullName: form.fullName,
@@ -720,7 +718,7 @@ export default function Checkout() {
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 text-sm">
                 <div className="relative">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={item.image}
                     alt=""
                     onError={(e) => (e.target.style.display = "none")}

@@ -32,7 +32,7 @@ const pointAt = (verts, cum, d) => {
 function Chip({ id, year, index, on, side, setRef }) {
   const { t } = useTranslation();
 
-  const pin = `pointer-events-none absolute inset-y-8 w-2.5 transition-colors duration-700 [background-image:repeating-linear-gradient(to_bottom,currentColor_0_7px,transparent_7px_17px)] ${
+  const pin = `pointer-events-none absolute inset-y-5 w-2.5 transition-colors duration-700 [background-image:repeating-linear-gradient(to_bottom,currentColor_0_5px,transparent_5px_12px)] ${
     on ? "text-accent" : "text-border group-hover:text-primary"
   }`;
 
@@ -43,14 +43,14 @@ function Chip({ id, year, index, on, side, setRef }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.7, ease }}
-      className={`relative z-10 w-full lg:w-[58%] ${
+      className={`relative z-10 w-full lg:w-[46%] ${
         side === "right" ? "lg:self-end" : "lg:self-start"
-      }`}
+      } ${index > 0 ? "lg:-mt-12" : ""}`}
     >
       <div
-        className={`group relative rounded-3xl border bg-surface p-7 transition-[border-color,box-shadow] duration-700 sm:p-9 ${
+        className={`group relative rounded-3xl border bg-surface p-5 transition-[border-color,box-shadow] duration-700 sm:p-6 ${
           on
-            ? "border-accent/50 shadow-[0_0_60px_-18px_var(--color-accent)]"
+            ? "border-accent/50 shadow-[0_0_48px_-18px_var(--color-accent)]"
             : "border-border"
         }`}
       >
@@ -78,10 +78,10 @@ function Chip({ id, year, index, on, side, setRef }) {
           </span>
         </div>
 
-        <div className="relative mt-5 select-none leading-none">
+        <div className="relative mt-3 select-none leading-none">
           <span
             aria-hidden
-            className="block font-heading text-7xl font-extrabold tracking-tight text-transparent sm:text-8xl"
+            className="block font-heading text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl"
             style={{
               WebkitTextStroke:
                 "1.5px color-mix(in srgb, var(--color-muted) 55%, transparent)",
@@ -96,17 +96,17 @@ function Chip({ id, year, index, on, side, setRef }) {
               clipPath: on ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
             }}
             transition={{ duration: 0.9, ease }}
-            className="absolute inset-0 block bg-linear-to-r from-primary via-glow to-accent bg-clip-text font-heading text-7xl font-extrabold tracking-tight text-transparent sm:text-8xl"
+            className="absolute inset-0 block bg-linear-to-r from-primary via-glow to-accent bg-clip-text font-heading text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl"
           >
             {year}
           </motion.span>
           <span className="sr-only">{year}</span>
         </div>
 
-        <h3 className="mt-5 font-heading text-2xl font-bold">
+        <h3 className="mt-3 font-heading text-xl font-bold">
           {t(`aboutPage.story.${id}.title`)}
         </h3>
-        <p className="mt-3 leading-relaxed text-muted">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           {t(`aboutPage.story.${id}.text`)}
         </p>
       </div>
@@ -181,7 +181,7 @@ export default function Story() {
           v.kind === "elbow" ? { x: v.x, y: v.y, at: cum[i] / total } : null
         )
         .filter(Boolean),
-      travel: Math.min(15000, Math.max(6000, total / 0.3)),
+      travel: Math.min(15000, Math.max(4500, total / 0.3)),
     });
   }, []);
 
@@ -222,7 +222,7 @@ export default function Story() {
   const padsNow = calm ? route?.pads.length ?? 0 : padsLit;
 
   return (
-    <section className="relative overflow-hidden border-t border-border bg-bg py-24">
+    <section className="relative overflow-hidden border-t border-border bg-bg py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]"
@@ -236,7 +236,7 @@ export default function Story() {
         className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-glow/15 blur-[140px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <SectionTitle
             align="center"
@@ -266,7 +266,7 @@ export default function Story() {
 
         <div
           ref={boxRef}
-          className="relative mt-12 flex flex-col gap-14 pb-16 pt-16 lg:gap-20"
+          className="relative mt-10 flex flex-col gap-8 pb-10 pt-10 lg:gap-6"
         >
           {route && (
             <svg

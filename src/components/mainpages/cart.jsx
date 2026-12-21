@@ -65,7 +65,7 @@ function Row({ item, onQty, onRemove, removeLabel }) {
         to={`/product/${item.id}`}
         className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-surface-2 sm:h-28 sm:w-28"
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={item.image}
           alt={item.name}
           onError={(e) => (e.target.style.display = "none")}
@@ -175,7 +175,7 @@ export default function Cart() {
         aria-label="Breadcrumb"
         className="flex items-center gap-2 text-sm text-muted"
       >
-        <Link to="/" className="transition-colors hover:text-text">
+        <Link to="/" className="inline-block py-2 transition-colors hover:text-text">
           {t("nav.home")}
         </Link>
         <FiChevronRight className="text-xs" />

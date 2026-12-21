@@ -505,7 +505,7 @@ function Form({ mode, onLeave }) {
                 type="button"
                 onClick={() => setShow((s) => !s)}
                 aria-label={show ? t("auth.hidePw") : t("auth.showPw")}
-                className="text-muted transition-colors hover:text-accent"
+                className="-m-2 p-2 text-muted transition-colors hover:text-accent"
               >
                 {show ? <FiEyeOff /> : <FiEye />}
               </button>
@@ -678,7 +678,7 @@ export default function Auth() {
             >
               <Link
                 to="/"
-                className="group inline-flex items-center gap-2 text-sm text-text/70 transition-colors hover:text-text"
+                className="group inline-flex items-center gap-2 py-2 text-sm text-text/70 transition-colors hover:text-text"
               >
                 <FiArrowLeft className="transition-transform group-hover:-translate-x-1" />
                 {t("auth.back")}
@@ -765,7 +765,7 @@ export default function Auth() {
                         to={isRegister ? "/login" : "/register"}
                         state={state}
                         replace
-                        className="font-semibold text-accent underline-offset-4 hover:underline"
+                        className="inline-block py-2 font-semibold text-accent underline-offset-4 hover:underline"
                       >
                         {isRegister ? t("nav.login") : t("nav.register")}
                       </Link>

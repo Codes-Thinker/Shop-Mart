@@ -356,7 +356,7 @@ export default function Overview() {
                   {getLines(active)
                     .slice(0, 3)
                     .map(({ product }) => (
-                      <img
+                      <img loading="lazy" decoding="async"
                         key={product.id}
                         src={product.image}
                         alt=""
@@ -419,7 +419,7 @@ export default function Overview() {
                 to={`/product/${p.id}`}
                 className="group overflow-hidden rounded-2xl border border-border bg-surface-2/40 transition-colors hover:border-accent/60"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={p.image}
                   alt={p.name}
                   className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -453,7 +453,7 @@ export default function Overview() {
                 {getLines(order)
                   .slice(0, 3)
                   .map(({ product }) => (
-                    <img
+                    <img loading="lazy" decoding="async"
                       key={product.id}
                       src={product.image}
                       alt=""

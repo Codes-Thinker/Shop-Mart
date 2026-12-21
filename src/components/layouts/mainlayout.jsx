@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router";
 import { Toaster } from "react-hot-toast";
 import Preloader from "../common/preloader";
@@ -5,6 +6,7 @@ import CustomCursor from "../common/customcursor";
 import ScrollToTop from "../common/scrolltotop";
 import Navbar from "../common/navbar";
 import Footer from "../common/footer";
+import PageLoader from "../common/pageloader";
 import CartDrawer from "../common/cartdrawer";
 
 export default function MainLayout() {
@@ -15,7 +17,9 @@ export default function MainLayout() {
       <ScrollToTop />
       <Navbar />
       <main className="min-h-screen">
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <CartDrawer />

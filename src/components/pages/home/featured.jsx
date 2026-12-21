@@ -94,7 +94,7 @@ function ProductCard({ product, index }) {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         whileHover={{ y: -8 }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
-        className="group relative overflow-hidden rounded-3xl border border-border bg-surface/60 backdrop-blur-md transition-colors duration-300 hover:border-accent/60"
+        className="group relative overflow-hidden rounded-3xl border border-border bg-surface/90 transition-colors duration-300 hover:border-accent/60"
       >
         <div className="relative aspect-[4/5] overflow-hidden bg-linear-to-br from-primary/25 via-surface-2 to-glow/10">
           <Link
@@ -102,7 +102,7 @@ function ProductCard({ product, index }) {
             data-cursor-text={t("home.featured.view", { defaultValue: "View" })}
             className="absolute inset-0 z-10 block"
           >
-            <img
+            <img decoding="async"
               src={product.image}
               alt={product.name}
               loading="lazy"
@@ -114,7 +114,7 @@ function ProductCard({ product, index }) {
               }`}
             />
             {hasHover && (
-              <img
+              <img decoding="async"
                 src={product.hoverImage}
                 alt=""
                 loading="lazy"
@@ -135,7 +135,7 @@ function ProductCard({ product, index }) {
             type="button"
             aria-label={t("home.featured.wishlist", { defaultValue: "Wishlist" })}
             onClick={() => toggleWishlist(product)}
-            className={`absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg/60 backdrop-blur-md transition hover:scale-110 hover:border-accent ${
+            className={`absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg/60 transition hover:scale-110 hover:border-accent ${
               liked ? "text-accent" : "text-text"
             }`}
           >

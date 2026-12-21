@@ -376,15 +376,114 @@
             "q5": {
                 "q": "Comment contacter le support ?",
                 "a": "Utilisez la page contact et nous répondrons rapidement. Nous sommes disponibles tous les jours."
-            }
+            },
+            "helpful": "Cette réponse vous a-t-elle aidé ?",
+            "thanks": "Merci pour votre avis !",
+            "yes": "Oui",
+            "no": "Non",
+            "stillTitle": "Une autre question ?",
+            "stillText": "Notre équipe répond vite, tous les jours de la semaine.",
+            "stillCta": "Nous contacter"
         },
         "cta": {
             "title": "Prêt à trouver votre prochain gadget préféré ?",
             "text": "Parcourez la boutique ou écrivez-nous. Nous serons ravis de vous aider à choisir.",
             "shop": "Voir la boutique",
-            "contact": "Parler à l'équipe"
+            "contact": "Parler à l'équipe",
+            "eyebrow": "Rejoignez plus de 20 000 clients satisfaits",
+            "statCustomers": "Clients satisfaits",
+            "statCountries": "Pays",
+            "statRating": "Note moyenne"
         }
     },
+    "contactPage": {
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Une question, une idée ou un colis égaré ? Parlez à un humain.",
+    "text": "Choisissez le canal qui vous convient. Chaque message est lu par notre équipe, pas par un robot, et nous répondons sous un jour ouvré.",
+    "email": "Écrivez-nous",
+    "phone": "Appelez-nous",
+    "write": "Envoyer un message",
+    "writeSub": "Réponse en 2 heures environ",
+    "online": "Nous sommes en ligne",
+    "offline": "De retour bientôt",
+    "days": "Du lundi au vendredi"
+  },
+  "stats": {
+    "reply": "Première réponse en moyenne",
+    "satisfaction": "Clients satisfaits de la réponse",
+    "first": "Résolu dès le premier contact"
+  },
+  "form": {
+    "eyebrow": "Contactez-nous",
+    "title": "Dites-nous ce dont vous avez besoin",
+    "text": "Choisissez un sujet, ajoutez quelques détails et nous transmettrons votre message à la bonne personne.",
+    "topicLabel": "De quoi s'agit-il ?",
+    "topics": {
+      "order": "Ma commande",
+      "shipping": "Livraison",
+      "returns": "Retours",
+      "partner": "Partenariat",
+      "other": "Autre chose"
+    },
+    "name": "Nom complet",
+    "email": "E-mail",
+    "order": "Numéro de commande",
+    "optional": "Facultatif",
+    "message": "Message",
+    "placeholder": "Dites-nous comment nous pouvons vous aider...",
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours...",
+    "toast": "Message envoyé. Merci !",
+    "successTitle": "Message reçu",
+    "successText": "Nous vous répondrons par e-mail sous un jour ouvré.",
+    "reference": "Référence",
+    "another": "Envoyer un autre message",
+    "errors": {
+      "name": "Indiquez-nous votre nom.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "message": "Écrivez au moins 10 caractères pour que nous puissions vous aider."
+    }
+  },
+  "details": {
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Atelier",
+    "follow": "Suivez-nous"
+  },
+  "map": {
+    "eyebrow": "Venez nous voir",
+    "title": "Notre atelier et nos horaires",
+    "text": "Passez retirer une commande, essayer un produit ou simplement dire bonjour. Le café est offert.",
+    "mapTitle": "Carte de notre atelier",
+    "directions": "Itinéraire",
+    "hours": "Horaires d'ouverture",
+    "closed": "Fermé",
+    "days": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    }
+  },
+  "faq": {
+    "eyebrow": "Réponses rapides",
+    "title": "Nous avons peut-être déjà répondu",
+    "text": "Les quatre questions que l'on nous pose le plus.",
+    "stuck": "Toujours bloqué ? Écrivez-nous",
+    "q1": "Où est ma commande ?",
+    "a1": "Ouvrez votre e-mail de confirmation et suivez le lien de suivi. Les commandes arrivent en général en 3 à 5 jours ouvrés.",
+    "q2": "Comment fonctionnent les retours ?",
+    "a2": "Vous avez 30 jours pour retourner les articles non utilisés. Envoyez-nous votre numéro de commande et nous vous enverrons une étiquette prépayée.",
+    "q3": "Puis-je changer mon adresse après la commande ?",
+    "a3": "Oui, tant que le colis n'a pas été remis au transporteur. Contactez-nous dès que possible.",
+    "q4": "Quels moyens de paiement acceptez-vous ?",
+    "a4": "Toutes les cartes courantes et le paiement express. Vos données de carte ne sont jamais conservées."
+  }
+},
     "wishlist": {
         "added": "{{name}} ajouté aux favoris",
         "removed": "{{name}} retiré des favoris"

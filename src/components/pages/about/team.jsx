@@ -150,7 +150,7 @@ function Avatar({ member, slot, onPick }) {
             {initials(member.name)}
           </span>
         ) : (
-          <img
+          <img decoding="async"
             src={photoUrl(member.photo)}
             alt=""
             loading="lazy"

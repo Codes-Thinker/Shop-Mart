@@ -1,21 +1,31 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../components/layouts/mainlayout";
 import AuthLayout from "../components/layouts/authlayout";
-import UserDashboardLayout from "../components/layouts/userdashboardlayout";
 import ProtectedRoute from "./protectedroute";
+import AdminRoute from "./adminroute";
+import { ADMIN_PATH } from "./adminpath";
 import Home from "../components/mainpages/home";
-import Shop from "../components/mainpages/shop";
-import ProductDetail from "../components/mainpages/productdetail";
-import Cart from "../components/mainpages/cart";
-import Wishlist from "../components/mainpages/wishlist";
-import Checkout from "../components/mainpages/checkout";
-import Auth from "../components/mainpages/auth";
-import NotFound from "../components/mainpages/notfound";
-import Overview from "../components/mainpages/user/overview";
-import UserOrders from "../components/mainpages/user/orders";
-import UserProfile from "../components/mainpages/user/profile";
-import UserAddresses from "../components/mainpages/user/addresses";
-import About from "../components/mainpages/about";
+
+const UserDashboardLayout = lazy(() => import("../components/layouts/userdashboardlayout"));
+const Shop = lazy(() => import("../components/mainpages/shop"));
+const ProductDetail = lazy(() => import("../components/mainpages/productdetail"));
+const Cart = lazy(() => import("../components/mainpages/cart"));
+const Wishlist = lazy(() => import("../components/mainpages/wishlist"));
+const Checkout = lazy(() => import("../components/mainpages/checkout"));
+const Auth = lazy(() => import("../components/mainpages/auth"));
+const NotFound = lazy(() => import("../components/mainpages/notfound"));
+const Overview = lazy(() => import("../components/mainpages/user/overview"));
+const UserOrders = lazy(() => import("../components/mainpages/user/orders"));
+const UserProfile = lazy(() => import("../components/mainpages/user/profile"));
+const UserAddresses = lazy(() => import("../components/mainpages/user/addresses"));
+const About = lazy(() => import("../components/mainpages/about"));
+const Contact = lazy(() => import("../components/mainpages/contact"));
+
+// Admin pages use the router's own lazy loading, so they need no <Suspense>.
+const load = (importer) => async () => ({
+  Component: (await importer()).default,
+});
 
 const router = createBrowserRouter([
   {
@@ -24,6 +34,7 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/shop", element: <Shop /> },
       { path: "/about", element: <About /> },
+      { path: "/contact", element: <Contact /> },
       { path: "/product/:id", element: <ProductDetail /> },
       { path: "/cart", element: <Cart /> },
       { path: "/wishlist", element: <Wishlist /> },
@@ -53,6 +64,33 @@ const router = createBrowserRouter([
     children: [
       { path: "/login", element: <Auth /> },
       { path: "/register", element: <Auth /> },
+    ],
+  },
+  {
+    path: ADMIN_PATH,
+    Component: AdminRoute,
+    children: [
+      {
+        lazy: load(() => import("../components/layouts/adminlayout")),
+        children: [
+          {
+            index: true,
+            lazy: load(() => import("../components/mainpages/admin/overview")),
+          },
+          {
+            path: "orders",
+            lazy: load(() => import("../components/mainpages/admin/orders")),
+          },
+          {
+            path: "products",
+            lazy: load(() => import("../components/mainpages/admin/products")),
+          },
+          {
+            path: "customers",
+            lazy: load(() => import("../components/mainpages/admin/customers")),
+          },
+        ],
+      },
     ],
   },
 ]);

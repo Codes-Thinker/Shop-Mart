@@ -39,7 +39,7 @@ export default function SeeAlso({ current }) {
               className="group block"
             >
               <div className="aspect-square overflow-hidden rounded-2xl border border-border bg-surface-2 transition duration-300 group-hover:-translate-y-1 group-hover:border-accent">
-                <img
+                <img decoding="async"
                   src={p.image}
                   alt={p.name}
                   loading="lazy"

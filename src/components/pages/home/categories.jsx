@@ -36,7 +36,7 @@ export default function Categories() {
               style={{ flexGrow: open ? 5 : 1 }}
               className="relative h-72 w-56 shrink-0 snap-start overflow-hidden rounded-3xl border border-border bg-linear-to-br from-primary/30 to-surface-2 transition-[flex-grow] duration-700 lg:h-full lg:w-auto lg:min-w-0 lg:shrink lg:basis-0"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={c.image}
                 alt=""
                 onError={(e) => (e.target.style.display = "none")}

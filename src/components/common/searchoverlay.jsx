@@ -116,7 +116,7 @@ export default function SearchOverlay({ open, onClose }) {
                           className="group flex w-full items-center gap-4 rounded-2xl border border-transparent p-3 text-left transition-colors hover:border-border hover:bg-surface"
                         >
                           <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-surface-2">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={p.image}
                               alt={p.name}
                               onError={(e) => (e.target.style.display = "none")}

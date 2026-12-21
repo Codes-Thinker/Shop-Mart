@@ -160,7 +160,7 @@ export default function Navbar() {
                                 className="group flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-surface-2"
                               >
                                 <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-bg">
-                                  <img
+                                  <img loading="lazy" decoding="async"
                                     src={c.image}
                                     alt={c.name}
                                     onError={(e) =>

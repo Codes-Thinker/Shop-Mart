@@ -93,7 +93,7 @@ export default function CartDrawer() {
                         className="flex gap-4 rounded-2xl border border-border bg-bg/40 p-3"
                       >
                         <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-surface-2">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={item.image}
                             alt={item.name}
                             onError={(e) => (e.target.style.display = "none")}

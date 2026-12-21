@@ -90,7 +90,7 @@ export default function Orders() {
               <ul className="divide-y divide-border border-t border-border">
                 {getLines(order).map(({ product, qty }) => (
                   <li key={product.id} className="flex items-center gap-4 py-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={product.image}
                       alt=""
                       className="h-16 w-16 shrink-0 rounded-2xl bg-surface-2 object-cover"

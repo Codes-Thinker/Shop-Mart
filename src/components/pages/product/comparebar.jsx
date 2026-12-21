@@ -24,7 +24,7 @@ export default function CompareBar({ ids, onRemove, onClear }) {
           <div className="flex items-center gap-2">
             {items.map((p) => (
               <div key={p.id} className="relative">
-                <img
+                <img loading="lazy" decoding="async"
                   src={p.image}
                   alt={p.name}
                   onError={(e) => (e.target.style.display = "none")}

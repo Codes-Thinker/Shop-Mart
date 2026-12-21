@@ -81,7 +81,7 @@ const ProductCard = forwardRef(function ProductCard(
             ? undefined
             : { rotateX, rotateY, transformStyle: "preserve-3d" }
         }
-        className={`relative flex h-full rounded-3xl border border-border bg-surface/60 p-3 backdrop-blur-md transition-colors duration-300 hover:border-primary/60 ${
+        className={`relative flex h-full rounded-3xl border border-border bg-surface/90 p-3 transition-colors duration-300 hover:border-primary/60 ${
           list ? "flex-row gap-5" : "flex-col"
         }`}
       >
@@ -98,7 +98,7 @@ const ProductCard = forwardRef(function ProductCard(
           }`}
         >
           {!broken.main ? (
-            <img
+            <img decoding="async"
               src={product.image}
               alt={product.name}
               loading="lazy"
@@ -121,7 +121,7 @@ const ProductCard = forwardRef(function ProductCard(
           )}
 
           {product.hoverImage && !broken.hover && !broken.main && (
-            <img
+            <img decoding="async"
               src={product.hoverImage}
               alt=""
               loading="lazy"
@@ -144,7 +144,7 @@ const ProductCard = forwardRef(function ProductCard(
               </span>
             )}
             {product.isNew && (
-              <span className="rounded-full border border-white/30 bg-bg/60 px-3 py-1 text-xs font-semibold backdrop-blur-md">
+              <span className="rounded-full border border-white/30 bg-bg/60 px-3 py-1 text-xs font-semibold">
                 {t("shop.card.new", { defaultValue: "New" })}
               </span>
             )}
@@ -154,7 +154,7 @@ const ProductCard = forwardRef(function ProductCard(
             type="button"
             onClick={() => toggleWishlist(product)}
             aria-label={t("nav.wishlist", { defaultValue: "Wishlist" })}
-            className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg/60 backdrop-blur-md transition hover:scale-110 hover:border-primary"
+            className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg/60 transition hover:scale-110 hover:border-primary"
           >
             <motion.span
               key={String(wished)}

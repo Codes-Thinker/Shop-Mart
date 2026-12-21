@@ -376,13 +376,24 @@
             "q5": {
                 "q": "How do I contact support?",
                 "a": "Use the contact page and we will reply quickly. We are available every day of the week."
-            }
+            },
+            "helpful": "Was this helpful?",
+            "thanks": "Thanks for the feedback!",
+            "yes": "Yes",
+            "no": "No",
+            "stillTitle": "Still have questions?",
+            "stillText": "Our team replies fast, every day of the week.",
+            "stillCta": "Contact us"
         },
         "cta": {
             "title": "Ready to find your next favourite gadget?",
             "text": "Browse the shop or get in touch. We're happy to help you choose.",
             "shop": "Browse the shop",
-            "contact": "Talk to us"
+            "contact": "Talk to us",
+            "eyebrow": "Join 20,000+ happy customers",
+            "statCustomers": "Happy customers",
+            "statCountries": "Countries",
+            "statRating": "Average rating"
         }
     },
     "wishlist": {
@@ -404,6 +415,94 @@
         "rights": "All rights reserved.",
         "backToTop": "Back to top"
     },
+    "contactPage": {
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Questions, ideas or a missing parcel? Talk to a human.",
+    "text": "Pick the channel that suits you. Every message is read by our support team, not a bot, and we answer within one working day.",
+    "email": "Email us",
+    "phone": "Call us",
+    "write": "Write a message",
+    "writeSub": "Reply in about 2 hours",
+    "online": "We're online",
+    "offline": "Back soon",
+    "days": "Monday to Friday"
+  },
+  "stats": {
+    "reply": "Average first reply",
+    "satisfaction": "Customers happy with the answer",
+    "first": "Solved on the first contact"
+  },
+  "form": {
+    "eyebrow": "Get in touch",
+    "title": "Tell us what you need",
+    "text": "Choose a topic, add a few details and we will route your message to the right person.",
+    "topicLabel": "What is it about?",
+    "topics": {
+      "order": "My order",
+      "shipping": "Shipping",
+      "returns": "Returns",
+      "partner": "Partnership",
+      "other": "Something else"
+    },
+    "name": "Full name",
+    "email": "Email",
+    "order": "Order number",
+    "optional": "Optional",
+    "message": "Message",
+    "placeholder": "Tell us how we can help...",
+    "send": "Send message",
+    "sending": "Sending...",
+    "toast": "Message sent. Thank you!",
+    "successTitle": "Message received",
+    "successText": "We will reply to your email within one working day.",
+    "reference": "Reference",
+    "another": "Send another message",
+    "errors": {
+      "name": "Please tell us your name.",
+      "email": "Enter a valid email address.",
+      "message": "Write at least 10 characters so we can help."
+    }
+  },
+  "details": {
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Studio",
+    "follow": "Follow"
+  },
+  "map": {
+    "eyebrow": "Visit us",
+    "title": "Our studio and opening hours",
+    "text": "Drop by to pick up an order, try a product or just say hello. Coffee is on us.",
+    "mapTitle": "Map of our studio",
+    "directions": "Get directions",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    }
+  },
+  "faq": {
+    "eyebrow": "Quick answers",
+    "title": "Maybe we already answered it",
+    "text": "The four questions we get the most.",
+    "stuck": "Still stuck? Write to us",
+    "q1": "Where is my order?",
+    "a1": "Open your confirmation email and use the tracking link. Orders usually arrive in 3 to 5 working days.",
+    "q2": "How do returns work?",
+    "a2": "You have 30 days to return unused items. Send us your order number and we will email a prepaid label.",
+    "q3": "Can I change my address after ordering?",
+    "a3": "Yes, until the parcel is handed to the courier. Contact us as soon as you can.",
+    "q4": "Which payment methods do you accept?",
+    "a4": "All major cards and express checkout. Your card details are never stored."
+  }
+},
     "home": {
         "hero": {
             "badge": "New 2026 collection is live",
