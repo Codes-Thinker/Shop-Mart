@@ -45,6 +45,15 @@ const PEAKS = [
   [0.89, 0.2, 0.06],
 ];
 
+const socialUrls = {
+  facebook: "https://www.facebook.com",
+  instagram: "https://www.instagram.com",
+  twitter: "https://x.com",
+  x: "https://x.com",
+  youtube: "https://www.youtube.com",
+  linkedin: "https://www.linkedin.com",
+};
+
 function Peaks() {
   const ref = useRef(null);
 
@@ -302,7 +311,9 @@ export default function Footer() {
               {socials.map(({ icon: Icon, label }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={socialUrls[label.toLowerCase().split(" ")[0]]}
+                  target="_blank"
+                  rel="noreferrer"
                   aria-label={label}
                   className="text-muted transition hover:-translate-y-1 hover:text-accent"
                 >

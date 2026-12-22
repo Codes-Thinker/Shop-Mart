@@ -24,6 +24,15 @@ const inputClass = (error) =>
     error ? "border-red-500/70" : "border-border"
   }`;
 
+const socialUrls = {
+  facebook: "https://www.facebook.com",
+  instagram: "https://www.instagram.com",
+  twitter: "https://x.com",
+  x: "https://x.com",
+  youtube: "https://www.youtube.com",
+  linkedin: "https://www.linkedin.com",
+};
+
 function Field({ id, label, error, hint, children }) {
   return (
     <div>
@@ -197,14 +206,16 @@ export default function Form() {
               {t("contactPage.details.follow", { defaultValue: "Follow" })}
             </span>
             {socials.map(({ icon: Icon, name }) => (
-              <button
+              <a
                 key={name}
-                type="button"
+                href={socialUrls[name.toLowerCase().split(" ")[0]]}
+                target="_blank"
+                rel="noreferrer"
                 aria-label={name}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:text-primary"
               >
                 <Icon size={16} />
-              </button>
+              </a>
             ))}
           </div>
         </motion.div>

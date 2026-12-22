@@ -59,12 +59,12 @@ export default function UserDashboardLayout() {
             </div>
           </div>
 
-          <nav className="relative flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+          <nav className="relative grid grid-cols-3 gap-1 lg:flex lg:flex-col">
             {links.map(({ to, end, icon: Icon, key, badge }) => (
-              <NavLink key={to} to={to} end={end} className="shrink-0">
+              <NavLink key={to} to={to} end={end} className="min-w-0">
                 {({ isActive }) => (
                   <span
-                    className={`relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                    className={`relative flex h-full flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-center text-xs font-medium transition-colors lg:flex-row lg:gap-3 lg:px-4 lg:py-3 lg:text-left lg:text-sm ${
                       isActive ? "text-bg" : "text-muted hover:text-text"
                     }`}
                   >
@@ -83,7 +83,7 @@ export default function UserDashboardLayout() {
                     <span className="relative">{t(key)}</span>
                     {badge > 0 && (
                       <span
-                        className={`relative ms-auto rounded-full px-2 py-0.5 text-xs font-bold ${
+                        className={`absolute right-1 top-1 rounded-full px-1.5 py-0.5 lg:relative lg:right-auto lg:top-auto lg:ms-auto lg:px-2 text-xs font-bold ${
                           isActive ? "bg-bg/20 text-bg" : "bg-surface-2 text-muted"
                         }`}
                       >
@@ -98,7 +98,7 @@ export default function UserDashboardLayout() {
             <button
               type="button"
               onClick={logout}
-              className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-muted transition-colors hover:text-accent lg:mt-2 lg:border-t lg:border-border lg:pt-4"
+              className="flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-xs font-medium text-muted transition-colors hover:text-accent lg:mt-2 lg:flex-row lg:gap-3 lg:px-4 lg:text-sm lg:border-t lg:border-border lg:pt-4"
             >
               <FiLogOut size={16} />
               {t("nav.logout")}

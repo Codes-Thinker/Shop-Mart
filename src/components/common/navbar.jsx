@@ -34,7 +34,7 @@ const links = [
 ];
 
 const iconClass =
-  "relative flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/60 text-text transition-colors hover:border-accent hover:text-accent";
+  "relative flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border bg-surface/60 text-text transition-colors hover:border-accent hover:text-accent";
 
 function Badge({ count }) {
   if (!count) return null;
@@ -193,7 +193,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <MagneticButton>
               <button
                 onClick={() => setSearchOpen(true)}
@@ -208,6 +208,7 @@ export default function Navbar() {
               <LanguageSwitcher />
             </div>
 
+            <div className="max-[359px]:hidden">
             <MagneticButton>
               <Link
                 to="/wishlist"
@@ -218,6 +219,7 @@ export default function Navbar() {
                 <Badge count={wishCount} />
               </Link>
             </MagneticButton>
+            </div>
 
             <MagneticButton>
               <button

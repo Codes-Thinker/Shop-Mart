@@ -163,7 +163,7 @@ export default function ShopHeader({ shop }) {
         <div className="grid items-center gap-8 py-6 lg:min-h-[calc(100vh-10rem)] lg:grid-cols-[1.1fr_1fr]">
           <GlobeScene category={id} tint={tint} onSelect={setCategory} />
 
-          <div>
+          <div className="min-w-0">
             <nav
               aria-label="Breadcrumb"
               className="mb-4 flex items-center gap-2 text-sm text-muted"

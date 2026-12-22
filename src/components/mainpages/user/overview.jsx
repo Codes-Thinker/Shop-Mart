@@ -285,13 +285,13 @@ export default function Overview() {
       </motion.section>
 
       {/* stats */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {stats.map(({ icon: Icon, label, value, format }, i) => (
           <motion.div
             key={label}
             {...rise(i + 1)}
             whileHover={{ y: -6 }}
-            className="group relative overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-accent/50"
+            className="group relative overflow-hidden rounded-3xl border border-border bg-surface p-4 transition-colors hover:border-accent/50 sm:p-6"
           >
             <span
               aria-hidden
@@ -300,7 +300,7 @@ export default function Overview() {
             <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/15 text-accent">
               <Icon size={20} />
             </span>
-            <p className="relative mt-5 font-heading text-3xl font-extrabold">
+            <p className="relative mt-5 font-heading text-2xl font-extrabold sm:text-3xl">
               <CountUp value={value} format={format} />
             </p>
             <p className="relative mt-1 text-sm text-muted">{label}</p>
@@ -368,10 +368,12 @@ export default function Overview() {
                   <p className="font-semibold">{active.id}</p>
                   <p className="text-sm text-muted">{active.date}</p>
                 </div>
-                <StatusBadge status={active.status} />
+                <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+                  <StatusBadge status={active.status} />
                 <p className="font-heading text-xl font-extrabold text-accent">
                   {formatPrice(getTotal(active))}
                 </p>
+                </div>
               </div>
               <OrderTracker status={active.status} />
             </div>
@@ -465,8 +467,10 @@ export default function Overview() {
                 <p className="font-semibold">{order.id}</p>
                 <p className="text-sm text-muted">{order.date}</p>
               </div>
-              <StatusBadge status={order.status} />
+              <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+                <StatusBadge status={order.status} />
               <p className="w-24 text-right font-bold">{formatPrice(getTotal(order))}</p>
+              </div>
             </li>
           ))}
         </ul>

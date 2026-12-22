@@ -108,7 +108,7 @@ export default function Brands() {
 
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-32 flex select-none justify-center overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-44 flex select-none justify-center overflow-hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

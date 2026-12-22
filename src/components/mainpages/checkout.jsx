@@ -387,7 +387,7 @@ export default function Checkout() {
 
   const panels = [
     <div key="shipping" className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
         <Field label={t("checkout.fullName")} error={errors.fullName}>
           <input
             value={form.fullName}
@@ -506,7 +506,7 @@ export default function Checkout() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            className="grid gap-5 sm:grid-cols-2"
+            className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2"
           >
             <Field
               label={t("checkout.cardNumber")}
@@ -648,8 +648,8 @@ export default function Checkout() {
 
       <Stepper step={step} labels={labels} />
 
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_380px]">
-        <div className="rounded-3xl border border-border bg-surface/40 p-5 sm:p-8">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="min-w-0 rounded-3xl border border-border bg-surface/40 p-5 sm:p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={step}

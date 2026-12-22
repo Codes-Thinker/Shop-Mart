@@ -30,7 +30,7 @@ export default function UserMenu() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={user.name}
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-primary to-glow font-heading text-sm font-bold uppercase text-white"
+        className="flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-linear-to-br from-primary to-glow font-heading text-sm font-bold uppercase text-white"
       >
         {user.name.charAt(0)}
       </button>

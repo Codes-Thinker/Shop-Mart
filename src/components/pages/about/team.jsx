@@ -233,15 +233,15 @@ function Details({ member }) {
       </div>
 
       <div className="mt-6 flex gap-3 border-t border-border pt-5">
-        <button type="button" aria-label="LinkedIn" className={social}>
+        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className={social}>
           <FiLinkedin />
-        </button>
-        <button type="button" aria-label="Twitter" className={social}>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="Twitter" className={social}>
           <FiTwitter />
-        </button>
-        <button type="button" aria-label="GitHub" className={social}>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className={social}>
           <FiGithub />
-        </button>
+        </a>
         <a href="mailto:hello@shop-mart.com" aria-label="Email" className={social}>
           <FiMail />
         </a>

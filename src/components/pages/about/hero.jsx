@@ -274,7 +274,7 @@ export default function Hero() {
       ref={sectionRef}
       onMouseMove={onMove}
       onMouseLeave={startIdle}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden px-4 pb-20 pt-36 sm:px-6 lg:px-8"
+      className="relative flex flex-col justify-between gap-10 overflow-hidden px-4 pb-16 pt-28 sm:pt-36 lg:min-h-screen lg:pb-20 sm:px-6 lg:px-8"
     >
       <div
         aria-hidden
