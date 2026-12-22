@@ -36,18 +36,17 @@ const STRENGTH_COLORS = [
   "bg-accent",
 ];
 
-const photo = (id) =>
-  `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1800&auto=format&fit=crop`;
+const photo = (name) => `/images/auth/${name}.jpg`;
 
 const TINT = "#3a2a9c";
 const GLOW = "124, 92, 255";
 
 const SLIDES = [
-  { id: "sound", img: photo("1546435770-a3e426bf472b") },
-  { id: "phone", img: photo("1511707171634-5f897ff02aa9") },
-  { id: "laptop", img: photo("1498050108023-c5249f4df085") },
-  { id: "gaming", img: photo("1655560378428-7605bda51749") },
-  { id: "watch", img: photo("1508685096489-7aacd43bd3b1") },
+  { id: "sound", img: photo("sound") },
+  { id: "phone", img: photo("phone") },
+  { id: "laptop", img: photo("laptop") },
+  { id: "gaming", img: photo("gaming") },
+  { id: "watch", img: photo("watch") },
 ];
 
 const list = {
@@ -183,7 +182,7 @@ function Caption({ index, setIndex }) {
     "flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-bg/40 backdrop-blur transition-all hover:border-accent hover:text-accent";
 
   return (
-    <div className="relative z-10 hidden min-h-screen flex-col justify-between py-12 pr-6 lg:flex xl:pr-16">
+    <div className="relative z-10 hidden min-h-screen flex-col justify-between py-8 sm:py-12 pr-6 lg:flex xl:pr-16">
       <Logo />
 
       <div>
@@ -668,7 +667,7 @@ export default function Auth() {
       <div className="relative z-10 mx-auto grid min-h-screen max-w-[1500px] px-4 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-14">
         <Caption index={index} setIndex={setIndex} />
 
-        <section className="flex items-center justify-center py-12 lg:justify-end">
+        <section className="flex items-center justify-center py-8 sm:py-12 lg:justify-end">
           <div className="w-full max-w-md" style={{ perspective: 1200 }}>
             <motion.div
               initial={{ opacity: 0, x: -20 }}

@@ -170,7 +170,7 @@ export default function Wishlist({ embedded = false }) {
   return (
     <main
       className={
-        embedded ? "" : "mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8"
+        embedded ? "" : "mx-auto max-w-7xl px-4 pb-12 sm:pb-24 pt-24 sm:pt-28 sm:px-6 lg:px-8"
       }
     >
       {!embedded && (
@@ -205,8 +205,8 @@ export default function Wishlist({ embedded = false }) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6, ease }}
-          className={`flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface/40 px-6 py-20 text-center ${
-            embedded ? "mt-8" : "mt-12"
+          className={`flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface/40 px-6 py-10 sm:py-20 text-center ${
+            embedded ? "mt-8" : "mt-8 sm:mt-12"
           }`}
         >
           <motion.div

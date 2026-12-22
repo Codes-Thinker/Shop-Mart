@@ -12,9 +12,9 @@ export default function Categories() {
   return (
     <section
       id="categories"
-      className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:py-20 sm:px-6 lg:px-8"
     >
-      <h2 className="mb-12 font-heading text-3xl font-bold sm:text-4xl">
+      <h2 className="mb-8 sm:mb-12 font-heading text-3xl font-bold sm:text-4xl">
         {t("home.categories.title", { defaultValue: "Shop by category" })}
       </h2>
 

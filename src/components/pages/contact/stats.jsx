@@ -36,7 +36,7 @@ export default function Stats() {
   ];
 
   return (
-    <section className="border-y border-border bg-surface/40 py-14">
+    <section className="border-y border-border bg-surface/40 py-8 sm:py-14">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
         {stats.map(({ to, decimals, suffix, bar, label }, i) => (
           <motion.div

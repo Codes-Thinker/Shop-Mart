@@ -12,10 +12,12 @@ export default function Shop() {
   return (
     <>
       <ShopHeader shop={shop} />
-      <Toolbar shop={shop} onOpenFilters={() => setSheet(true)} />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[260px_1fr] lg:px-8">
         <Filters shop={shop} open={sheet} onClose={() => setSheet(false)} />
-        <ProductGrid shop={shop} />
+        <div className="min-w-0">
+          <Toolbar shop={shop} onOpenFilters={() => setSheet(true)} />
+          <ProductGrid shop={shop} />
+        </div>
       </div>
     </>
   );

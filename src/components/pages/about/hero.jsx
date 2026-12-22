@@ -174,7 +174,7 @@ function Pill({ id, ghost, delay }) {
     >
       {product && (
         <img
-          src={product.image}
+          src={product?.image}
           alt=""
           onError={(e) => (e.target.style.display = "none")}
           className="h-full w-full object-cover transition-transform duration-700 hover:scale-125"
@@ -274,7 +274,7 @@ export default function Hero() {
       ref={sectionRef}
       onMouseMove={onMove}
       onMouseLeave={startIdle}
-      className="relative flex flex-col justify-between gap-10 overflow-hidden px-4 pb-16 pt-28 sm:pt-36 lg:min-h-screen lg:pb-20 sm:px-6 lg:px-8"
+      className="relative flex flex-col justify-between gap-10 overflow-hidden px-4 pb-10 sm:pb-16 pt-24 sm:pt-36 lg:min-h-screen lg:pb-20 sm:px-6 lg:px-8"
     >
       <div
         aria-hidden
@@ -356,7 +356,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 0.7, ease }}
-        className="relative mx-auto mt-16 w-full max-w-7xl"
+        className="relative mx-auto mt-10 sm:mt-16 w-full max-w-7xl"
       >
         <div className="max-w-md">
           <p className="text-lg text-muted">{t("aboutPage.hero.text")}</p>

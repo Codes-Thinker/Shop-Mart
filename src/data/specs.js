@@ -321,4 +321,4 @@ export const specs = {
   ],
 };
 
-export const getSpecs = (product) => specs[product.id] || [];
+export const getSpecs = (product) => specs[product.id] || product.specs || [];

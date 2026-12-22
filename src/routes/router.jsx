@@ -10,6 +10,7 @@ import Home from "../components/mainpages/home";
 const UserDashboardLayout = lazy(() => import("../components/layouts/userdashboardlayout"));
 const Shop = lazy(() => import("../components/mainpages/shop"));
 const ProductDetail = lazy(() => import("../components/mainpages/productdetail"));
+const Compare = lazy(() => import("../components/mainpages/compare"));
 const Cart = lazy(() => import("../components/mainpages/cart"));
 const Wishlist = lazy(() => import("../components/mainpages/wishlist"));
 const Checkout = lazy(() => import("../components/mainpages/checkout"));
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: "/about", element: <About /> },
       { path: "/contact", element: <Contact /> },
       { path: "/product/:id", element: <ProductDetail /> },
+      { path: "/compare", element: <Compare /> },
       { path: "/cart", element: <Cart /> },
       { path: "/wishlist", element: <Wishlist /> },
 
@@ -84,6 +86,26 @@ const router = createBrowserRouter([
           {
             path: "products",
             lazy: load(() => import("../components/mainpages/admin/products")),
+          },
+          {
+            path: "orders/:id",
+            lazy: async () => ({ Component: (await import("../components/mainpages/admin/detail")).OrderDetail }),
+          },
+          {
+            path: "products/:id",
+            lazy: async () => ({ Component: (await import("../components/mainpages/admin/detail")).ProductDetail }),
+          },
+          {
+            path: "customers/:id",
+            lazy: async () => ({ Component: (await import("../components/mainpages/admin/detail")).CustomerDetail }),
+          },
+          {
+            path: "products/new",
+            lazy: load(() => import("../components/mainpages/admin/productform")),
+          },
+          {
+            path: "categories",
+            lazy: load(() => import("../components/mainpages/admin/categories")),
           },
           {
             path: "customers",

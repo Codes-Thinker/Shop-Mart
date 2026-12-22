@@ -75,7 +75,7 @@ export default function SearchOverlay({ open, onClose }) {
             initial={{ y: -30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1, duration: 0.4 }}
-            className="mx-auto mt-28 max-w-3xl pb-16"
+            className="mx-auto mt-24 sm:mt-28 max-w-3xl pb-10 sm:pb-16"
           >
             <form
               onSubmit={submit}

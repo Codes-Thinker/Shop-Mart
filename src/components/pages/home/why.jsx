@@ -355,7 +355,7 @@ export default function Why() {
     <MotionConfig reducedMotion="user">
       <section
         id="why"
-        className="relative overflow-hidden border-t border-border bg-surface/40 py-20"
+        className="relative overflow-hidden border-t border-border bg-surface/40 py-10 sm:py-20"
       >
         <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[50rem] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
 
@@ -365,7 +365,7 @@ export default function Why() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
-            className="mx-auto mb-12 max-w-xl text-center"
+            className="mx-auto mb-8 sm:mb-12 max-w-xl text-center"
           >
             <h2 className="font-heading text-3xl font-bold sm:text-4xl">
               {t("home.why.title", { defaultValue: "Why shop with us" })}
@@ -387,9 +387,9 @@ export default function Why() {
             />
             <Block
               art={<SupportArt />}
-              title={t("home.why.support.title", { defaultValue: "24/7 support" })}
+              title={t("home.why.support.title", { defaultValue: "Human support" })}
               text={t("home.why.support.text", {
-                defaultValue: "Real people ready to help, at any hour.",
+                defaultValue: "Real people who reply within one working day.",
               })}
               delay={0.1}
             />

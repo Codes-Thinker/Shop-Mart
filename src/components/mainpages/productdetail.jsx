@@ -61,7 +61,7 @@ function Detail({ product }) {
     "flex h-12 w-12 items-center justify-center text-lg transition-colors hover:text-accent";
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl px-4 pb-12 sm:pb-24 pt-24 sm:pt-28 sm:px-6 lg:px-8">
       <motion.nav
         {...rise(0)}
         aria-label="Breadcrumb"
@@ -140,7 +140,7 @@ function Detail({ product }) {
             <button
               type="button"
               onClick={readReviews}
-              className="text-sm underline-offset-4 transition-colors hover:text-accent hover:underline"
+              className="tap text-sm underline-offset-4 transition-colors hover:text-accent hover:underline"
             >
               {t("product.readReviews", {
                 n: product.reviews.toLocaleString(),
@@ -233,7 +233,7 @@ function Detail({ product }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, ease }}
-            className="mt-12 scroll-mt-28"
+            className="mt-8 sm:mt-12 scroll-mt-28"
           >
             <ProductTabs product={product} tab={tab} setTab={setTab} />
           </motion.div>
@@ -256,7 +256,7 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 pt-28 text-center">
+      <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 pt-24 sm:pt-28 text-center">
         <h1 className="font-heading text-4xl font-extrabold">
           {t("product.notFound.title", { defaultValue: "Product not found" })}
         </h1>

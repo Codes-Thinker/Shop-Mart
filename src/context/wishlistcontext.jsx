@@ -29,7 +29,8 @@ export function WishlistProvider({ children }) {
     toast.success(
       i18n.t(exists ? "wishlist.removed" : "wishlist.added", {
         name: product.name,
-      })
+      }),
+      { id: "wishlist" }
     );
   };
 

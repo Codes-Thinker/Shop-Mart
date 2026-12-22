@@ -1,76 +1,65 @@
-import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { FiAward, FiMail, FiMapPin, FiSearch } from "react-icons/fi";
+import { Link } from "react-router";
+import { ADMIN_PATH } from "../../../routes/adminpath";
+import { useMemo } from "react";
+import toast from "react-hot-toast";
+import { FiRepeat, FiShoppingBag, FiUserX, FiUsers } from "react-icons/fi";
 import { customerStats, fmtDate, getOrders } from "../../../data/admindata";
-import { Initials, PageTitle, fmtMoney, rise, searchBox } from "../../pages/admin/ui";
+import { Initials, fmtMoney } from "../../pages/admin/ui";
+import DataTable, { RemoveButton, useStored } from "../../pages/admin/datatable";
+
+const TYPES = {
+  repeat: (c) => c.orders > 1,
+  once: (c) => c.orders === 1,
+  none: (c) => c.orders === 0,
+};
 
 export default function AdminCustomers() {
   const all = useMemo(() => customerStats(getOrders()), []);
-  const [q, setQ] = useState("");
+  const [removed, setRemoved] = useStored("sm_admin_removed_customers", []);
+  const rows = all.filter((c) => !removed.includes(c.id));
+  const spent = rows.reduce((n, c) => n + c.spent, 0);
+  const count = (type) => rows.filter(TYPES[type]).length;
 
-  const term = q.trim().toLowerCase();
-  const shown = all.filter(
-    (c) => !term || `${c.name} ${c.email} ${c.city}`.toLowerCase().includes(term)
-  );
+  const columns = [
+    ["Customer", (c) => (
+      <div className="flex items-center gap-3">
+        <Initials name={c.name} />
+        <div><p><Link to={`${ADMIN_PATH}/customers/${encodeURIComponent(c.id)}`} className="font-semibold hover:text-accent hover:underline">{c.name}</Link></p><p className="text-xs text-muted">{c.email}</p></div>
+      </div>
+    )],
+    ["City", (c) => c.city],
+    ["Orders", (c) => c.orders],
+    ["Spent", (c) => <span className="font-semibold text-accent">{fmtMoney(c.spent)}</span>],
+    ["Last order", (c) => (c.last ? fmtDate(c.last) : "None yet")],
+    ["Actions", (c) => (
+      <RemoveButton label={`Remove ${c.name}`} onConfirm={() => { setRemoved([...removed, c.id]); toast.success(`${c.name} removed`); }} />
+    )],
+  ];
 
   return (
-    <div>
-      <PageTitle title="Customers" text={`${all.length} customers, ranked by spend.`}>
-        <label className={`${searchBox} w-full sm:w-80`}>
-          <FiSearch className="text-muted" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search customers"
-            className="w-full min-w-0 bg-transparent py-3 outline-none placeholder:text-muted/60"
-          />
-        </label>
-      </PageTitle>
-
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {shown.map((c, idx) => (
-          <motion.article
-            key={c.id}
-            {...rise(idx)}
-            whileHover={{ y: -6, transition: { duration: 0.25, delay: 0 } }}
-            className="relative overflow-hidden rounded-[2rem] border border-border bg-surface/90 p-6 transition-colors hover:border-accent/50"
-          >
-            {all.indexOf(c) < 2 && (
-              <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-bold text-bg">
-                <FiAward size={12} /> Top spender
-              </span>
-            )}
-            <Initials name={c.name} className="h-16 w-16 text-xl" />
-            <h3 className="mt-4 font-heading text-lg font-bold">{c.name}</h3>
-            <p className="mt-1 flex items-center gap-2 truncate text-sm text-muted">
-              <FiMail size={13} /> {c.email}
-            </p>
-            <p className="mt-1 flex items-center gap-2 text-sm text-muted">
-              <FiMapPin size={13} /> {c.city}
-            </p>
-
-            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-5">
-              <div>
-                <p className="font-heading text-2xl font-extrabold">{c.orders}</p>
-                <p className="text-xs text-muted">Orders</p>
-              </div>
-              <div>
-                <p className="font-heading text-2xl font-extrabold text-accent">
-                  {fmtMoney(c.spent).replace(/\.\d\d$/, "")}
-                </p>
-                <p className="text-xs text-muted">Spent</p>
-              </div>
-            </div>
-            <p className="mt-4 text-xs text-muted">
-              Last order: {c.last ? fmtDate(c.last) : "none yet"}
-            </p>
-          </motion.article>
-        ))}
-      </div>
-
-      {shown.length === 0 && (
-        <p className="py-14 text-center text-muted">No customers match.</p>
-      )}
-    </div>
+    <DataTable
+      title="Customers"
+      text={`${fmtMoney(spent)} total spent, ${fmtMoney(rows.length ? spent / rows.length : 0)} on average`}
+      cards={[
+        { label: "All customers", count: rows.length, tone: "sky", icon: FiUsers },
+        { label: "Repeat buyers", count: count("repeat"), key: "type", value: "repeat", tone: "emerald", icon: FiRepeat },
+        { label: "One order", count: count("once"), key: "type", value: "once", tone: "amber", icon: FiShoppingBag },
+        { label: "No orders", count: count("none"), key: "type", value: "none", tone: "rose", icon: FiUserX },
+      ]}
+      rows={rows}
+      columns={columns}
+      rowKey={(c) => c.id}
+      search={(c) => `${c.name} ${c.email} ${c.city}`}
+      placeholder="Search name, email or city"
+      filters={[
+        { key: "city", label: "City", options: [...new Set(all.map((c) => c.city))].sort().map((v) => [v, v]), test: (c, v) => c.city === v },
+        { key: "type", label: "Buyer type", options: [["repeat", "Repeat buyers"], ["once", "One order"], ["none", "No orders"]], test: (c, v) => TYPES[v](c) },
+      ]}
+      sorts={[
+        ["Top spent", (a, b) => b.spent - a.spent],
+        ["Most orders", (a, b) => b.orders - a.orders],
+        ["Name", (a, b) => a.name.localeCompare(b.name)],
+      ]}
+    />
   );
 }

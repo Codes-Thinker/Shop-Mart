@@ -46,7 +46,7 @@ export function CartProvider({ children }) {
         },
       ];
     });
-    toast.success(i18n.t("cart.added", { name: product.name }));
+    toast.success(i18n.t("cart.added", { name: product.name }), { id: "cart" });
   }, []);
 
   const removeFromCart = useCallback((id) => {

@@ -222,7 +222,7 @@ export default function Story() {
   const padsNow = calm ? route?.pads.length ?? 0 : padsLit;
 
   return (
-    <section className="relative overflow-hidden border-t border-border bg-bg py-20">
+    <section className="relative overflow-hidden border-t border-border bg-bg py-10 sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle,rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]"

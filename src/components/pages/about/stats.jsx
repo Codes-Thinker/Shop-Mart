@@ -19,7 +19,7 @@ export default function Stats() {
   const inView = useInView(ref, { once: true, amount: 0.4 });
 
   return (
-    <section ref={ref} className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <section ref={ref} className="relative mx-auto max-w-7xl px-4 pb-10 sm:pb-20 sm:px-6 lg:px-8">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {items.map(({ key, value, format }, i) => (
           <motion.div

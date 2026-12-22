@@ -5,7 +5,7 @@ export default function SectionTitle({
   title,
   text,
   align = "center",
-  className = "mb-12",
+  className = "mb-8 sm:mb-12",
 }) {
   const center = align === "center";
 

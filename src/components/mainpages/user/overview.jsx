@@ -181,7 +181,7 @@ export default function Overview() {
   const greet = hour < 12 ? "greetMorning" : hour < 18 ? "greetAfternoon" : "greetEvening";
 
   const sorted = [...orders].sort((a, b) => b.date.localeCompare(a.date));
-  const active = sorted.find((o) => o.status !== "delivered");
+  const active = sorted.find((o) => !["delivered", "cancelled"].includes(o.status));
   const spent = orders.reduce((sum, o) => sum + getTotal(o), 0);
   const inTransit = orders.filter((o) => o.status === "shipped").length;
   const chart = monthlySpend(orders);

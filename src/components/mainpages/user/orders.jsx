@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -96,7 +97,7 @@ export default function Orders() {
                       className="h-16 w-16 shrink-0 rounded-2xl bg-surface-2 object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{product.name}</p>
+                      <Link to={`/product/${product.id}`} className="block truncate font-semibold hover:text-accent">{product.name}</Link>
                       <p className="text-sm text-muted">× {qty}</p>
                     </div>
                     <p className="font-semibold">{formatPrice(product.price * qty)}</p>
@@ -115,7 +116,7 @@ export default function Orders() {
         </AnimatePresence>
 
         {shown.length === 0 && (
-          <p className="py-12 text-center text-muted">{t("dash.noOrders")}</p>
+          <p className="py-8 sm:py-12 text-center text-muted">{t("dash.noOrders")}</p>
         )}
       </div>
     </div>

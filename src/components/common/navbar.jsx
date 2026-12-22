@@ -261,7 +261,7 @@ export default function Navbar() {
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[60] flex flex-col bg-bg px-6 pb-8 pt-4 lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bg px-6 pb-8 pt-4 lg:hidden"
           >
             <div className="flex h-12 items-center justify-between">
               <Logo />
@@ -274,7 +274,7 @@ export default function Navbar() {
               </button>
             </div>
 
-            <nav className="mt-10 flex flex-1 flex-col gap-1">
+            <nav className="mt-10 flex flex-1 flex-col gap-1 [@media(max-height:500px)]:mt-3 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:content-start">
               {links.map((link, i) => (
                 <motion.div
                   key={link.to}
@@ -286,7 +286,7 @@ export default function Navbar() {
                     to={link.to}
                     end={link.to === "/"}
                     className={({ isActive }) =>
-                      `block py-3 font-heading text-4xl font-bold ${
+                      `block py-3 font-heading text-4xl font-bold [@media(max-height:500px)]:py-1.5 [@media(max-height:500px)]:text-2xl ${
                         isActive ? "text-accent" : "text-text"
                       }`
                     }

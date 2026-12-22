@@ -3,10 +3,9 @@ import { Link } from "react-router";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FiArrowDown, FiChevronRight, FiZap } from "react-icons/fi";
-import { categories } from "../../../data/categories";
 import { products } from "../../../data/products";
-import { categoryCounts } from "../../../hooks/useshopfilters";
 import MagneticButton from "../../common/magneticbutton";
+import Network from "../../common/network";
 import GlobeScene from "./globescene";
 import Spotlight from "./spotlight";
 
@@ -108,7 +107,6 @@ export default function ShopHeader({ shop }) {
   const id = filters.category;
   const sectionRef = useRef(null);
   const tint = tints[id] || tints.all;
-  const chips = [{ id: "all" }, ...categories];
 
   const inCategory =
     id === "all" ? products : products.filter((p) => p.category === id);
@@ -159,8 +157,10 @@ export default function ShopHeader({ shop }) {
         className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full opacity-25 blur-[140px]"
       />
 
+      <Network />
+
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 py-6 lg:min-h-[calc(100vh-10rem)] lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid items-center gap-8 pb-10 pt-6 lg:min-h-[calc(100vh-10rem)] lg:grid-cols-[1.1fr_1fr]">
           <GlobeScene category={id} tint={tint} onSelect={setCategory} />
 
           <div className="min-w-0">
@@ -245,33 +245,6 @@ export default function ShopHeader({ shop }) {
           </div>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto pb-8 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {chips.map((c) => {
-            const active = id === c.id;
-
-            return (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setCategory(c.id)}
-                className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "border-primary bg-primary text-white"
-                    : "border-border bg-surface/50 text-muted hover:border-primary hover:text-text"
-                }`}
-              >
-                {c.id === "all"
-                  ? t("shop.all", { defaultValue: "All products" })
-                  : t(`categories.${c.id}`, { defaultValue: c.name })}
-                <span className="ml-2 text-xs opacity-70">
-                  {c.id === "all"
-                    ? products.length
-                    : categoryCounts[c.id] || 0}
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

@@ -13,12 +13,13 @@ import {
 } from "react-icons/fi";
 import { useAuth } from "../../context/authcontext";
 import { useWishlist } from "../../context/wishlistcontext";
-import { orders } from "../../data/orders";
+import { orders, syncOrders } from "../../data/orders";
 import AvatarRing from "../common/avatarring";
 
 export default function UserDashboardLayout() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
+  syncOrders(user.email);
   const { count } = useWishlist();
   const { pathname } = useLocation();
 
@@ -41,7 +42,7 @@ export default function UserDashboardLayout() {
   ];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-8 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10">
+    <main className="mx-auto max-w-7xl px-4 pb-12 sm:pb-24 pt-24 sm:pt-28 sm:px-8 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10">
       <aside className="mb-8 lg:mb-0">
         <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-4 lg:sticky lg:top-28">
           <div

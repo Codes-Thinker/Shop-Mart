@@ -64,7 +64,8 @@ const loadCoupon = () => {
 const saveOrder = (order) => {
   try {
     const list = JSON.parse(localStorage.getItem("sm_orders")) || [];
-    localStorage.setItem("sm_orders", JSON.stringify([order, ...list]));
+    const userEmail = JSON.parse(localStorage.getItem("sm_user"))?.email;
+    localStorage.setItem("sm_orders", JSON.stringify([{ ...order, userEmail }, ...list]));
     localStorage.removeItem("sm_coupon");
   } catch {
     return;
@@ -217,7 +218,7 @@ function Success({ order }) {
     <motion.main
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="mx-auto flex max-w-2xl flex-col items-center px-4 pb-24 pt-32 text-center sm:px-6"
+      className="mx-auto flex max-w-2xl flex-col items-center px-4 pb-12 sm:pb-24 pt-24 sm:pt-32 text-center sm:px-6"
     >
       <motion.div
         initial={{ scale: 0 }}
@@ -622,7 +623,7 @@ export default function Checkout() {
   ];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl px-4 pb-12 sm:pb-24 pt-24 sm:pt-28 sm:px-6 lg:px-8">
       <motion.nav
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

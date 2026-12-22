@@ -29,7 +29,7 @@ export default function MapSection() {
   const today = DAY_INDEX[new Date().getDay()];
 
   return (
-    <section className="border-y border-border bg-surface/40 py-24">
+    <section className="border-y border-border bg-surface/40 py-12 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -52,7 +52,7 @@ export default function MapSection() {
           </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <div className="mt-8 sm:mt-12 grid gap-10 lg:grid-cols-12">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}

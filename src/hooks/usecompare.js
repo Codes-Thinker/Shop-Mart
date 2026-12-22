@@ -26,7 +26,8 @@ export function useCompare() {
         i18n.t("product.compare.removed", {
           name: product.name,
           defaultValue: "{{name}} removed from compare",
-        })
+        }),
+        { id: "compare" }
       );
       return;
     }
@@ -34,7 +35,8 @@ export function useCompare() {
       toast.error(
         i18n.t("product.compare.limit", {
           defaultValue: "You can compare up to 3 products",
-        })
+        }),
+        { id: "compare" }
       );
       return;
     }
@@ -43,7 +45,8 @@ export function useCompare() {
       i18n.t("product.compare.added", {
         name: product.name,
         defaultValue: "{{name}} added to compare",
-      })
+      }),
+        { id: "compare" }
     );
   };
 

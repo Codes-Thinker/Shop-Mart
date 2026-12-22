@@ -24,7 +24,7 @@ import { products } from "../../../data/products";
 const ease = [0.22, 1, 0.36, 1];
 const SECONDS = 6;
 
-const portrait = (path) => `https://randomuser.me/api/portraits/${path}.jpg`;
+const portrait = (path) => `/images/people/${path.replace("/", "-")}.jpg`;
 
 const reviews = [
   {
@@ -193,7 +193,7 @@ function Dot({ active, progress, onClick, label }) {
       data-cursor="off"
       onClick={onClick}
       aria-label={label}
-      className={`relative h-2 overflow-hidden rounded-full transition-all duration-500 ${
+      className={`relative h-2 overflow-hidden rounded-full [background-clip:padding-box] [@media(pointer:coarse)]:h-6 [@media(pointer:coarse)]:border-y-8 [@media(pointer:coarse)]:border-transparent transition-all duration-500 ${
         active ? "w-20 bg-border" : "w-2 bg-border hover:bg-muted"
       }`}
     >
@@ -242,11 +242,11 @@ export default function Reviews() {
     <MotionConfig reducedMotion="user">
       <section
         id="reviews"
-        className="relative overflow-hidden bg-linear-to-b from-bg via-primary/15 to-bg py-24"
+        className="relative overflow-hidden bg-linear-to-b from-bg via-primary/15 to-bg py-12 sm:py-24"
       >
         <div className="pointer-events-none absolute left-1/2 top-10 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]" />
 
-        <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.55fr] lg:gap-16 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-start gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.55fr] lg:gap-16 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

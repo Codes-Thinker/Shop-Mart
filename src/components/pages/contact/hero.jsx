@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { FiArrowUpRight, FiMail, FiMessageCircle, FiPhone } from "react-icons/fi";
+import Network from "../../common/network";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -43,7 +44,7 @@ export default function Hero() {
       icon: FiMessageCircle,
       label: t("contactPage.hero.write", { defaultValue: "Write a message" }),
       sub: t("contactPage.hero.writeSub", {
-        defaultValue: "Reply in about 2 hours",
+        defaultValue: "Reply within one working day",
       }),
       href: "#message",
     },
@@ -51,7 +52,7 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden py-20 sm:py-28">
+      <section className="relative overflow-hidden pb-10 pt-24 sm:py-28">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-primary/15 blur-3xl"
@@ -61,7 +62,9 @@ export default function Hero() {
           className="pointer-events-none absolute -bottom-40 left-1/4 h-[22rem] w-[22rem] rounded-full bg-glow/10 blur-3xl"
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <Network />
+
+        <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-8 sm:gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <motion.p
               initial={{ opacity: 0, y: 12 }}

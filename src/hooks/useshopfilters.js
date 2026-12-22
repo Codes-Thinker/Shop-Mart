@@ -1,27 +1,30 @@
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
-import { products } from "../data/products";
+import { onCatalog, products } from "../data/products";
 
 export const SORTS = ["featured", "price-asc", "price-desc", "rating", "newest"];
 
-const prices = products.map((p) => p.price);
-export const PRICE_MIN = Math.floor(Math.min(...prices) / 10) * 10;
-export const PRICE_MAX = Math.ceil(Math.max(...prices) / 100) * 100;
-
 const slugOf = (brand) => brand.toLowerCase().replace(/\s+/g, "-");
 
-export const brandList = [...new Set(products.map((p) => p.brand))]
-  .sort()
-  .map((name) => ({
+export let PRICE_MIN;
+export let PRICE_MAX;
+export let brandList;
+export let categoryCounts;
+
+onCatalog(() => {
+  const prices = products.map((p) => p.price);
+  PRICE_MIN = Math.floor(Math.min(...prices) / 10) * 10;
+  PRICE_MAX = Math.ceil(Math.max(...prices) / 100) * 100;
+  brandList = [...new Set(products.map((p) => p.brand))].sort().map((name) => ({
     name,
     slug: slugOf(name),
     count: products.filter((p) => p.brand === name).length,
   }));
-
-export const categoryCounts = products.reduce((acc, p) => {
-  acc[p.category] = (acc[p.category] || 0) + 1;
-  return acc;
-}, {});
+  categoryCounts = products.reduce((acc, p) => {
+    acc[p.category] = (acc[p.category] || 0) + 1;
+    return acc;
+  }, {});
+});
 
 export default function useShopFilters() {
   const [params, setParams] = useSearchParams();
@@ -120,7 +123,9 @@ export default function useShopFilters() {
 
     const sorters = {
       featured: (a, b) =>
-        Number(b.featured) - Number(a.featured) || b.rating - a.rating,
+        Number(!!b.added) - Number(!!a.added) ||
+        Number(b.featured) - Number(a.featured) ||
+        b.rating - a.rating,
       "price-asc": (a, b) => a.price - b.price,
       "price-desc": (a, b) => b.price - a.price,
       rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews,

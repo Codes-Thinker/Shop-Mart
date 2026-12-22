@@ -41,7 +41,7 @@ function Item({ id, index, isOpen, onToggle, auto, paused, onDone }) {
   };
 
   const voteClass = (active) =>
-    `flex h-9 w-9 items-center justify-center rounded-full border text-base transition ${
+    `flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-base transition ${
       active
         ? "border-accent bg-accent text-bg"
         : "border-border text-muted hover:border-accent hover:text-accent"
@@ -197,8 +197,8 @@ export default function Faq() {
         ?
       </motion.span>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:py-24 sm:px-6 lg:px-8">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <SectionTitle
               align="left"

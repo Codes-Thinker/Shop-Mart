@@ -1,6 +1,3 @@
-const photo = (id) =>
-  `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1000&auto=format&fit=crop`;
-
 const make = (
   id,
   name,
@@ -26,8 +23,8 @@ const make = (
   reviews,
   badge,
   description,
-  image: photo(images[0]),
-  hoverImage: photo(images[1]),
+  image: `/images/products/${id}-1.jpg`,
+  hoverImage: `/images/products/${id}-2.jpg`,
   inStock: true,
   featured: false,
   isNew: false,

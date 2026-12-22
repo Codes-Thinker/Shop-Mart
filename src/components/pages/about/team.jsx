@@ -23,8 +23,7 @@ import SectionTitle from "../../common/sectiontitle";
 const ease = [0.22, 1, 0.36, 1];
 const DURATION = 4;
 
-const photoUrl = (id) =>
-  `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=640&h=640&fit=crop&crop=faces&auto=format`;
+const photoUrl = (name) => `/images/team/${name}.jpg`;
 
 const MEMBERS = [
   {
@@ -33,7 +32,7 @@ const MEMBERS = [
     role: "CEO & Founder",
     location: "United States",
     years: 15,
-    photo: "1573496359142-b8d87734a5a2",
+    photo: "emma",
     bio: "Visionary leader who started Shop-Mart so buying tech would be simple, fast and honest. Sets the strategy and keeps every team pointed at the customer.",
     expertise: ["Strategy", "E-commerce", "Partnerships", "Leadership"],
     m1: "Retail Innovator Award 2024",
@@ -45,7 +44,7 @@ const MEMBERS = [
     role: "Head of Operations",
     location: "United Kingdom",
     years: 12,
-    photo: "1560250097-0b93528c311a",
+    photo: "liam",
     bio: "Keeps every order moving from warehouse shelf to front door. Built the logistics network behind our two-day delivery promise.",
     expertise: ["Logistics", "Supply chain", "Planning", "Analytics"],
     m1: "Two-day delivery launched",
@@ -57,7 +56,7 @@ const MEMBERS = [
     role: "Creative Director",
     location: "Italy",
     years: 10,
-    photo: "1544005313-94ddf0286df2",
+    photo: "sofia",
     bio: "Shapes how Shop-Mart looks and feels, from the first banner to the last checkout button, and sweats every pixel so you do not have to.",
     expertise: ["Brand", "UI design", "Motion", "Photography"],
     m1: "Design Week Finalist 2025",
@@ -69,7 +68,7 @@ const MEMBERS = [
     role: "Head of Engineering",
     location: "Germany",
     years: 11,
-    photo: "1507003211169-0a1dd7228f2d",
+    photo: "lucas",
     bio: "Leads the engineers who keep the store fast and reliable, even on the busiest sale days. Believes good software feels invisible.",
     expertise: ["React", "Node.js", "AWS", "Performance"],
     m1: "Zero-downtime launch",
@@ -81,11 +80,11 @@ const MEMBERS = [
     role: "Customer Support Lead",
     location: "France",
     years: 8,
-    photo: "1580489944761-15a19d654956",
-    bio: "Leads the team that answers at any hour, with real people and real fixes. Turns tricky problems into loyal customers.",
+    photo: "chloe",
+    bio: "Leads the team that answers customers, with real people and real fixes. Turns tricky problems into loyal customers.",
     expertise: ["Support", "Training", "Empathy", "Quality"],
     m1: "4.9 satisfaction score",
-    m2: "24/7 team built",
+    m2: "Support team built",
   },
 ];
 
@@ -291,7 +290,7 @@ export default function Team() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden border-t border-border bg-surface/40 py-24">
+      <section className="relative overflow-hidden border-t border-border bg-surface/40 py-12 sm:py-24">
         <div
           aria-hidden
           className="pointer-events-none absolute left-0 top-1/3 h-96 w-96 rounded-full bg-primary/15 blur-[140px]"
@@ -310,7 +309,7 @@ export default function Team() {
             onPointerLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
-            className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-10"
+            className="mt-8 sm:mt-14 grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-10"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}

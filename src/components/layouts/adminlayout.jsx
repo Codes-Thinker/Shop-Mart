@@ -9,6 +9,7 @@ import {
   FiLogOut,
   FiMenu,
   FiPackage,
+  FiTag,
   FiUsers,
   FiX,
 } from "react-icons/fi";
@@ -23,6 +24,7 @@ const NAV = [
   { to: ADMIN_PATH, label: "Dashboard", icon: FiGrid, end: true },
   { to: `${ADMIN_PATH}/orders`, label: "Orders", icon: FiPackage },
   { to: `${ADMIN_PATH}/products`, label: "Products", icon: FiBox },
+  { to: `${ADMIN_PATH}/categories`, label: "Categories", icon: FiTag },
   { to: `${ADMIN_PATH}/customers`, label: "Customers", icon: FiUsers },
 ];
 

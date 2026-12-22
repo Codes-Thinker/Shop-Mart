@@ -187,7 +187,7 @@ export default function Cta() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pb-12 sm:pb-24 sm:px-6 lg:px-8">
       <div
         ref={boxRef}
         onPointerMove={onMove}
@@ -237,7 +237,7 @@ export default function Cta() {
           className="pointer-events-none absolute inset-0"
         />
 
-        <div className="relative grid items-center gap-12 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:p-14">
+        <div className="relative grid items-center gap-8 sm:gap-12 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:p-14">
           <div className="text-center lg:text-start">
             <motion.span
               initial={{ opacity: 0, y: 12 }}

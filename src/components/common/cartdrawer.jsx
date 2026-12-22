@@ -49,7 +49,7 @@ export default function CartDrawer() {
             transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             className="fixed right-0 top-0 z-[90] flex h-full w-full max-w-md flex-col border-l border-border bg-surface"
           >
-            <div className="flex items-center justify-between border-b border-border px-6 py-5">
+            <div className="flex items-center justify-between border-b border-border px-6 py-5 [@media(max-height:500px)]:py-2">
               <h2 className="font-heading text-xl font-bold">
                 {t("cart.title")}
               </h2>
@@ -81,7 +81,7 @@ export default function CartDrawer() {
               </div>
             ) : (
               <>
-                <ul className="flex-1 space-y-4 overflow-y-auto px-6 py-6">
+                <ul className="flex-1 space-y-4 overflow-y-auto px-6 py-6 [@media(max-height:500px)]:py-3">
                   <AnimatePresence initial={false}>
                     {items.map((item) => (
                       <motion.li
@@ -92,7 +92,7 @@ export default function CartDrawer() {
                         exit={{ opacity: 0, x: -40 }}
                         className="flex gap-4 rounded-2xl border border-border bg-bg/40 p-3"
                       >
-                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-surface-2">
+                        <div className="h-20 w-20 shrink-0 sm:h-24 sm:w-24 overflow-hidden rounded-xl bg-surface-2">
                           <img loading="lazy" decoding="async"
                             src={item.image}
                             alt={item.name}
@@ -119,7 +119,7 @@ export default function CartDrawer() {
                             </button>
                           </div>
 
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                             <div className="flex items-center gap-1 rounded-full border border-border">
                               <button
                                 onClick={() => updateQty(item.id, item.qty - 1)}
@@ -147,14 +147,14 @@ export default function CartDrawer() {
                   </AnimatePresence>
                 </ul>
 
-                <div className="space-y-4 border-t border-border px-6 py-6">
+                <div className="space-y-4 border-t border-border px-6 py-6 [@media(max-height:500px)]:space-y-2 [@media(max-height:500px)]:py-3">
                   <div className="flex items-center justify-between">
                     <span className="text-muted">{t("cart.subtotal")}</span>
                     <span className="font-heading text-2xl font-bold">
                       {formatPrice(subtotal)}
                     </span>
                   </div>
-                  <p className="text-xs text-muted">{t("cart.shippingNote")}</p>
+                  <p className="text-xs text-muted [@media(max-height:500px)]:hidden">{t("cart.shippingNote")}</p>
                   <Link
                     to="/checkout"
                     onClick={closeCart}

@@ -13,7 +13,9 @@ import {
   PRICE_MAX,
   PRICE_MIN,
   brandList,
+  categoryCounts,
 } from "../../../hooks/useshopfilters";
+import { categories } from "../../../data/categories";
 
 const STEP = 10;
 
@@ -77,7 +79,7 @@ function Switch({ checked, onChange, label }) {
 
 function Panel({ shop }) {
   const { t } = useTranslation();
-  const { filters, toggleBrand, setPrice, setRating, setStock, setSale } = shop;
+  const { filters, setCategory, toggleBrand, setPrice, setRating, setStock, setSale } = shop;
 
   const span = PRICE_MAX - PRICE_MIN;
   const left = ((filters.min - PRICE_MIN) / span) * 100;
@@ -86,6 +88,29 @@ function Panel({ shop }) {
 
   return (
     <div>
+      <Group title={t("shop.filters.category", { defaultValue: "Category" })}>
+        <div className="flex flex-wrap gap-2">
+          {[{ id: "all", name: "All" }, ...categories].map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={filters.category === c.id}
+              onClick={() => setCategory(c.id)}
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                filters.category === c.id
+                  ? "border-primary bg-primary text-white"
+                  : "border-border text-muted hover:border-primary hover:text-text"
+              }`}
+            >
+              {c.id === "all"
+                ? t("shop.all", { defaultValue: "All products" })
+                : t(`categories.${c.id}`, { defaultValue: c.name })}
+              {c.id !== "all" && ` (${categoryCounts[c.id] || 0})`}
+            </button>
+          ))}
+        </div>
+      </Group>
+
       <Group title={t("shop.filters.brand", { defaultValue: "Brand" })}>
         <div className="space-y-0.5">
           {brandList.map((b) => {
@@ -254,7 +279,7 @@ export default function Filters({ shop, open, onClose }) {
   return (
     <>
       <aside className="hidden lg:block">
-        <div className="sticky top-40 max-h-[calc(100vh-11rem)] overflow-y-auto rounded-3xl border border-border bg-surface/90 px-6 pb-2 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl border border-border bg-surface/90 px-6 pb-2 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-heading text-lg font-bold">
               {t("shop.filters.title", { defaultValue: "Filters" })}
@@ -296,7 +321,7 @@ export default function Filters({ shop, open, onClose }) {
               onDragEnd={(_, info) => {
                 if (info.offset.y > 120 || info.velocity.y > 600) onClose();
               }}
-              className="fixed inset-x-0 bottom-0 z-[76] flex max-h-[88vh] flex-col rounded-t-3xl border-t border-border bg-surface lg:hidden"
+              className="fixed inset-x-0 bottom-0 z-[76] flex max-h-[88vh] flex-col [@media(max-height:500px)]:max-h-[100dvh] rounded-t-3xl border-t border-border bg-surface lg:hidden"
             >
               <div
                 onPointerDown={(e) => controls.start(e)}

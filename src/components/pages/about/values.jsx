@@ -274,7 +274,7 @@ export default function Values() {
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]"
       />
-      <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:py-24 sm:px-6 lg:px-8">
         <SectionTitle
           eyebrow={t("aboutPage.values.eyebrow")}
           title={t("aboutPage.values.title")}

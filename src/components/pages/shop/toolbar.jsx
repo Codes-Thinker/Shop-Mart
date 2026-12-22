@@ -123,8 +123,8 @@ export default function Toolbar({ shop, onOpenFilters }) {
   }, [value]);
 
   return (
-    <div className="sticky top-16 z-30 border-b border-border/60 bg-bg/80 backdrop-blur-xl lg:top-20">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <div className="sticky top-20 z-[45] mb-5 rounded-3xl border border-border bg-bg/85 backdrop-blur-xl lg:top-24">
+      <div className="flex flex-wrap items-center gap-3 p-3">
         <div className="relative min-w-0 basis-full sm:max-w-sm sm:flex-1 sm:basis-auto">
           <FiSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
           <input

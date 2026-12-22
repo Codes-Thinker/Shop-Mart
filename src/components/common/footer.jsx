@@ -276,8 +276,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-border bg-bg">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <footer className="relative mt-12 sm:mt-24 overflow-hidden border-t border-border bg-bg">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 sm:pt-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[2fr_1fr_1fr_1.2fr]">
           <div className="col-span-2 lg:col-span-1">
             <Logo className="text-3xl" />
@@ -352,10 +352,10 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <h4 className={heading}>{t("footer.contactTitle")}</h4>
             <ul className="space-y-3 text-sm text-text/80">
-              <li>123 Tech Street, Silicon City</li>
+              <li>221 Market Street, London</li>
               <li>
-                <a href="tel:+15551234567" className={linkClass}>
-                  +1 (555) 123-4567
+                <a href="tel:+15550142200" className={linkClass}>
+                  +1 (555) 014-2200
                 </a>
               </li>
               <li>
@@ -367,14 +367,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+        <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
           <p>
             © {new Date().getFullYear()} Shop-Mart. {t("footer.rights")}
           </p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-2 hover:text-accent"
+            className="tap flex items-center gap-2 hover:text-accent"
           >
             {t("footer.backToTop")} <FiArrowUp />
           </button>

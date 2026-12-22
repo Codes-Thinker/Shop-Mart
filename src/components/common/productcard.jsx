@@ -7,10 +7,11 @@ import {
   useSpring,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FiHeart, FiShoppingCart, FiStar } from "react-icons/fi";
+import { FiEye, FiHeart, FiShoppingCart, FiStar } from "react-icons/fi";
 import { useCart } from "../../context/cartcontext";
 import { useWishlist } from "../../context/wishlistcontext";
 import { discountPercent, formatPrice } from "../../utils/helpers";
+import QuickView from "./quickview";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -23,6 +24,7 @@ const ProductCard = forwardRef(function ProductCard(
   const { isWished, toggleWishlist } = useWishlist();
   const [broken, setBroken] = useState({ main: false, hover: false });
 
+  const [quick, setQuick] = useState(false);
   const ref = useRef(null);
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -79,7 +81,7 @@ const ProductCard = forwardRef(function ProductCard(
         style={
           list
             ? undefined
-            : { rotateX, rotateY, transformStyle: "preserve-3d" }
+            : { rotateX, rotateY }
         }
         className={`relative flex h-full rounded-3xl border border-border bg-surface/90 p-3 transition-colors duration-300 hover:border-primary/60 ${
           list ? "flex-row gap-5" : "flex-col"
@@ -149,6 +151,15 @@ const ProductCard = forwardRef(function ProductCard(
               </span>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setQuick(true)}
+            aria-label={t("shop.card.quick", { defaultValue: "Quick view" })}
+            className="absolute right-3 top-16 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg/60 transition hover:scale-110 hover:border-primary"
+          >
+            <FiEye />
+          </button>
 
           <button
             type="button"
@@ -243,6 +254,7 @@ const ProductCard = forwardRef(function ProductCard(
           </div>
         </div>
       </motion.div>
+      {quick && <QuickView product={product} onClose={() => setQuick(false)} />}
     </motion.article>
   );
 });

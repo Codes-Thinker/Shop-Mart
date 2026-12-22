@@ -109,7 +109,7 @@ export default function Deal() {
   return (
     <section
       id="deal"
-      className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:py-20 sm:px-6 lg:px-8"
     >
       <motion.div
         initial={{ opacity: 0, y: 50 }}

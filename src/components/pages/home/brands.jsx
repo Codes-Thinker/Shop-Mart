@@ -87,7 +87,7 @@ export default function Brands() {
   const slug = active.name.toLowerCase();
 
   const arrow =
-    "absolute top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/80 backdrop-blur-md transition-colors hover:border-primary hover:bg-primary hover:text-white";
+    "absolute top-full z-20 mt-3 flex h-11 w-11 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/80 backdrop-blur-md transition-colors hover:border-primary hover:bg-primary hover:text-white";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -95,7 +95,7 @@ export default function Brands() {
         id="brands"
         onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
-        className="relative overflow-hidden border-y border-border bg-bg py-20"
+        className="relative overflow-hidden border-y border-border bg-bg pb-16 pt-12 sm:py-20"
       >
         <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
 
@@ -106,32 +106,13 @@ export default function Brands() {
           transition={{ duration: 0.9 }}
         />
 
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-44 flex select-none justify-center overflow-hidden"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={active.name}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -40 }}
-              transition={{ duration: 0.5, ease }}
-              className="whitespace-nowrap font-heading text-[12vw] font-extrabold uppercase leading-none text-transparent lg:text-[10rem]"
-              style={{ WebkitTextStroke: "1px var(--color-border)" }}
-            >
-              {active.name}
-            </motion.span>
-          </AnimatePresence>
-        </div>
-
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
-            className="mb-12 text-center font-heading text-3xl font-bold sm:text-4xl"
+            className="mb-8 sm:mb-12 text-center font-heading text-3xl font-bold sm:text-4xl"
           >
             {t("home.brands.title", {
               defaultValue: "Top brands, all in one place",
@@ -143,7 +124,7 @@ export default function Brands() {
               type="button"
               onClick={() => go(index - 1)}
               aria-label={t("home.reviews.prev", { defaultValue: "Previous" })}
-              className={`${arrow} left-0`}
+              className={`${arrow} left-10 sm:left-0`}
             >
               <FiArrowLeft />
             </button>
@@ -151,7 +132,7 @@ export default function Brands() {
               type="button"
               onClick={() => go(index + 1)}
               aria-label={t("home.reviews.next", { defaultValue: "Next" })}
-              className={`${arrow} right-0`}
+              className={`${arrow} right-10 sm:right-0`}
             >
               <FiArrowRight />
             </button>

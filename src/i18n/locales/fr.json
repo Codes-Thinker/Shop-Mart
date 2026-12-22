@@ -250,7 +250,7 @@
             "ribbon": [
                 "100 % authentique",
                 "Livraison offerte",
-                "Support 24/7",
+                "Assistance humaine",
                 "Paiement sécurisé",
                 "Retours sous 30 jours"
             ],
@@ -304,7 +304,7 @@
             },
             "v4": {
                 "title": "Un vrai support",
-                "text": "Des personnes aimables, prêtes à aider à toute heure, tous les jours."
+                "text": "Des personnes aimables qui répondent sous un jour ouvré."
             }
         },
         "team": {
@@ -347,9 +347,9 @@
                 "chloe": {
                     "role": "Responsable du support client",
                     "location": "France",
-                    "bio": "Dirige l'équipe qui répond à toute heure, avec de vraies personnes et de vraies solutions. Transforme les problèmes difficiles en clients fidèles.",
+                    "bio": "Dirige l'équipe qui répond aux clients, avec de vraies personnes et de vraies solutions. Transforme les problèmes difficiles en clients fidèles.",
                     "m1": "Score de satisfaction de 4,9",
-                    "m2": "Équipe disponible 24h/24 et 7j/7"
+                    "m2": "Équipe d'assistance créée"
                 }
             }
         },
@@ -404,7 +404,7 @@
     "email": "Écrivez-nous",
     "phone": "Appelez-nous",
     "write": "Envoyer un message",
-    "writeSub": "Réponse en 2 heures environ",
+    "writeSub": "Réponse sous un jour ouvré",
     "online": "Nous sommes en ligne",
     "offline": "De retour bientôt",
     "days": "Du lundi au vendredi"
@@ -614,8 +614,8 @@
                 "text": "Gratuite dès 50 $ d'achat, chez vous en 2 jours."
             },
             "support": {
-                "title": "Assistance 24h/24",
-                "text": "De vraies personnes pour vous aider, à toute heure."
+                "title": "Assistance humaine",
+                "text": "De vraies personnes qui répondent sous un jour ouvré."
             },
             "payment": {
                 "title": "Paiement sécurisé",
@@ -687,6 +687,7 @@
             "list": "Affichage en liste"
         },
         "filters": {
+            "category": "Catégorie",
             "title": "Filtres",
             "button": "Filtres",
             "reset": "Tout effacer",

@@ -13,16 +13,16 @@ import {
 import { useTranslation } from "react-i18next";
 import { FiArrowRight } from "react-icons/fi";
 import MagneticButton from "../../common/magneticbutton";
+import Network from "../../common/network";
 
 const ease = [0.22, 1, 0.36, 1];
 const slideSeconds = 6;
 
-const photo = (id) =>
-  `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1200&auto=format&fit=crop`;
+const photo = (name) => `/images/home/${name}.jpg`;
 
 const slides = [
   {
-    image: photo("1663551419713-c4bc4052425f"),
+    image: photo("phone"),
     chips: [
       ["200MP", "chipCamera", "Camera"],
       ["120Hz", "chipDisplay", "Display"],
@@ -30,7 +30,7 @@ const slides = [
     ],
   },
   {
-    image: photo("1756388371476-2aff24d6fddb"),
+    image: photo("keyboard"),
     chips: [
       ["RGB", "chipLighting", "Lighting"],
       ["1ms", "chipResponse", "Response"],
@@ -38,7 +38,7 @@ const slides = [
     ],
   },
   {
-    image: photo("1697206791722-064af2d4eb25"),
+    image: photo("console"),
     chips: [
       ["1ms", "chipResponse", "Response"],
       ["40h", "chipBattery", "Battery"],
@@ -46,7 +46,7 @@ const slides = [
     ],
   },
   {
-    image: photo("1486492440844-ebc195542a40"),
+    image: photo("camera"),
     chips: [
       ["45MP", "chipCamera", "Camera"],
       ["8K", "chipVideo", "Video"],
@@ -213,7 +213,7 @@ export default function Hero() {
       ref={sectionRef}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative flex min-h-screen items-center overflow-hidden pb-20 pt-28 lg:pt-32"
+      className="relative flex sm:min-h-screen items-center overflow-hidden pb-10 sm:pb-20 pt-24 sm:pt-28 lg:pt-32"
     >
       <div className="absolute inset-0 bg-linear-to-b from-bg/60 via-bg/80 to-bg" />
 
@@ -224,7 +224,9 @@ export default function Hero() {
         style={{ background: spotlight }}
       />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <Network />
+
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div className="min-w-0 text-center lg:text-left">
           <motion.div
             {...fadeUp(0)}
@@ -285,7 +287,7 @@ export default function Hero() {
 
           <motion.div
             {...fadeUp(1.2)}
-            className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-8 text-center lg:text-left"
+            className="mt-8 sm:mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-8 text-center lg:text-left"
           >
             {stats.map((s) => (
               <div key={s.label}>

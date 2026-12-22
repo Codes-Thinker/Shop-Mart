@@ -11,6 +11,7 @@ import {
   FiTruck,
 } from "react-icons/fi";
 import { getSpecs } from "../../../data/specs";
+import ReviewList from "./reviewlist";
 
 const tabs = [
   ["about", "About"],
@@ -33,12 +34,6 @@ const delivery = [
   [FiTruck, "free", "Free delivery", "Free on orders over $50, straight to your door."],
   [FiClock, "fast", "Arrives in 2 days", "Orders placed before 4 PM ship the same day."],
   [FiMapPin, "tracking", "Live tracking", "Follow your package from our warehouse to your doorstep."],
-];
-
-const reviewers = [
-  ["a", 5, "Sarah M.", "Exactly as described and it arrived in two days. Great value for the price."],
-  ["b", 5, "Daniel K.", "Build quality is excellent. I have used it every day since and love it."],
-  ["c", 4, "Amira L.", "Very good overall. Setup was easy and support answered fast."],
 ];
 
 export function Stars({ value }) {
@@ -173,32 +168,7 @@ function Reviews({ product }) {
         </div>
       </div>
 
-      <div className="space-y-4">
-        {reviewers.map(([id, stars, name, text], i) => (
-          <motion.div
-            key={id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 + i * 0.1, duration: 0.4 }}
-            className="rounded-2xl border border-border bg-surface/60 p-4"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="font-semibold">
-                  {t(`product.reviews.items.${id}.name`, { defaultValue: name })}
-                </p>
-                <p className="text-xs text-accent">
-                  {t("product.reviews.verified", { defaultValue: "Verified buyer" })}
-                </p>
-              </div>
-              <Stars value={stars} />
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {t(`product.reviews.items.${id}.text`, { defaultValue: text })}
-            </p>
-          </motion.div>
-        ))}
-      </div>
+      <ReviewList key={product.id} product={product} />
     </div>
   );
 }

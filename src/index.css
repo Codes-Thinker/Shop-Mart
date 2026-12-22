@@ -71,3 +71,19 @@ select:-webkit-autofill {
   caret-color: var(--color-text, #f1f5f9);
   transition: background-color 99999s ease-in-out 0s;
 }
+
+@media (pointer: coarse) {
+  :is(input, select, textarea):not([class*="text-lg"], [class*="text-xl"], [class*="text-2xl"], [class*="text-3xl"]) {
+    font-size: 16px;
+  }
+
+  .tap {
+    position: relative;
+  }
+
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
+  }
+}

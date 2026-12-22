@@ -1,12 +1,12 @@
-import { products } from "./products";
+import { baseProducts, products } from "./products";
 
 const DAY = 86400000;
-export const NOW = new Date("2026-12-20T18:30:00");
+export const NOW = new Date();
 const START = new Date("2026-01-01T00:00:00");
 
 export const STATUSES = ["processing", "shipped", "delivered", "cancelled"];
 
-const face = (path) => `https://randomuser.me/api/portraits/${path}.jpg`;
+const face = (path) => `/images/people/${path.replace("/", "-")}.jpg`;
 
 export const CUSTOMERS = [
   { id: "c1", name: "Ayesha Khan", email: "ayesha@mail.com", city: "Karachi", photo: face("women/44") },
@@ -29,17 +29,17 @@ const mulberry = (seed) => () => {
 const rnd = mulberry(2026);
 const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
 
-const byId = Object.fromEntries(products.map((p) => [p.id, p]));
-export const getProduct = (id) => byId[id];
-export const customerOf = (o) => CUSTOMERS.find((c) => c.id === o.customerId);
+const byId = Object.fromEntries(baseProducts.map((p) => [p.id, p]));
+export const getProduct = (id) => byId[id] || products.find((p) => p.id === id);
+export const customerOf = (o) => o.customer || CUSTOMERS.find((c) => c.id === o.customerId);
 
 export const lineItems = (o) =>
-  o.lines.map((l) => ({ ...l, product: byId[l.id] })).filter((l) => l.product);
+  o.lines.map((l) => ({ ...l, product: getProduct(l.id) })).filter((l) => l.product);
 
 const raw = Array.from({ length: 320 }, () => {
   const date = new Date(START.getTime() + Math.sqrt(rnd()) * (NOW - START));
   const lines = Array.from({ length: 1 + Math.floor(rnd() * 3) }, () => ({
-    id: pick(products).id,
+    id: pick(baseProducts).id,
     qty: 1 + Math.floor(rnd() * 2),
   }));
   const age = (NOW - date) / DAY;
@@ -72,7 +72,25 @@ export const saveStatus = (id, status) => {
 };
 export const getOrders = () => {
   const o = readOverrides();
-  return orders.map((x) => (o[x.id] ? { ...x, status: o[x.id] } : x));
+  let placed = [];
+  try {
+    placed = JSON.parse(localStorage.getItem("sm_orders")) || [];
+  } catch {
+    placed = [];
+  }
+  const real = placed.map((x) => ({
+    id: x.id,
+    date: new Date(x.date),
+    status: x.status,
+    total: x.total,
+    lines: x.items.filter((i) => getProduct(i.id)).map((i) => ({ id: i.id, qty: i.qty, price: i.price })),
+    info: x,
+    customerId: x.userEmail || x.shipping.email,
+    customer: { name: x.shipping.fullName, email: x.shipping.email, city: x.shipping.city },
+  }));
+  return [...real, ...orders]
+    .map((x) => (o[x.id] ? { ...x, status: o[x.id] } : x))
+    .sort((a, b) => b.date - a.date);
 };
 
 /* ---------- maths ---------- */
@@ -125,13 +143,14 @@ export const categoryStats = (list) => {
     .sort((a, b) => b.value - a.value);
 };
 
-export const productStats = (list) => {
+export const productStats = (list, catalog = products) => {
   const map = Object.fromEntries(
-    products.map((p) => [p.id, { product: p, units: 0, revenue: 0 }])
+    catalog.map((p) => [p.id, { product: p, units: 0, revenue: 0 }])
   );
   for (const o of list) {
     if (!valid(o)) continue;
     for (const l of lineItems(o)) {
+      if (!map[l.id]) continue;
       map[l.id].units += l.qty;
       map[l.id].revenue += l.product.price * l.qty;
     }
@@ -139,11 +158,18 @@ export const productStats = (list) => {
   return Object.values(map).sort((a, b) => b.revenue - a.revenue);
 };
 
-export const customerStats = (list) =>
-  CUSTOMERS.map((c) => {
-    const mine = list.filter((o) => o.customerId === c.id && valid(o));
-    return { ...c, orders: mine.length, spent: sum(mine), last: mine[0]?.date };
-  }).sort((a, b) => b.spent - a.spent);
+export const customerStats = (list) => {
+  const extra = {};
+  list.forEach((o) => {
+    if (o.customer) extra[o.customerId] = { ...o.customer, id: o.customerId };
+  });
+  return [...CUSTOMERS, ...Object.values(extra)]
+    .map((c) => {
+      const mine = list.filter((o) => o.customerId === c.id && valid(o));
+      return { ...c, orders: mine.length, spent: sum(mine), last: mine[0]?.date };
+    })
+    .sort((a, b) => b.spent - a.spent);
+};
 
 /* ---------- formatting + export ---------- */
 export const fmtDate = (d) => {

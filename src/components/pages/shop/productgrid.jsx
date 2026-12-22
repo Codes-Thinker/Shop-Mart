@@ -189,7 +189,7 @@ export default function ProductGrid({ shop }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center rounded-3xl border border-dashed border-border px-6 py-20 text-center"
+            className="flex flex-col items-center rounded-3xl border border-dashed border-border px-6 py-10 sm:py-20 text-center"
           >
             <Scanner />
             <h3 className="mt-6 font-heading text-2xl font-bold">

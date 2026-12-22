@@ -115,7 +115,7 @@ function Row({ item, onQty, onRemove, removeLabel }) {
           type="button"
           onClick={() => onRemove(item.id)}
           aria-label={removeLabel}
-          className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-red-400"
+          className="tap flex items-center gap-2 text-sm text-muted transition-colors hover:text-red-400"
         >
           <FiTrash2 />
           {removeLabel}
@@ -167,7 +167,7 @@ export default function Cart() {
   const line = "flex items-center justify-between text-sm";
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl px-4 pb-12 sm:pb-24 pt-24 sm:pt-28 sm:px-6 lg:px-8">
       <motion.nav
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -199,7 +199,7 @@ export default function Cart() {
             <button
               type="button"
               onClick={clearCart}
-              className="text-sm text-muted underline-offset-4 transition-colors hover:text-red-400 hover:underline"
+              className="tap text-sm text-muted underline-offset-4 transition-colors hover:text-red-400 hover:underline"
             >
               {t("cartPage.clear")}
             </button>
@@ -212,7 +212,7 @@ export default function Cart() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6, ease }}
-          className="mt-12 flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface/40 px-6 py-20 text-center"
+          className="mt-8 sm:mt-12 flex flex-col items-center rounded-3xl border border-dashed border-border bg-surface/40 px-6 py-10 sm:py-20 text-center"
         >
           <motion.div
             animate={{ y: [0, -10, 0] }}

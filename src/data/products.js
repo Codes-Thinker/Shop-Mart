@@ -1,22 +1,8 @@
+import i18n from "../i18n";
 import { moreProducts } from "./moreproducts";
+import { categories } from "./categories";
 
-const photo = (id) =>
-  `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1000&auto=format&fit=crop`;
-
-const imgs = {
-  "nova-x1-pro": ["1663551419713-c4bc4052425f", "1523206489230-c012c64b2b48"],
-  "aero-book-15": ["1531297484001-80022131f5a1", "1525547719571-a2d4ac8945e2"],
-  "pulse-anc-headphones": ["1505740420928-5e560c06d30e", "1618366712010-f4ae9c647dcb"],
-  "orbit-watch-s2": ["1579586337278-3befd40fd17a", "1580477371194-4593e3c7c6cf"],
-  "lumen-mirrorless-24": ["1486492440844-ebc195542a40", "1654588832315-0a34f9267b1c"],
-  "vortex-console": ["1697206791722-064af2d4eb25", "1655560378428-7605bda51749"],
-  "vision-oled-55": ["1596320378136-c6a182f7d0b3", "1627419401803-ae72500f65cd"],
-  "slate-tab-11": ["1593108409123-2f064dc2397f", "1764664281874-95ebc77286a0"],
-  "zen-keyboard": ["1756388371476-2aff24d6fddb", "1708881333376-2c3ed6bd8cf1"],
-  "echo-hub": ["1640826808046-6d4d4faa30c8", "1536571195711-1b796f9f9f7f"],
-  "aero-book-air-13": ["1611186871348-b1ce696e52c9", "1541807084-5c52b6b3adef"],
-  "pulse-buds-mini": ["1606220588913-b3aacb4d2f46", "1722439667098-f32094e3b1d4"],
-};
+const shot = (name) => `/images/products/${name}.jpg`;
 
 const p = (
   id,
@@ -42,8 +28,8 @@ const p = (
   reviews,
   badge,
   description,
-  image: photo(imgs[id][0]),
-  hoverImage: imgs[id][1] ? photo(imgs[id][1]) : null,
+  image: shot(`${id}-1`),
+  hoverImage: shot(`${id}-2`),
   inStock: true,
   featured: false,
   isNew: false,
@@ -86,5 +72,75 @@ export const products = [
 ];
 
 products.push(...moreProducts);
+
+export const baseProducts = [...products];
+const baseCategories = [...categories];
+const listeners = [];
+const fallback = shot("zen-keyboard-1");
+
+const read = (key, empty) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? empty;
+  } catch {
+    return empty;
+  }
+};
+
+const complete = (item) => ({
+  ...item,
+  brandSlug: item.brand.toLowerCase().replace(/\s+/g, "-"),
+  oldPrice: null,
+  rating: 0,
+  reviews: 0,
+  badge: null,
+  description: item.description || `${item.name} by ${item.brand}.`,
+  image: item.image || baseCategories.find((c) => c.id === item.category)?.image || fallback,
+  hoverImage: item.hoverImage || null,
+  inStock: true,
+  featured: false,
+  isNew: true,
+  added: true,
+});
+
+export const syncCatalog = () => {
+  const removed = read("sm_admin_removed", []);
+  const stock = read("sm_admin_stock", {});
+  const list = [...read("sm_admin_added", []).map(complete), ...baseProducts]
+    .filter((item) => !removed.includes(item.id))
+    .map((item) => (item.id in stock ? { ...item, inStock: stock[item.id] } : item));
+  const moves = read("sm_admin_moves", {});
+  list.forEach((item, n) => {
+    if (moves[item.id]) list[n] = { ...item, category: moves[item.id] };
+  });
+  products.splice(0, products.length, ...list);
+
+  const info = read("sm_admin_category_info", {});
+  const removedCats = read("sm_admin_removed_categories", []);
+  const baseIds = baseCategories.map((c) => c.id);
+  const extra = read("sm_admin_categories", [])
+    .filter((id) => !baseIds.includes(id))
+    .map((id) => ({
+      id,
+      name: id.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase()),
+      image: list.find((item) => item.category === id)?.image || fallback,
+    }));
+  const next = [...baseCategories, ...extra]
+    .filter((c) => !removedCats.includes(c.id) || list.some((item) => item.category === c.id))
+    .map((c) => ({ ...c, name: info[c.id]?.name || c.name, image: info[c.id]?.image || c.image }));
+  categories.splice(0, categories.length, ...next);
+  Object.entries(info).forEach(([id, value]) => {
+    if (!value.name) return;
+    ["en", "fr"].forEach((lng) => i18n.addResource(lng, "translation", `categories.${id}`, value.name));
+  });
+  listeners.forEach((run) => run());
+};
+
+export const onCatalog = (run) => {
+  listeners.push(run);
+  run();
+};
+
+syncCatalog();
+window.addEventListener("storage", syncCatalog);
 
 export default products;

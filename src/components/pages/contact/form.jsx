@@ -154,8 +154,8 @@ export default function Form() {
   ];
 
   return (
-    <section id="message" className="scroll-mt-24 py-24">
-      <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section id="message" className="scroll-mt-24 py-12 sm:py-24">
+      <div className="mx-auto grid max-w-7xl gap-8 sm:gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -250,7 +250,7 @@
             "ribbon": [
                 "100% genuine",
                 "Free delivery",
-                "24/7 support",
+                "Human support",
                 "Secure payment",
                 "30-day returns"
             ],
@@ -304,7 +304,7 @@
             },
             "v4": {
                 "title": "Real support",
-                "text": "Friendly people ready to help at any hour, any day."
+                "text": "Friendly people who reply within one working day."
             }
         },
         "team": {
@@ -347,9 +347,9 @@
                 "chloe": {
                     "role": "Customer Support Lead",
                     "location": "France",
-                    "bio": "Leads the team that answers at any hour, with real people and real fixes. Turns tricky problems into loyal customers.",
+                    "bio": "Leads the team that answers customers, with real people and real fixes. Turns tricky problems into loyal customers.",
                     "m1": "4.9 satisfaction score",
-                    "m2": "24/7 team built"
+                    "m2": "Support team built"
                 }
             }
         },
@@ -423,7 +423,7 @@
     "email": "Email us",
     "phone": "Call us",
     "write": "Write a message",
-    "writeSub": "Reply in about 2 hours",
+    "writeSub": "Reply within one working day",
     "online": "We're online",
     "offline": "Back soon",
     "days": "Monday to Friday"
@@ -614,8 +614,8 @@
                 "text": "Free on orders over $50, at your door in 2 days."
             },
             "support": {
-                "title": "24/7 support",
-                "text": "Real people ready to help, at any hour."
+                "title": "Human support",
+                "text": "Real people who reply within one working day."
             },
             "payment": {
                 "title": "Secure payment",

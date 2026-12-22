@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { FiX } from "react-icons/fi";
 import { products } from "../../../data/products";
 
@@ -41,6 +42,10 @@ export default function CompareBar({ ids, onRemove, onClear }) {
               </div>
             ))}
           </div>
+
+          <Link to="/compare" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-bg">
+            View
+          </Link>
 
           <button
             type="button"
