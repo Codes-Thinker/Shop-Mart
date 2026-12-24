@@ -136,7 +136,7 @@
         "back": "Back to home",
         "required": "This field is required",
         "invalidEmail": "Enter a valid email address",
-        "shortPassword": "Use at least 6 characters",
+        "shortPassword": "Use at least 8 characters",
         "mismatch": "Passwords don't match",
         "welcome": "Welcome, {{name}}!",
         "created": "Account created. Welcome, {{name}}!",

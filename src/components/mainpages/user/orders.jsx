@@ -97,7 +97,7 @@ export default function Orders() {
                       className="h-16 w-16 shrink-0 rounded-2xl bg-surface-2 object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <Link to={`/product/${product.id}`} className="block truncate font-semibold hover:text-accent">{product.name}</Link>
+                      <Link to={`/product/${product.id}`} state={{ from: "/dashboard/orders", label: "Back to my orders" }} className="block truncate font-semibold hover:text-accent">{product.name}</Link>
                       <p className="text-sm text-muted">× {qty}</p>
                     </div>
                     <p className="font-semibold">{formatPrice(product.price * qty)}</p>

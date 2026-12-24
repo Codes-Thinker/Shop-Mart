@@ -1,18 +1,36 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { FiLock, FiMail, FiUser } from "react-icons/fi";
+import { getMe, saveProfile } from "../../../api/auth";
 import { useAuth } from "../../../context/authcontext";
 import { useWishlist } from "../../../context/wishlistcontext";
 import { orders } from "../../../data/orders";
 import AvatarRing from "../../common/avatarring";
 import CountUp from "../../common/countup";
 
+const SHOW_STATS = false;
+
 export default function Profile() {
   const { t } = useTranslation();
-  const { user, updateProfile } = useAuth();
+  const { user, authRequest, updateProfile } = useAuth();
   const { count } = useWishlist();
   const [name, setName] = useState(user.name);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    getMe(authRequest)
+      .then(({ data }) => {
+        if (!data.profile) return;
+        setName(data.profile.name);
+        updateProfile({
+          name: data.profile.name,
+          phone: data.profile.phone ?? "",
+          role: data.profile.role,
+        });
+      })
+      .catch((error) => toast.error(error.message));
+  }, [authRequest, updateProfile]);
 
   let addresses = 0;
   try {
@@ -25,11 +43,19 @@ export default function Profile() {
   const clean = name.trim();
   const dirty = clean !== "" && clean !== user.name;
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!dirty) return;
-    updateProfile({ name: clean });
-    toast.success(t("dash.saved"));
+    if (!dirty || saving) return;
+    setSaving(true);
+    try {
+      await saveProfile(authRequest, { name: clean });
+      updateProfile({ name: clean });
+      toast.success(t("dash.saved"));
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const box =
@@ -93,7 +119,7 @@ export default function Profile() {
 
           <button
             type="submit"
-            disabled={!dirty}
+            disabled={!dirty || saving}
             className="rounded-full bg-accent px-8 py-3.5 font-semibold text-bg transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
           >
             {t("dash.save")}
@@ -114,16 +140,18 @@ export default function Profile() {
             </span>
           </div>
 
-          <div className="relative mt-6 grid grid-cols-3 gap-2 border-t border-border pt-5">
-            {stats.map(({ label, value }) => (
-              <div key={label}>
-                <p className="font-heading text-2xl font-extrabold">
-                  <CountUp value={value} />
-                </p>
-                <p className="mt-1 text-xs text-muted">{label}</p>
-              </div>
-            ))}
-          </div>
+          {SHOW_STATS && (
+            <div className="relative mt-6 grid grid-cols-3 gap-2 border-t border-border pt-5">
+              {stats.map(({ label, value }) => (
+                <div key={label}>
+                  <p className="font-heading text-2xl font-extrabold">
+                    <CountUp value={value} />
+                  </p>
+                  <p className="mt-1 text-xs text-muted">{label}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </aside>
       </div>
     </div>

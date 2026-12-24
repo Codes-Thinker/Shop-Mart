@@ -419,6 +419,7 @@ export default function Overview() {
               <Link
                 key={p.id}
                 to={`/product/${p.id}`}
+                state={{ from: "/dashboard", label: "Back to dashboard" }}
                 className="group overflow-hidden rounded-2xl border border-border bg-surface-2/40 transition-colors hover:border-accent/60"
               >
                 <img loading="lazy" decoding="async"

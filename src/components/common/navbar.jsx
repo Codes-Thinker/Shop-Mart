@@ -208,7 +208,7 @@ export default function Navbar() {
               <LanguageSwitcher />
             </div>
 
-            <div className="max-[359px]:hidden">
+            <div className="hidden sm:block">
             <MagneticButton>
               <Link
                 to="/wishlist"
@@ -233,7 +233,9 @@ export default function Navbar() {
             </MagneticButton>
 
             {isLoggedIn ? (
-              <UserMenu />
+              <div className="hidden sm:block">
+                <UserMenu />
+              </div>
             ) : (
               <Link
                 to="/login"
@@ -303,7 +305,15 @@ export default function Navbar() {
               transition={{ delay: 0.6, duration: 0.4 }}
               className="space-y-4"
             >
-              <LanguageSwitcher />
+              <Link to="/wishlist" className="flex items-center justify-between rounded-full border border-border px-5 py-3 font-semibold sm:hidden">
+                <span className="flex items-center gap-3">
+                  <FiHeart /> {t("nav.wishlist")}
+                </span>
+                <span className="text-accent">{wishCount}</span>
+              </Link>
+              <div className="flex justify-center">
+                <LanguageSwitcher />
+              </div>
               {isLoggedIn ? (
                 <div className="flex gap-3">
                   <Link

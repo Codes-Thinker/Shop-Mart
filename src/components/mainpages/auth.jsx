@@ -69,7 +69,7 @@ const validate = (mode, f) => {
   if (!f.email.trim()) e.email = "required";
   else if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = "invalidEmail";
   if (!f.password) e.password = "required";
-  else if (f.password.length < 6) e.password = "shortPassword";
+  else if (mode === "register" && f.password.length < 8) e.password = "shortPassword";
   if (mode === "register" && f.confirm !== f.password) e.confirm = "mismatch";
   return e;
 };
@@ -213,9 +213,8 @@ function Caption({ index, setIndex }) {
                     initial={{ y: "110%" }}
                     animate={{ y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1, duration: 0.7, ease }}
-                    className={`inline-block ${
-                      i === words.length - 1 ? "text-accent" : ""
-                    }`}
+                    className={`inline-block ${i === words.length - 1 ? "text-accent" : ""
+                      }`}
                   >
                     {word}
                   </motion.span>
@@ -306,9 +305,8 @@ function Field({ label, icon, error, right, children }) {
     <motion.label variants={item} className="block">
       <span className="mb-2 block text-sm font-medium text-text/60">{label}</span>
       <div
-        className={`group flex items-center gap-3 rounded-2xl border bg-white/5 px-4 transition-all focus-within:border-accent focus-within:bg-white/[0.08] focus-within:ring-4 focus-within:ring-accent/15 ${
-          error ? "border-red-400" : "border-white/10"
-        }`}
+        className={`group flex items-center gap-3 rounded-2xl border bg-white/5 px-4 transition-all focus-within:border-accent focus-within:bg-white/[0.08] focus-within:ring-4 focus-within:ring-accent/15 ${error ? "border-red-400" : "border-white/10"
+          }`}
       >
         <span className="text-muted transition-all group-focus-within:scale-110 group-focus-within:text-accent">
           {icon}
@@ -387,9 +385,8 @@ function Burst() {
               scale: 0.3,
             }}
             transition={{ duration: 0.9, ease: "easeOut" }}
-            className={`absolute h-2 w-2 rounded-full ${
-              i % 2 ? "bg-accent" : "bg-white"
-            }`}
+            className={`absolute h-2 w-2 rounded-full ${i % 2 ? "bg-accent" : "bg-white"
+              }`}
           />
         );
       })}
@@ -399,7 +396,8 @@ function Burst() {
 
 function Form({ mode, onLeave }) {
   const { t } = useTranslation();
-  const { login, register } = useAuth();
+  const { login, register, signIn } = useAuth();
+  // const { login, register } = useAuth();
   const controls = useAnimationControls();
   const timers = useRef([]);
   const [form, setForm] = useState({
@@ -424,42 +422,49 @@ function Form({ mode, onLeave }) {
     setErrors((p) => ({ ...p, [key]: undefined }));
   };
 
-  const finish = () => {
-    const email = form.email.trim();
-    if (isRegister) {
-      const name = form.name.trim();
-      toast.success(t("auth.created", { name }));
-      register(name, email);
-    } else {
-      toast.success(t("auth.welcome", { name: email.split("@")[0] }));
-      login(email);
-    }
+  const shake = () =>
+    controls.start({
+      x: [0, -10, 10, -8, 8, -4, 0],
+      transition: { duration: 0.45 },
+    });
+
+  const finish = (auth) => {
+    const key = isRegister ? "auth.created" : "auth.welcome";
+    toast.success(t(key, { name: auth.user.name }));
+    signIn(auth);
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (status !== "idle") return;
+
     const found = validate(mode, form);
     setErrors(found);
     if (Object.keys(found).length) {
-      controls.start({
-        x: [0, -10, 10, -8, 8, -4, 0],
-        transition: { duration: 0.45 },
-      });
+      shake();
       return;
     }
+
     setStatus("busy");
-    timers.current.push(
-      setTimeout(() => {
-        setStatus("done");
-        timers.current.push(
-          setTimeout(() => {
-            onLeave();
-            timers.current.push(setTimeout(finish, 600));
-          }, 900)
-        );
-      }, 700)
-    );
+    const email = form.email.trim();
+
+    try {
+      const auth = isRegister
+        ? await register(form.name.trim(), email, form.password)
+        : await login(email, form.password);
+
+      setStatus("done");
+      timers.current.push(
+        setTimeout(() => {
+          onLeave();
+          timers.current.push(setTimeout(() => finish(auth), 600));
+        }, 900)
+      );
+    } catch (error) {
+      setStatus("idle");
+      toast.error(error.message);
+      shake();
+    }
   };
 
   const input =
@@ -597,11 +602,11 @@ function Form({ mode, onLeave }) {
           {status === "done" && <Burst />}
         </motion.div>
 
-        {!isRegister && (
+        {/* {!isRegister && (
           <motion.p variants={item} className="text-center text-xs text-muted">
             {t("auth.demo")}
           </motion.p>
-        )}
+        )} */}
       </motion.div>
     </motion.form>
   );
@@ -651,8 +656,7 @@ export default function Auth() {
   if (isLoggedIn) return <Navigate to={from} replace />;
 
   const tab = (active) =>
-    `relative flex-1 py-3 text-center text-sm font-semibold transition-colors ${
-      active ? "text-bg" : "text-text/60 hover:text-text"
+    `relative flex-1 py-3 text-center text-sm font-semibold transition-colors ${active ? "text-bg" : "text-text/60 hover:text-text"
     }`;
 
   return (

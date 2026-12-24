@@ -28,7 +28,7 @@ export function Card({
       whileHover={
         lift ? { y: -5, transition: { duration: 0.25, delay: 0 } } : undefined
       }
-      className={`rounded-[2rem] border border-border bg-surface/90 backdrop-blur ${pad} ${className}`}
+      className={`rounded-[2rem] border border-border bg-linear-to-br from-surface to-surface/60 backdrop-blur transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-primary/15 ${pad} ${className}`}
     >
       {children}
     </motion.section>
@@ -200,7 +200,7 @@ export function Switch({ on, onChange, label }) {
 
 export function PageTitle({ title, text, children }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 pt-4">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 rounded-[2rem] border border-border bg-linear-to-r from-primary/30 via-surface to-surface p-6 sm:p-8">
       <div>
         <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">
           {title}

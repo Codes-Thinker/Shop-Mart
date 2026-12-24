@@ -201,7 +201,7 @@ export default function AdminLayout() {
             <FiMenu />
           </button>
           <p className="font-heading font-bold">
-            {NAV.find((n) => n.to === pathname)?.label || "Admin"}
+            {[...NAV].reverse().find((n) => pathname === n.to || pathname.startsWith(`${n.to}/`))?.label || "Admin"}
           </p>
           <Link
             to={`${ADMIN_PATH}/orders`}

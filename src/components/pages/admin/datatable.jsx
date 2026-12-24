@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { animate, useReducedMotion } from "framer-motion";
@@ -77,7 +78,7 @@ export function Menu({ label, value, options, onChange, className = field }) {
       </button>
       {pos && createPortal(
         <div ref={list} role="listbox" style={pos} onKeyDown={keys}
-          className="fixed z-[100] max-h-72 w-56 overflow-y-auto rounded-2xl border border-border bg-surface p-1.5 shadow-2xl shadow-black/60">
+          className="fixed z-[100] max-h-72 w-56 overflow-y-auto [scrollbar-color:#474b6b_transparent] [scrollbar-width:thin] rounded-2xl border border-border bg-surface p-1.5 shadow-2xl shadow-black/60">
           {options.map(([v, l]) => (
             <button key={v} type="button" role="option" aria-selected={v === value}
               onClick={() => { onChange(v); close(true); }}
@@ -180,7 +181,7 @@ export default function DataTable({ title, text, actions, cards, rows, columns, 
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 rounded-[2rem] border border-border bg-linear-to-r from-primary/30 via-surface to-surface p-6 sm:p-8">
         <div>
           <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">{title}</h1>
           <p className="mt-1 text-sm text-muted">{text}</p>
@@ -204,7 +205,7 @@ export default function DataTable({ title, text, actions, cards, rows, columns, 
               <span className="mt-3 block font-heading text-4xl font-extrabold"><Count value={count} /></span>
               <span className="block text-sm text-muted">{label}</span>
               <span className="mt-3 block h-1.5 overflow-hidden rounded-full bg-surface-2">
-                <span className={`block h-full rounded-full transition-all duration-700 ${t.bar}`} style={{ width: `${share}%` }} />
+                <motion.span initial={{ width: 0 }} animate={{ width: `${share}%` }} transition={{ duration: 1, ease: "easeOut" }} className={`block h-full rounded-full ${t.bar}`} />
               </span>
             </button>
           );
@@ -235,15 +236,15 @@ export default function DataTable({ title, text, actions, cards, rows, columns, 
             <tr>{columns.map(([head]) => <th key={head} className="px-5 py-4 font-semibold">{head}</th>)}</tr>
           </thead>
           <tbody>
-            {shown.slice(current * PAGE, (current + 1) * PAGE).map((r) => (
-              <tr key={rowKey(r)} className="group border-b border-border/60 transition-colors last:border-0 hover:bg-surface-2/50">
+            {shown.slice(current * PAGE, (current + 1) * PAGE).map((r, n) => (
+              <motion.tr key={rowKey(r)} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: n * 0.04 }} className="group border-b border-border/60 transition-colors last:border-0 hover:bg-surface-2/50">
                 {columns.map(([head, cell], i) => (
                   <td key={head} className="relative h-[68px] px-5 py-3">
                     {i === 0 && <span className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-accent opacity-0 transition group-hover:opacity-100" />}
                     {cell(r)}
                   </td>
                 ))}
-              </tr>
+              </motion.tr>
             ))}
           </tbody>
         </table>

@@ -1,3 +1,6 @@
+import { motion } from "framer-motion";
+import { FiTag } from "react-icons/fi";
+import { Hero, box, reveal } from "../../pages/admin/kit";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link } from "react-router";
@@ -67,8 +70,10 @@ export default function AdminCategories() {
 
   return (
     <div className="space-y-6">
-      <form key={editing?.id || "new"} onSubmit={save} className="grid gap-3 rounded-3xl border border-border bg-surface/60 p-5 sm:grid-cols-2">
-        <h1 className="text-2xl font-extrabold sm:col-span-2">{editing ? `Edit ${editing.name}` : "Add category"}</h1>
+      <Hero icon={FiTag} title="Categories" text={`${categories.length} categories, ${products.length} products`} />
+
+      <form key={editing?.id || "new"} onSubmit={save} className={`${box} grid gap-3 sm:grid-cols-2`}>
+        <h2 className="text-xl font-extrabold sm:col-span-2">{editing ? `Edit ${editing.name}` : "Add category"}</h2>
         <input name="name" defaultValue={editing?.name} required placeholder="Category name" className={field} />
         <input name="image" defaultValue={info[editing?.id]?.image} type="text" placeholder="Image URL" className={field} />
         <textarea name="description" defaultValue={info[editing?.id]?.description} rows="2" placeholder="Description" className={`${field} sm:col-span-2`} />
@@ -86,12 +91,18 @@ export default function AdminCategories() {
       </form>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((c) => {
+        {categories.map((c, i) => {
           const items = products.filter((p) => p.category === c.id);
           return (
-            <div key={c.id} className="rounded-3xl border border-border bg-surface/60 p-4 transition hover:-translate-y-1 hover:border-accent/50">
-              <img src={c.image} alt="" className="h-36 w-full rounded-2xl bg-surface-2 object-cover" />
-              <h2 className="mt-3 text-lg font-bold">{c.name}</h2>
+            <motion.div key={c.id} {...reveal(i % 3)} whileHover={{ y: -8 }} className="group rounded-3xl border border-border bg-surface/60 p-4 transition-shadow hover:border-accent/60 hover:shadow-xl hover:shadow-primary/20">
+              <div className="relative overflow-hidden rounded-2xl bg-surface-2">
+                <img src={c.image} alt="" className="h-44 w-full object-cover transition duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-linear-to-t from-bg/90 to-transparent" />
+                <h2 className="absolute bottom-3 left-4 text-xl font-extrabold">{c.name}</h2>
+              </div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2">
+                <motion.div initial={{ width: 0 }} whileInView={{ width: `${(items.length * 100) / (products.length || 1)}%` }} viewport={{ once: true }} transition={{ duration: 1 }} className="h-full rounded-full bg-accent" />
+              </div>
               <p className="text-sm text-muted">{info[c.id]?.description}</p>
               <div className="mt-2 flex items-center justify-between text-sm font-semibold">
                 <button type="button" onClick={() => setOpen(open === c.id ? "" : c.id)} className="hover:text-accent">
@@ -104,7 +115,7 @@ export default function AdminCategories() {
                   {p.name}
                 </Link>
               ))}
-            </div>
+            </motion.div>
           );
         })}
       </div>

@@ -1,0 +1,431 @@
+{
+  "apiName": "Clothing E-commerce API",
+  "version": "2.0.0",
+  "baseUrl": "https://eco1-backend.vercel.app/api",
+  "description": "REST API for a clothing e-commerce platform, backed by Supabase (PostgreSQL) with Supabase Auth for authentication. Admin controls the master category list; when a product is created, the admin must select categories from that existing list (no free-typing new categories from the product form).",
+  "database": "Supabase (PostgreSQL). Express talks to Supabase via the supabase-js SDK, using the SERVICE ROLE key on the server (never expose this key to the client). Row Level Security (RLS) is enabled on every public table as a second line of defense behind the Express-layer checks.",
+  "authentication": {
+    "type": "Supabase Auth (JWT issued by Supabase)",
+    "header": "Authorization: Bearer <supabase_access_token>",
+    "notes": "Express does NOT implement its own password hashing or token signing. It calls supabase.auth.signUp / signInWithPassword / etc. via supabase-js and simply relays the session Supabase returns. The 'protect' middleware verifies the incoming token by calling supabase.auth.getUser(token).",
+    "roles": ["user", "admin"],
+    "roleStorage": "Role is NOT stored in Supabase's built-in auth.users table. It lives in a public.profiles table (1:1 with auth.users via matching id), set to 'user' by default via a Postgres trigger on new signups. Promote to admin by updating profiles.role directly in the DB — never through a public API route."
+  },
+  "globalConventions": {
+    "successResponse": {
+      "success": true,
+      "message": "string",
+      "data": "object | array"
+    },
+    "errorResponse": {
+      "success": false,
+      "message": "string",
+      "errors": "array (optional, validation errors)"
+    },
+    "pagination": {
+      "queryParams": ["page (default 1)", "limit (default 10)"],
+      "responseMeta": {
+        "totalItems": "number",
+        "totalPages": "number",
+        "currentPage": "number"
+      }
+    },
+    "idType": "All ids are UUID (Postgres uuid type / Supabase default), not incrementing integers."
+  },
+  "models": {
+    "profiles": {
+      "note": "Extends Supabase's built-in auth.users table 1:1. auth.users handles email/password/session — this table holds everything app-specific.",
+      "fields": {
+        "id": "uuid, primary key, references auth.users(id) on delete cascade",
+        "name": "text, required",
+        "phone": "text, optional",
+        "address": "jsonb, optional — { street, city, state, zip, country }",
+        "role": "text, check in ('user','admin'), default 'user'",
+        "is_verified": "boolean, default false",
+        "created_at": "timestamptz, default now()",
+        "updated_at": "timestamptz, default now()"
+      }
+    },
+    "categories": {
+      "fields": {
+        "id": "uuid, primary key, default gen_random_uuid()",
+        "name": "text, required, unique",
+        "slug": "text, required, unique, auto-generated from name",
+        "description": "text, optional",
+        "image": "text (URL), optional",
+        "is_active": "boolean, default true — inactive categories are hidden from the public category selector",
+        "created_by": "uuid, references profiles(id), required",
+        "created_at": "timestamptz, default now()",
+        "updated_at": "timestamptz, default now()"
+      },
+      "businessRule": "Only profiles with role='admin' may INSERT/UPDATE/DELETE here — enforced both in the Express controller (via authorize('admin')) and again with a Postgres RLS policy on the table as a hard backstop.",
+      "rlsPolicies": {
+        "select": "USING (is_active = true OR (SELECT role FROM profiles WHERE id = auth.uid()) = 'admin')",
+        "insert/update/delete": "USING/WITH CHECK ((SELECT role FROM profiles WHERE id = auth.uid()) = 'admin')"
+      }
+    },
+    "clothing": {
+      "fields": {
+        "id": "uuid, primary key, default gen_random_uuid()",
+        "name": "text, required",
+        "description": "text, required",
+        "price": "numeric(10,2), required, check (price >= 0)",
+        "discount_price": "numeric(10,2), optional, check (discount_price < price)",
+        "sizes": "text[], required, min 1 item — e.g. {XS,S,M,L,XL,XXL}",
+        "colors": "text[], required, min 1 item",
+        "images": "text[], required, min 1 item (URLs)",
+        "stock": "integer, required, default 0, check (stock >= 0)",
+        "brand": "text, optional",
+        "gender": "text, check in ('men','women','kids','unisex'), required",
+        "sku": "text, required, unique",
+        "is_featured": "boolean, default false",
+        "is_active": "boolean, default true — soft delete flag",
+        "ratings_average": "numeric(2,1), default 0",
+        "ratings_count": "integer, default 0",
+        "created_by": "uuid, references profiles(id), required",
+        "created_at": "timestamptz, default now()",
+        "updated_at": "timestamptz, default now()"
+      },
+      "businessRule": "Categories are NOT a column on this table. Because Postgres is relational, product-to-category is a many-to-many relationship handled by the product_categories join table below. The API still accepts/returns a 'categories' array of category ids in the request/response body for convenience — the controller translates that into join-table rows."
+    },
+    "product_categories": {
+      "note": "Join table implementing the many-to-many relationship between clothing and categories.",
+      "fields": {
+        "product_id": "uuid, references clothing(id) on delete cascade",
+        "category_id": "uuid, references categories(id) on delete restrict",
+        "primary key": "(product_id, category_id)"
+      },
+      "businessRule": "on delete restrict on category_id means Postgres itself will refuse to delete a category that's still attached to a product — this is the database-level enforcement of 'products can only reference categories that exist', backing up the Express-level check."
+    }
+  },
+  "endpoints": [
+    {
+      "group": "Auth",
+      "method": "POST",
+      "path": "/auth/register",
+      "auth": false,
+      "description": "Wraps supabase.auth.signUp(). A Postgres trigger auto-creates the matching profiles row with role='user' the moment the auth.users row is created.",
+      "requiredBody": {
+        "name": "String, required (passed as user_metadata to Supabase and copied into profiles.name by the trigger)",
+        "email": "String, required, valid email format",
+        "password": "String, required, min 8 chars"
+      },
+      "responses": {
+        "201": "User created, returns Supabase session (access_token, refresh_token) + profile object",
+        "400": "Validation error",
+        "409": "Email already registered (Supabase returns this)",
+        "note": "If Supabase email confirmation is enabled, no session is returned until the user confirms their email — response is 200 with a 'check your email' message instead."
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "POST",
+      "path": "/auth/login",
+      "auth": false,
+      "description": "Wraps supabase.auth.signInWithPassword().",
+      "requiredBody": {
+        "email": "String, required",
+        "password": "String, required"
+      },
+      "responses": {
+        "200": "Login success, returns Supabase session + profile object",
+        "400": "Missing email or password",
+        "401": "Invalid credentials"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "POST",
+      "path": "/auth/logout",
+      "auth": true,
+      "description": "Wraps supabase.auth.signOut() using the caller's access token.",
+      "requiredBody": {},
+      "responses": {
+        "200": "Logged out successfully",
+        "401": "Not authenticated"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "POST",
+      "path": "/auth/refresh-token",
+      "auth": false,
+      "description": "Wraps supabase.auth.refreshSession() using the stored refresh_token.",
+      "requiredBody": {
+        "refreshToken": "String, required"
+      },
+      "responses": {
+        "200": "Returns new access_token + refresh_token",
+        "401": "Refresh token invalid or expired"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "GET",
+      "path": "/auth/me",
+      "auth": true,
+      "description": "Verifies the token via supabase.auth.getUser(token), then fetches the matching profiles row.",
+      "responses": {
+        "200": "Returns { authUser, profile }",
+        "401": "Not authenticated"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "PUT",
+      "path": "/auth/update-profile",
+      "auth": true,
+      "description": "Updates the caller's own row in public.profiles (not auth.users).",
+      "optionalBody": {
+        "name": "String",
+        "phone": "String",
+        "address": "Object { street, city, state, zip, country }"
+      },
+      "responses": {
+        "200": "Profile updated, returns updated profile row",
+        "400": "Validation error",
+        "401": "Not authenticated"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "PUT",
+      "path": "/auth/change-password",
+      "auth": true,
+      "description": "Wraps supabase.auth.updateUser({ password }). Supabase requires the user to already hold a valid session; no need to re-check the current password server-side, Supabase handles that on sign-in.",
+      "requiredBody": {
+        "newPassword": "String, required, min 8 chars"
+      },
+      "responses": {
+        "200": "Password updated",
+        "400": "New password fails validation",
+        "401": "Not authenticated"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "auth": false,
+      "description": "Wraps supabase.auth.resetPasswordForEmail(), which sends Supabase's built-in reset email with a link back to your app's reset page.",
+      "requiredBody": {
+        "email": "String, required"
+      },
+      "responses": {
+        "200": "Reset email sent (generic message even if email not found)"
+      }
+    },
+    {
+      "group": "Auth",
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "auth": true,
+      "description": "Called from the reset-password page after Supabase's email link logs the user into a temporary recovery session. Wraps supabase.auth.updateUser({ password }).",
+      "requiredBody": {
+        "newPassword": "String, required, min 8 chars"
+      },
+      "responses": {
+        "200": "Password reset successfully",
+        "401": "Recovery session invalid or expired"
+      }
+    },
+    {
+      "group": "Categories",
+      "method": "GET",
+      "path": "/categories",
+      "auth": false,
+      "description": "List all active categories. This is the exact list the admin-facing 'select categories' UI on the Add Product form should be populated from.",
+      "optionalQuery": {
+        "isActive": "Boolean, admin can pass false to see hidden categories too (admin only)",
+        "search": "String, filter by name"
+      },
+      "responses": {
+        "200": "Array of category rows"
+      }
+    },
+    {
+      "group": "Categories",
+      "method": "GET",
+      "path": "/categories/:id",
+      "auth": false,
+      "description": "Get a single category by id or slug.",
+      "requiredParams": { "id": "String, Category UUID or slug" },
+      "responses": {
+        "200": "Category row",
+        "404": "Category not found"
+      }
+    },
+    {
+      "group": "Categories",
+      "method": "POST",
+      "path": "/categories",
+      "auth": true,
+      "role": "admin",
+      "description": "Create a new category. Admin only — this is the only way new categories enter the system.",
+      "requiredBody": { "name": "String, required, unique" },
+      "optionalBody": { "description": "String", "image": "String (URL)" },
+      "responses": {
+        "201": "Category created",
+        "400": "Validation error",
+        "401": "Not authenticated",
+        "403": "Not admin (blocked by both Express authorize() and Postgres RLS)",
+        "409": "Category name already exists"
+      }
+    },
+    {
+      "group": "Categories",
+      "method": "PUT",
+      "path": "/categories/:id",
+      "auth": true,
+      "role": "admin",
+      "description": "Update a category. Admin only.",
+      "requiredParams": { "id": "String, required, Category UUID" },
+      "optionalBody": {
+        "name": "String",
+        "description": "String",
+        "image": "String (URL)",
+        "isActive": "Boolean — set false to hide from the product-creation selector without deleting it"
+      },
+      "responses": {
+        "200": "Category updated",
+        "400": "Validation error",
+        "401": "Not authenticated",
+        "403": "Not admin",
+        "404": "Category not found"
+      }
+    },
+    {
+      "group": "Categories",
+      "method": "DELETE",
+      "path": "/categories/:id",
+      "auth": true,
+      "role": "admin",
+      "description": "Delete a category. Admin only. The product_categories.category_id foreign key uses ON DELETE RESTRICT, so Postgres itself rejects the delete with a foreign-key-violation if any product still references it — the controller catches that and returns 409.",
+      "requiredParams": { "id": "String, required, Category UUID" },
+      "responses": {
+        "200": "Category deleted",
+        "401": "Not authenticated",
+        "403": "Not admin",
+        "404": "Category not found",
+        "409": "Category is in use by existing products"
+      }
+    },
+    {
+      "group": "Clothing",
+      "method": "GET",
+      "path": "/products",
+      "auth": false,
+      "description": "List/search clothing products with filters, sorting and pagination. Only is_active=true products are returned to non-admins. Categories are joined in from product_categories.",
+      "optionalQuery": {
+        "category": "String, Category id or slug",
+        "gender": "String enum ['men','women','kids','unisex']",
+        "size": "String",
+        "color": "String",
+        "minPrice": "Number",
+        "maxPrice": "Number",
+        "search": "String, matches name/description",
+        "sort": "String e.g. 'price_asc' | 'price_desc' | 'newest' | 'rating'",
+        "page": "Number, default 1",
+        "limit": "Number, default 10"
+      },
+      "responses": { "200": "Array of product rows (each with a nested categories array) + pagination meta" }
+    },
+    {
+      "group": "Clothing",
+      "method": "GET",
+      "path": "/products/:id",
+      "auth": false,
+      "description": "Get a single clothing product by id, with its joined category details.",
+      "requiredParams": { "id": "String, required, Product UUID" },
+      "responses": {
+        "200": "Product row with nested categories array",
+        "404": "Product not found"
+      }
+    },
+    {
+      "group": "Clothing",
+      "method": "POST",
+      "path": "/products",
+      "auth": true,
+      "role": "admin",
+      "description": "Create a new clothing product. Admin only. 'categories' is an array of category UUIDs — the controller validates each one exists and is_active=true in the categories table, then inserts the product row and the matching product_categories rows inside a single transaction.",
+      "requiredBody": {
+        "name": "String, required",
+        "description": "String, required",
+        "price": "Number, required, min 0",
+        "categories": "Array of String (Category UUIDs), required, min 1 item — must already exist",
+        "sizes": "Array of String, required, min 1",
+        "colors": "Array of String, required, min 1",
+        "images": "Array of String (URLs), required, min 1",
+        "stock": "Number, required, min 0",
+        "gender": "String enum ['men','women','kids','unisex'], required",
+        "sku": "String, required, unique"
+      },
+      "optionalBody": { "discountPrice": "Number", "brand": "String", "isFeatured": "Boolean" },
+      "responses": {
+        "201": "Product created",
+        "400": "Validation error OR one/more category ids do not exist",
+        "401": "Not authenticated",
+        "403": "Not admin",
+        "409": "SKU already exists"
+      }
+    },
+    {
+      "group": "Clothing",
+      "method": "PUT",
+      "path": "/products/:id",
+      "auth": true,
+      "role": "admin",
+      "description": "Update a clothing product. Admin only. If 'categories' is included, the controller diffs it against the current product_categories rows (delete removed, insert new) inside a transaction — same existence validation as create.",
+      "requiredParams": { "id": "String, required, Product UUID" },
+      "optionalBody": {
+        "name": "String", "description": "String", "price": "Number", "discountPrice": "Number",
+        "categories": "Array of String (Category UUIDs) — validated against existing categories",
+        "sizes": "Array of String", "colors": "Array of String", "images": "Array of String (URLs)",
+        "stock": "Number", "brand": "String", "gender": "String enum ['men','women','kids','unisex']",
+        "isFeatured": "Boolean", "isActive": "Boolean"
+      },
+      "responses": {
+        "200": "Product updated",
+        "400": "Validation error OR invalid category id",
+        "401": "Not authenticated",
+        "403": "Not admin",
+        "404": "Product not found"
+      }
+    },
+    {
+      "group": "Clothing",
+      "method": "DELETE",
+      "path": "/products/:id",
+      "auth": true,
+      "role": "admin",
+      "description": "Delete (or soft-delete via isActive=false) a clothing product. Admin only. Hard delete cascades to product_categories rows automatically (ON DELETE CASCADE on product_id).",
+      "requiredParams": { "id": "String, required, Product UUID" },
+      "responses": {
+        "200": "Product deleted",
+        "401": "Not authenticated",
+        "403": "Not admin",
+        "404": "Product not found"
+      }
+    },
+    {
+      "group": "Clothing",
+      "method": "GET",
+      "path": "/products/category/:categoryId",
+      "auth": false,
+      "description": "Convenience route: get all active products belonging to a given category, via product_categories.",
+      "requiredParams": { "categoryId": "String, required, Category UUID or slug" },
+      "optionalQuery": { "page": "Number, default 1", "limit": "Number, default 10" },
+      "responses": {
+        "200": "Array of products in that category",
+        "404": "Category not found"
+      }
+    }
+  ],
+  "middlewareChain": {
+    "protect": "Reads the Authorization header, calls supabase.auth.getUser(token). Returns 401 if missing/invalid/expired. On success attaches req.user (Supabase auth user) and req.profile (fetched from public.profiles) to the request.",
+    "authorize(...roles)": "Runs after protect. Checks req.profile.role is in the allowed roles list, returns 403 if not. Used as authorize('admin') on all category-write and product-write routes. This is the Express-level check; RLS policies in Postgres are the backstop in case a request ever bypasses Express (e.g. someone using the Supabase client directly with a leaked anon key).",
+    "validateRequest": "Runs schema validation (Joi/express-validator/zod) against req.body/req.params/req.query before the controller executes; returns 400 with an 'errors' array on failure.",
+    "categoryExistsValidator": "Custom middleware used on POST/PUT /products — queries categories WHERE id = ANY(req.body.categories) AND is_active = true, compares the count to the submitted array length, and rejects with 400 listing any ids that didn't match before the controller runs."
+  }
+}

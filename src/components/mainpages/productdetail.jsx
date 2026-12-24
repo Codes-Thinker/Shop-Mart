@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import {
@@ -60,8 +60,14 @@ function Detail({ product }) {
   const stepper =
     "flex h-12 w-12 items-center justify-center text-lg transition-colors hover:text-accent";
 
+  const { state } = useLocation();
   return (
     <main className="mx-auto max-w-7xl px-4 pb-12 sm:pb-24 pt-24 sm:pt-28 sm:px-6 lg:px-8">
+      {state?.from && (
+        <Link to={state.from} className="mb-4 inline-flex rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition hover:brightness-110">
+          ← {state.label}
+        </Link>
+      )}
       <motion.nav
         {...rise(0)}
         aria-label="Breadcrumb"
